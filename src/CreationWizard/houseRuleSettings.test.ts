@@ -24,4 +24,20 @@ describe("houseRules", () => {
       }).map((r) => r.tag),
     ).toEqual(["Descending AC", "Basic encumbrance", "Race as class"]);
   });
+
+  it("names the advanced hit dice and multiple classes rules when enabled", () => {
+    expect(
+      houseRules({
+        ascendingAC: false,
+        encumbranceOption: "basic",
+        advancedHitDice: true,
+        multipleClasses: true,
+      }).map((r) => r.tag),
+    ).toEqual([
+      "Descending AC",
+      "Basic encumbrance",
+      "Advanced Hit Dice",
+      "Multiple classes",
+    ]);
+  });
 });

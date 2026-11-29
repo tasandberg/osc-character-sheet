@@ -6,6 +6,8 @@ export type HouseRuleSettings = {
   encumbranceOption: unknown;
   ascendingAC: unknown;
   maxHitPointsAtFirstLevel?: boolean;
+  advancedHitDice?: boolean;
+  multipleClasses?: boolean;
   raceMode?: RaceMode;
 };
 
@@ -45,6 +47,8 @@ export function houseRules({
   encumbranceOption,
   ascendingAC,
   maxHitPointsAtFirstLevel,
+  advancedHitDice,
+  multipleClasses,
   raceMode,
 }: HouseRuleSettings): HouseRule[] {
   const encumbrance =
@@ -72,6 +76,24 @@ export function houseRules({
           },
         ]
       : []),
+    ...(advancedHitDice
+      ? [
+          {
+            name: "Hit dice",
+            tag: "Advanced Hit Dice",
+            detail: "Classes use their optional higher Hit Die",
+          },
+        ]
+      : []),
+    ...(multipleClasses
+      ? [
+          {
+            name: "Classes",
+            tag: "Multiple classes",
+            detail: "Demihumans may take more than one class",
+          },
+        ]
+      : []),
     ...(raceMode ? [{ name: "Race", ...RACE_MODE[raceMode] }] : []),
   ];
 }
@@ -90,5 +112,7 @@ export function readHouseRuleSettings(): HouseRuleSettings {
   return {
     encumbranceOption: read("encumbranceOption"),
     ascendingAC: read("ascendingAC"),
+    advancedHitDice: read("advancedHitDice") === true,
+    multipleClasses: read("multipleClasses") === true,
   };
 }
