@@ -74,6 +74,22 @@ describe("creationClassFrom", () => {
       }).unusable,
     ).toBe("has no level table");
   });
+
+  it("shows the advanced hit die only when the world uses advanced hit dice", () => {
+    const fighter = {
+      ...halfling,
+      system: { ...halfling.system, hitDie: "1d8", advancedHitDie: "1d10" },
+    };
+    const hitDieWith = (advancedHitDice: boolean) => {
+      vi.stubGlobal("game", {
+        system: { id: "ose" },
+        settings: { get: (_: string, key: string) => key === "advancedHitDice" && advancedHitDice },
+      });
+      return creationClassFrom(fighter).hitDie;
+    };
+    expect(hitDieWith(true)).toBe("1d10");
+    expect(hitDieWith(false)).toBe("1d8");
+  });
 });
 
 const classDoc = (pack: string | null, name: string, key = name.toLowerCase()) =>

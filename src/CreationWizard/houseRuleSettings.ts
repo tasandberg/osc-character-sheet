@@ -98,21 +98,24 @@ export function houseRules({
   ];
 }
 
+const read = (key: string) => {
+  try {
+    const settings = game.settings as {
+      get(ns: string, key: string): unknown;
+    };
+    return settings.get(game.system.id, key);
+  } catch {
+    return undefined;
+  }
+};
+
+export const advancedHitDiceOn = () => read("advancedHitDice") === true;
+
 export function readHouseRuleSettings(): HouseRuleSettings {
-  const read = (key: string) => {
-    try {
-      const settings = game.settings as {
-        get(ns: string, key: string): unknown;
-      };
-      return settings.get(game.system.id, key);
-    } catch {
-      return undefined;
-    }
-  };
   return {
     encumbranceOption: read("encumbranceOption"),
     ascendingAC: read("ascendingAC"),
-    advancedHitDice: read("advancedHitDice") === true,
+    advancedHitDice: advancedHitDiceOn(),
     multipleClasses: read("multipleClasses") === true,
   };
 }
