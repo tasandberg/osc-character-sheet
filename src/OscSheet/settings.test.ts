@@ -213,6 +213,8 @@ describe("settings snapshot", () => {
       creationWizard: false,
       maxHitPointsAtFirstLevel: false,
       raceMode: "separate",
+      liftRaceClassLimits: false,
+      liftRaceLevelLimits: false,
       allowScoresInOrder: true,
       allowScoresArrange: false,
       allowScoresManual: false,

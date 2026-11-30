@@ -242,6 +242,8 @@ const rules: CreationRules = {
   maxHitPointsAtFirstLevel: false,
   ascendingAC: false,
   raceMode: "separate",
+  liftRaceClassLimits: false,
+  liftRaceLevelLimits: false,
   saveNames: [
     "Death Poison",
     "Wands",
@@ -838,6 +840,25 @@ describe("CreationWizard", () => {
     ]);
   });
 
+  it("offers classes outside the race’s limits when the GM lifts them", async () => {
+    const gnome = race("Gnome", {
+      classLimits: [{ classKey: "fighter", maxLevel: 6, npcOnly: false }],
+    });
+    open({ ...rules, races: [gnome], liftRaceClassLimits: true });
+    enterScores(["13", "8", "7", "15", "10", "11"]);
+    act(() => next().click());
+    act(() => radio("Gnome").click());
+    act(() => next().click());
+    expect(rows().map((r) => r.text)).toEqual([
+      "FighterSTR1d86th+5% from STR 13",
+      "ThiefDEX1d4—+5% from DEX 15",
+    ]);
+    expect(host.textContent).not.toContain("can’t take");
+    act(() => radio("Thief").click());
+    await act(async () => next().click());
+    expect(currentStep()).toBe("4Details");
+  });
+
   it("leaves out infravision and saves for a race item that sets neither", () => {
     openSeparate();
     enterScores(["13", "8", "7", "15", "10", "11"]);
@@ -1013,6 +1034,20 @@ describe("CreationWizard details", () => {
       [...host.querySelectorAll("h2")].map((h) => h.textContent),
     ).toContain("Dwarf Thief · level 1");
     expect(host.textContent).toContain("Max level9th");
+  });
+
+  it("caps the level by class alone when the GM lifts race level limits", async () => {
+    open({ ...rules, races, liftRaceLevelLimits: true });
+    enterScores(["13", "8", "7", "15", "10", "11"]);
+    act(() => next().click());
+    act(() => radio("Dwarf").click());
+    act(() => next().click());
+    act(() => radio("Thief").click());
+    await act(async () => next().click());
+
+    for (let i = 0; i < 9; i++) press("Raise level");
+    expect(host.textContent).toContain("Max level10th");
+    expect(button("Raise level")!.getAttribute("aria-disabled")).toBe("true");
   });
 
   it("starts 1st-level characters at maximum hit points under the house rule", async () => {

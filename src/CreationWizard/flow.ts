@@ -48,6 +48,8 @@ export type FlowRules = Pick<
   | "classes"
   | "races"
   | "raceMode"
+  | "liftRaceClassLimits"
+  | "liftRaceLevelLimits"
   | "scoreMethods"
   | "raceScores"
   | "modifiers"
@@ -73,7 +75,13 @@ export const classScores = (draft: CreationDraft, rules: FlowRules) =>
 
 export const classRestrictions = (draft: CreationDraft, rules: FlowRules) => {
   const race = chosenRace(draft, rules);
-  return race && raceRestrictions(race, rules.classes);
+  return (
+    race &&
+    raceRestrictions(race, rules.classes, {
+      classLimits: rules.liftRaceClassLimits,
+      levelLimits: rules.liftRaceLevelLimits,
+    })
+  );
 };
 
 export function classDetails(draft: CreationDraft, rules: FlowRules) {

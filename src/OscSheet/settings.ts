@@ -154,6 +154,26 @@ export const SETTINGS = {
     resolve: (value: unknown): "separate" | "asClass" =>
       value === "asClass" ? "asClass" : "separate",
   },
+  liftRaceClassLimits: {
+    name: "Any class for any race",
+    hint: "Lifts the race restrictions on class in the creation wizard, so any race may take any class.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    requires: creationWizardSupported,
+    resolve: resolveBoolean(false),
+  },
+  liftRaceLevelLimits: {
+    name: "No race level limits",
+    hint: "Lifts the race maximum levels in the creation wizard, so characters can start at any level their class reaches.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    requires: creationWizardSupported,
+    resolve: resolveBoolean(false),
+  },
   allowScoresInOrder: {
     name: "Allow 3d6 down the line",
     hint: "Players may roll ability scores 3d6 down the line, STR to CHA, in the creation wizard.",

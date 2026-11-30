@@ -108,7 +108,11 @@ export const settingRules = (
   settings: OscSettings,
 ): Pick<
   CreationRules,
-  "scoreMethods" | "maxHitPointsAtFirstLevel" | "raceMode"
+  | "scoreMethods"
+  | "maxHitPointsAtFirstLevel"
+  | "raceMode"
+  | "liftRaceClassLimits"
+  | "liftRaceLevelLimits"
 > => ({
   scoreMethods: allowedScoreMethods(
     {
@@ -120,6 +124,8 @@ export const settingRules = (
   ),
   maxHitPointsAtFirstLevel: settings.maxHitPointsAtFirstLevel,
   raceMode: settings.raceMode,
+  liftRaceClassLimits: settings.liftRaceClassLimits,
+  liftRaceLevelLimits: settings.liftRaceLevelLimits,
 });
 
 export async function foundryCreationRules(

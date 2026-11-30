@@ -62,6 +62,27 @@ export function WizardSettings({
               onChange={(next) => setSetting("raceMode", next)}
             />
           </VellumField>
+          <VellumField
+            label="Race limits"
+            helper="Optional rule. Only applies when race and class are separate."
+          >
+            <div className="u-stack u-gap-2">
+              <VellumCheckbox
+                label="Any class for any race"
+                checked={settings.liftRaceClassLimits}
+                onChange={(checked) =>
+                  setSetting("liftRaceClassLimits", checked)
+                }
+              />
+              <VellumCheckbox
+                label="No race level limits"
+                checked={settings.liftRaceLevelLimits}
+                onChange={(checked) =>
+                  setSetting("liftRaceLevelLimits", checked)
+                }
+              />
+            </div>
+          </VellumField>
         </div>
       </div>
     </Modal>

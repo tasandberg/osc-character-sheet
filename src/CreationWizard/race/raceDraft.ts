@@ -88,18 +88,29 @@ export const maxLevel = (race: CreationRace, cls: ClassRef) =>
 export const isNpcOnly = (race: CreationRace, cls: ClassRef) =>
   !!limitFor(race, cls)?.npcOnly;
 
+export type LiftedRaceLimits = { classLimits?: boolean; levelLimits?: boolean };
+
 export function raceRestrictions(
   race: CreationRace,
   classes: CreationClass[],
+  lifted: LiftedRaceLimits = {},
 ): ClassRestrictions {
   const byName = (name: string) => classes.find((cls) => cls.name === name);
   const limit = (name: string) => {
     const cls = byName(name);
     return cls && maxLevel(race, cls);
   };
+  const npcOnly = (name: string) => {
+    const cls = byName(name);
+    return !!cls && isNpcOnly(race, cls);
+  };
   return {
-    allowed: (name) => !race.classLimits.length || limit(name) !== undefined,
-    maxLevel: limit,
+    allowed: (name) =>
+      !!lifted.classLimits ||
+      !race.classLimits.length ||
+      limit(name) !== undefined,
+    maxLevel: lifted.levelLimits ? () => undefined : limit,
+    npcOnly: lifted.classLimits ? () => false : npcOnly,
   };
 }
 
