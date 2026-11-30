@@ -80,15 +80,20 @@ describe("creationClassFrom", () => {
       ...halfling,
       system: { ...halfling.system, hitDie: "1d8", advancedHitDie: "1d10" },
     };
-    const hitDieWith = (advancedHitDice: boolean) => {
+    const magicUser = {
+      ...halfling,
+      system: { ...halfling.system, hitDie: "1d4", advancedHitDie: "" },
+    };
+    const hitDieWith = (advancedHitDice: boolean, cls = fighter) => {
       vi.stubGlobal("game", {
         system: { id: "ose" },
         settings: { get: (_: string, key: string) => key === "advancedHitDice" && advancedHitDice },
       });
-      return creationClassFrom(fighter).hitDie;
+      return creationClassFrom(cls).hitDie;
     };
     expect(hitDieWith(true)).toBe("1d10");
     expect(hitDieWith(false)).toBe("1d8");
+    expect(hitDieWith(true, magicUser)).toBe("1d4");
   });
 });
 
