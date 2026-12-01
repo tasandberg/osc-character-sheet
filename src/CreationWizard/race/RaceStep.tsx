@@ -18,7 +18,10 @@ type Props = {
   classes: CreationClass[];
   scores: AbilityScores;
   chosen?: CreationRace;
-  rules: Pick<CreationRules, "raceDetail" | "raceScores">;
+  rules: Pick<
+    CreationRules,
+    "raceDetail" | "raceScores" | "liftRaceClassLimits"
+  >;
   onChoose: (race: CreationRace) => void;
 };
 
@@ -37,6 +40,7 @@ export function RaceStep({
 }: Props) {
   const paneRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
+  const showClasses = !rules.liftRaceClassLimits;
   return (
     <div className="osc-creation-split osc-creation-class-step">
       <div
@@ -60,7 +64,7 @@ export function RaceStep({
                 <th>Race</th>
                 <th>Requires</th>
                 <th>Ability mods</th>
-                <th>Classes</th>
+                {showClasses && <th>Classes</th>}
               </tr>
             </thead>
             <tbody>
@@ -101,19 +105,31 @@ export function RaceStep({
                         {race.name}
                       </span>
                     </td>
-                    <td className="vm-mono">{requirementText(race) || "—"}</td>
                     <td className="vm-mono">
-                      {formatModifiers(race.modifiers)}
-                    </td>
-                    <td className={eligible ? "vm-mono u-text-dim" : undefined}>
-                      {eligible ? (
-                        classCount(race)
+                      {eligible || showClasses ? (
+                        requirementText(race) || "—"
                       ) : (
                         <span className="osc-creation-class-reason u-fs-xs">
                           Needs {standing.note}
                         </span>
                       )}
                     </td>
+                    <td className="vm-mono">
+                      {formatModifiers(race.modifiers)}
+                    </td>
+                    {showClasses && (
+                      <td
+                        className={eligible ? "vm-mono u-text-dim" : undefined}
+                      >
+                        {eligible ? (
+                          classCount(race)
+                        ) : (
+                          <span className="osc-creation-class-reason u-fs-xs">
+                            Needs {standing.note}
+                          </span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}

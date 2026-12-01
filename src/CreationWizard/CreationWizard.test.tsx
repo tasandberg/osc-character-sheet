@@ -855,6 +855,7 @@ describe("CreationWizard", () => {
     open({ ...rules, races: [gnome], liftRaceClassLimits: true });
     enterScores(["13", "8", "7", "15", "10", "11"]);
     act(() => next().click());
+    expect(rows().map((r) => r.text)).toEqual(["Gnome—None"]);
     act(() => radio("Gnome").click());
     act(() => next().click());
     expect(rows().map((r) => r.text)).toEqual([
