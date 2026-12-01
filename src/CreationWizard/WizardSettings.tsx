@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
 import { Modal, VerticalTabs } from "@ui";
-import {
-  VellumCheckbox,
-  VellumField,
-  VellumSegmented,
-} from "@features/settings/controls";
+import { VellumCheckbox, VellumSegmented } from "@features/settings/controls";
 import { setSetting, useOscSettings } from "@src/OscSheet/settings";
 import type { RaceMode } from "./race/raceDraft";
 import { RollMethodsSettings } from "./scores/RollMethods";
@@ -52,14 +48,15 @@ function RaceAndClassSection() {
           Only matters when the world has race items.
         </div>
       </div>
-      <VellumField
-        label="Race limits"
-        helper={
-          raceAsClass
-            ? "Switch to separate race and class to lift race limits."
-            : "Optional rule."
-        }
-      >
+      <div className="vm-field">
+        <div className="u-stack u-gap-1">
+          <span className="vm-key">Race limits</span>
+          <div className="vm-field-helper">
+            {raceAsClass
+              ? "Switch to separate race and class to lift race limits."
+              : "Optional rule."}
+          </div>
+        </div>
         <div className="u-stack u-gap-2">
           <VellumCheckbox
             label="Any class for any race"
@@ -74,7 +71,7 @@ function RaceAndClassSection() {
             onChange={(checked) => setSetting("liftRaceLevelLimits", checked)}
           />
         </div>
-      </VellumField>
+      </div>
     </Section>
   );
 }
