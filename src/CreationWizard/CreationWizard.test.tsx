@@ -564,6 +564,19 @@ describe("CreationWizard", () => {
     expect(button("Custom")).toBeDefined();
   });
 
+  it("opens and closes the house rules repeatedly", () => {
+    setWorld({}, { isGM: true });
+    open();
+    const rulesOpen = () =>
+      !!host.ownerDocument.querySelector('[aria-label="House rules"]');
+    press("House rules · 0");
+    expect(rulesOpen()).toBe(true);
+    press("House rules · 0");
+    expect(rulesOpen()).toBe(false);
+    press("House rules · 0");
+    expect(rulesOpen()).toBe(true);
+  });
+
   it("places rolled totals on abilities and returns them to the pool", async () => {
     open();
     choose("3d6 and arrange");

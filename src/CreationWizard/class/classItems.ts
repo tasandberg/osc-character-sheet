@@ -3,6 +3,7 @@ import type {
   ClassLevelRow,
 } from "@ose-foundry-core/types";
 import { enrich, packs, TOME } from "../compendium";
+import { advancedHitDiceOn } from "../houseRuleSettings";
 import type { ClassDetail, ClassStats, CreationClass } from "../rules";
 import {
   ABILITIES,
@@ -29,7 +30,7 @@ export type ClassItemSystem = Pick<
   | "armourText"
   | "weaponsText"
   | "demihuman"
-> & { primeReqs: { ability: string }[] };
+> & { primeReqs: { ability: string }[]; advancedHitDie?: string };
 
 export type ClassItemDoc = {
   uuid: string;
@@ -87,7 +88,7 @@ export function creationClassFrom(doc: ClassItemDoc): CreationClass {
     primeRequisites: [
       ...new Set(s.primeReqs.map((r) => r.ability.toLowerCase())),
     ].filter(isAbility),
-    hitDie: s.hitDie,
+    hitDie: (advancedHitDiceOn() && s.advancedHitDie) || s.hitDie,
     maxLevel: Math.max(1, Math.min(s.maxLevel || Infinity, s.levels.length)),
     languages: s.languages ?? [],
     demihuman: !!s.demihuman,

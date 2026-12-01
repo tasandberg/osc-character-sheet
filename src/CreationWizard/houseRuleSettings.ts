@@ -6,6 +6,8 @@ export type HouseRuleSettings = {
   encumbranceOption: unknown;
   ascendingAC: unknown;
   maxHitPointsAtFirstLevel?: boolean;
+  advancedHitDice?: boolean;
+  multipleClasses?: boolean;
   raceMode?: RaceMode;
 };
 
@@ -45,6 +47,8 @@ export function houseRules({
   encumbranceOption,
   ascendingAC,
   maxHitPointsAtFirstLevel,
+  advancedHitDice,
+  multipleClasses,
   raceMode,
 }: HouseRuleSettings): HouseRule[] {
   const encumbrance =
@@ -72,23 +76,46 @@ export function houseRules({
           },
         ]
       : []),
+    ...(advancedHitDice
+      ? [
+          {
+            name: "Hit dice",
+            tag: "Advanced Hit Dice",
+            detail: "Classes use their optional higher Hit Die",
+          },
+        ]
+      : []),
+    ...(multipleClasses
+      ? [
+          {
+            name: "Classes",
+            tag: "Multiple classes",
+            detail: "Demihumans may take more than one class",
+          },
+        ]
+      : []),
     ...(raceMode ? [{ name: "Race", ...RACE_MODE[raceMode] }] : []),
   ];
 }
 
+const read = (key: string) => {
+  try {
+    const settings = game.settings as {
+      get(ns: string, key: string): unknown;
+    };
+    return settings.get(game.system.id, key);
+  } catch {
+    return undefined;
+  }
+};
+
+export const advancedHitDiceOn = () => read("advancedHitDice") === true;
+
 export function readHouseRuleSettings(): HouseRuleSettings {
-  const read = (key: string) => {
-    try {
-      const settings = game.settings as {
-        get(ns: string, key: string): unknown;
-      };
-      return settings.get(game.system.id, key);
-    } catch {
-      return undefined;
-    }
-  };
   return {
     encumbranceOption: read("encumbranceOption"),
     ascendingAC: read("ascendingAC"),
+    advancedHitDice: advancedHitDiceOn(),
+    multipleClasses: read("multipleClasses") === true,
   };
 }

@@ -7,10 +7,10 @@ type Props = { worldName: string; rules: HouseRule[]; compact?: boolean };
 
 export function HouseRules({ worldName, rules, compact }: Props) {
   const [anchor, setAnchor] = useState<Anchor | null>(null);
-  const toggle = (event: MouseEvent<HTMLButtonElement>) =>
-    setAnchor((open) =>
-      open ? null : event.currentTarget.getBoundingClientRect(),
-    );
+  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setAnchor((open) => (open ? null : rect));
+  };
   return (
     <>
       {!compact && (
