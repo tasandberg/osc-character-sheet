@@ -135,7 +135,7 @@ test.describe("creation wizard", () => {
   test("a GM adds a custom roll method that players can roll and that persists", async ({
     gamePage,
   }) => {
-    const label = "4d6 drop lowest";
+    const label = "4d6dl down the line";
     await enableWizard(gamePage);
     const openWizard = async () => {
       await gamePage.locator("#actors").getByRole("button", { name: "New Character" }).click();
@@ -145,7 +145,6 @@ test.describe("creation wizard", () => {
     try {
       const wizard = await openWizard();
       await wizard.getByRole("button", { name: "Wizard settings" }).click();
-      await wizard.getByRole("textbox", { name: "Label", exact: true }).fill(label);
       await wizard.getByRole("textbox", { name: "Formula", exact: true }).fill("4d6dl");
       await wizard.getByRole("button", { name: "Add", exact: true }).click();
       await expect(wizard.getByRole("checkbox", { name: new RegExp(label) })).toBeChecked();

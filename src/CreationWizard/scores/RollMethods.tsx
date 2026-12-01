@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Field, IconButton } from "@ui";
+import { Card, Field, IconButton } from "@ui";
 import {
   VellumCheckbox,
   VellumField,
@@ -37,11 +37,9 @@ export function RollMethodsSettings() {
   );
   const saveCustom = (next: RollMethod[]) =>
     setSetting("customScoreMethods", next);
-  const [label, setLabel] = useState("");
   const [formula, setFormula] = useState("");
   const [arrange, setArrange] = useState(false);
   const [error, setError] = useState<string>();
-  const labelId = useId();
   const formulaId = useId();
   const [needsOne, setNeedsOne] = useState(false);
   const offered =
@@ -54,24 +52,25 @@ export function RollMethodsSettings() {
   };
 
   const resetForm = () => {
-    setLabel("");
     setFormula("");
     setArrange(false);
     setError(undefined);
   };
 
   const add = async () => {
-    const problem = label.trim()
-      ? await scoreFormulaError(formula.trim())
-      : "Give the roll method a label";
+    const trimmed = formula.trim();
+    const label = `${trimmed} ${arrange ? "and arrange" : "down the line"}`;
+    const problem = methods.some((method) => method.label === label)
+      ? "That roll method is already listed"
+      : await scoreFormulaError(trimmed);
     setError(problem);
     if (problem) return;
     saveCustom([
       ...custom,
       {
         id: foundry.utils.randomID(),
-        label: label.trim(),
-        formula: formula.trim(),
+        label,
+        formula: trimmed,
         arrange,
         enabled: true,
       },
@@ -88,11 +87,7 @@ export function RollMethodsSettings() {
             return (
               <div key={method.id} className="u-row u-justify-between">
                 <VellumCheckbox
-                  label={
-                    setting
-                      ? method.label
-                      : `${method.label} · ${method.formula}${method.arrange ? " · arrange" : ""}`
-                  }
+                  label={method.label}
                   checked={method.enabled}
                   onChange={(enabled) =>
                     change(!enabled, () =>
@@ -141,53 +136,42 @@ export function RollMethodsSettings() {
           </p>
         )}
       </VellumField>
-      <VellumField label="Add a custom roll method">
-        <div className="u-grid-2">
-          <Field label="Label" htmlFor={labelId}>
-            <input
-              id={labelId}
-              className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-              value={label}
-              onChange={(event) => setLabel(event.target.value)}
-            />
-          </Field>
-          <Field
-            label="Formula"
-            htmlFor={formulaId}
-            hint="Use a Foundry roll formula, such as 4d6dl or 2d6+6."
-          >
-            <input
-              id={formulaId}
-              className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-              placeholder="4d6dl"
-              value={formula}
-              onChange={(event) => setFormula(event.target.value)}
-            />
-          </Field>
-        </div>
-        <div className="u-row u-items-end u-justify-between u-gap-3">
-          <Field label="Placement method">
-            <VellumSegmented
-              label="Placement method"
-              options={PLACEMENTS}
-              value={arrange ? "arrange" : "inOrder"}
-              onChange={(next) => setArrange(next === "arrange")}
-            />
-          </Field>
-          <button
-            type="button"
-            className="vm-btn vm-btn-secondary vm-btn-sm u-flex-none"
-            onClick={() => void add()}
-          >
-            Add
-          </button>
-        </div>
+      <Card className="u-stack u-gap-3">
+        <span className="vm-key">Add a custom roll method</span>
+        <Field
+          label="Formula"
+          htmlFor={formulaId}
+          hint="Use a Foundry roll formula, such as 4d6dl or 2d6+6."
+        >
+          <input
+            id={formulaId}
+            className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+            placeholder="4d6dl"
+            value={formula}
+            onChange={(event) => setFormula(event.target.value)}
+          />
+        </Field>
+        <Field label="Placement method">
+          <VellumSegmented
+            label="Placement method"
+            options={PLACEMENTS}
+            value={arrange ? "arrange" : "inOrder"}
+            onChange={(next) => setArrange(next === "arrange")}
+          />
+        </Field>
         {error && (
           <p role="alert" className="vm-field-error">
             {error}
           </p>
         )}
-      </VellumField>
+        <button
+          type="button"
+          className="vm-btn vm-btn-secondary vm-btn-sm tw:self-start"
+          onClick={() => void add()}
+        >
+          Add
+        </button>
+      </Card>
     </div>
   );
 }

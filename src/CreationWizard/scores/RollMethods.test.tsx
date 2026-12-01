@@ -108,15 +108,15 @@ describe("Roll methods", () => {
     expect(alerts()).toEqual(["At least one roll method is required"]);
   });
 
-  it("adds nothing when the label is missing or the formula is invalid", async () => {
+  it("adds nothing when the formula is invalid or the method is already listed", async () => {
     const offered = checkboxes().map((box) => box.label);
-    await pressAsync("Add");
-    expect(alerts()).toEqual(["Give the roll method a label"]);
-
-    type("Label", "Heroic");
     type("Formula", "lots of dice");
     await pressAsync("Add");
     expect(alerts()[0]).toContain("roll formula");
+
+    type("Formula", "3d6");
+    await pressAsync("Add");
+    expect(alerts()).toEqual(["That roll method is already listed"]);
     expect(checkboxes().map((box) => box.label)).toEqual(offered);
   });
 });
