@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cx } from "@ui/cx";
 import { ChoiceIcon } from "../ChoiceIcon";
 import { MoreBelow } from "../MoreBelow";
 import type { CreationClass, CreationRules } from "../rules";
 import { ScoreLine } from "../scores/ScoreLine";
+import { warmCompendiumDetail } from "../useCompendiumDetail";
 import type { AbilityScores } from "../scores/scoresDraft";
 import {
   formatModifiers,
@@ -41,6 +42,12 @@ export function RaceStep({
   const paneRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
   const showClasses = !rules.liftRaceClassLimits;
+  const racesKey = races.map((race) => race.uuid).join(" ");
+  const { raceDetail } = rules;
+  useEffect(() => {
+    for (const uuid of racesKey.split(" ").filter(Boolean))
+      warmCompendiumDetail(uuid, raceDetail);
+  }, [racesKey, raceDetail]);
   return (
     <div className="osc-creation-split osc-creation-class-step">
       <div
