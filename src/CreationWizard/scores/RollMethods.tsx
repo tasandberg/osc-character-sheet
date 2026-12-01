@@ -137,7 +137,9 @@ export function RollMethodsSettings() {
         )}
       </VellumField>
       <Card className="u-stack u-gap-3">
-        <span className="vm-key">Add a custom roll method</span>
+        <h5 className="u-m-0 u-fs-md u-text tw:font-sans tw:font-semibold">
+          Add a custom roll method
+        </h5>
         <Field
           label="Formula"
           htmlFor={formulaId}
