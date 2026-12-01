@@ -1,6 +1,10 @@
-import { useState } from "react";
-import { IconButton } from "@ui";
-import { VellumCheckbox, VellumField } from "@features/settings/controls";
+import { useId, useState } from "react";
+import { Field, IconButton } from "@ui";
+import {
+  VellumCheckbox,
+  VellumField,
+  VellumSegmented,
+} from "@features/settings/controls";
 import { setSetting, useOscSettings } from "@src/OscSheet/settings";
 import { scoreFormulaError } from "./scoreFormula";
 import {
@@ -15,6 +19,11 @@ const BUILT_IN_SETTINGS = {
   [IN_ORDER.id]: "allowScoresInOrder",
   [ARRANGE.id]: "allowScoresArrange",
 } as Record<string, "allowScoresInOrder" | "allowScoresArrange" | undefined>;
+
+const PLACEMENTS: { value: "inOrder" | "arrange"; label: string }[] = [
+  { value: "inOrder", label: "Down the line" },
+  { value: "arrange", label: "Arrange" },
+];
 
 export function RollMethodsSettings() {
   const settings = useOscSettings();
@@ -32,6 +41,8 @@ export function RollMethodsSettings() {
   const [formula, setFormula] = useState("");
   const [arrange, setArrange] = useState(false);
   const [error, setError] = useState<string>();
+  const labelId = useId();
+  const formulaId = useId();
   const [needsOne, setNeedsOne] = useState(false);
   const offered =
     methods.filter((method) => method.enabled).length +
@@ -131,24 +142,38 @@ export function RollMethodsSettings() {
         )}
       </VellumField>
       <VellumField label="Add a custom roll method">
-        <div className="vm-field-helper">
-          Use a Foundry roll formula, such as 4d6dl or 2d6+6.
+        <div className="u-grid-2">
+          <Field label="Label" htmlFor={labelId}>
+            <input
+              id={labelId}
+              className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+              value={label}
+              onChange={(event) => setLabel(event.target.value)}
+            />
+          </Field>
+          <Field
+            label="Formula"
+            htmlFor={formulaId}
+            hint="Use a Foundry roll formula, such as 4d6dl or 2d6+6."
+          >
+            <input
+              id={formulaId}
+              className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+              placeholder="4d6dl"
+              value={formula}
+              onChange={(event) => setFormula(event.target.value)}
+            />
+          </Field>
         </div>
-        <div className="u-row u-gap-2">
-          <input
-            className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-            aria-label="Roll method label"
-            placeholder="Label"
-            value={label}
-            onChange={(event) => setLabel(event.target.value)}
-          />
-          <input
-            className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-            aria-label="Roll formula"
-            placeholder="Formula"
-            value={formula}
-            onChange={(event) => setFormula(event.target.value)}
-          />
+        <div className="u-row u-items-end u-justify-between u-gap-3">
+          <Field label="Placement method">
+            <VellumSegmented
+              label="Placement method"
+              options={PLACEMENTS}
+              value={arrange ? "arrange" : "inOrder"}
+              onChange={(next) => setArrange(next === "arrange")}
+            />
+          </Field>
           <button
             type="button"
             className="vm-btn vm-btn-secondary vm-btn-sm u-flex-none"
@@ -162,11 +187,6 @@ export function RollMethodsSettings() {
             {error}
           </p>
         )}
-        <VellumCheckbox
-          label="Players arrange the totals"
-          checked={arrange}
-          onChange={setArrange}
-        />
       </VellumField>
     </div>
   );

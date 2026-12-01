@@ -74,9 +74,9 @@ const alerts = () =>
   [...host.querySelectorAll('[role="alert"]')].map((el) => el.textContent);
 
 function type(label: string, value: string) {
-  const input = host.querySelector<HTMLInputElement>(
-    `input[aria-label="${label}"]`,
-  )!;
+  const input = [...host.querySelectorAll("label")].find(
+    (element) => element.textContent === label,
+  )!.control as HTMLInputElement;
   const setValue = Object.getOwnPropertyDescriptor(
     HTMLInputElement.prototype,
     "value",
@@ -113,8 +113,8 @@ describe("Roll methods", () => {
     await pressAsync("Add");
     expect(alerts()).toEqual(["Give the roll method a label"]);
 
-    type("Roll method label", "Heroic");
-    type("Roll formula", "lots of dice");
+    type("Label", "Heroic");
+    type("Formula", "lots of dice");
     await pressAsync("Add");
     expect(alerts()[0]).toContain("roll formula");
     expect(checkboxes().map((box) => box.label)).toEqual(offered);
