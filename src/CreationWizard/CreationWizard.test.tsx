@@ -563,7 +563,9 @@ describe("CreationWizard", () => {
       host.querySelector('[aria-label="Campaign house rules"]'),
     ).toBeNull();
     press("Wizard settings");
-    expect(button("Custom")).toBeDefined();
+    expect(button("Ability scores")!.getAttribute("aria-selected")).toBe(
+      "true",
+    );
   });
 
   it("opens and closes the house rules repeatedly", () => {
@@ -743,7 +745,13 @@ describe("CreationWizard", () => {
     expect(currentStep()).toBe("2Race");
 
     press("Wizard settings");
+    press("Race and class");
     choose("Race as class");
+    expect(
+      [...host.querySelectorAll("label")]
+        .find((l) => l.textContent === "No race level limits")!
+        .querySelector("input")!.disabled,
+    ).toBe(true);
     expect(stepNames()).not.toContain("2Race");
     expect(stepNames()).toHaveLength(5);
     expect(currentStep()).toBe("2Class");
@@ -835,8 +843,8 @@ describe("CreationWizard", () => {
     act(() => radio("Human").click());
     act(() => next().click());
     expect(rows().map((r) => r.text)).toEqual([
-      "FighterSTR1d8—+5% from STR 13",
-      "ThiefDEX1d4—+5% from DEX 15",
+      "FighterSTR1d8+5% from STR 13",
+      "ThiefDEX1d4+5% from DEX 15",
     ]);
   });
 
@@ -847,6 +855,7 @@ describe("CreationWizard", () => {
     open({ ...rules, races: [gnome], liftRaceClassLimits: true });
     enterScores(["13", "8", "7", "15", "10", "11"]);
     act(() => next().click());
+    expect(rows().map((r) => r.text)).toEqual(["Gnome—None"]);
     act(() => radio("Gnome").click());
     act(() => next().click());
     expect(rows().map((r) => r.text)).toEqual([
@@ -1042,6 +1051,7 @@ describe("CreationWizard details", () => {
     act(() => next().click());
     act(() => radio("Dwarf").click());
     act(() => next().click());
+    expect(host.querySelector("thead")!.textContent).not.toContain("Max level");
     act(() => radio("Thief").click());
     await act(async () => next().click());
 

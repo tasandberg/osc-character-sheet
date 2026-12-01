@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cx } from "@ui/cx";
 import { ChoiceIcon } from "../ChoiceIcon";
 import { MoreBelow } from "../MoreBelow";
 import type { CreationClass, CreationRules } from "../rules";
 import { ScoreLine } from "../scores/ScoreLine";
+import { warmCompendiumDetail } from "../useCompendiumDetail";
 import type { AbilityScores } from "../scores/scoresDraft";
 import {
   formatModifiers,
@@ -18,7 +19,10 @@ type Props = {
   classes: CreationClass[];
   scores: AbilityScores;
   chosen?: CreationRace;
-  rules: Pick<CreationRules, "raceDetail" | "raceScores">;
+  rules: Pick<
+    CreationRules,
+    "raceDetail" | "raceScores" | "liftRaceClassLimits"
+  >;
   onChoose: (race: CreationRace) => void;
 };
 
@@ -37,16 +41,27 @@ export function RaceStep({
 }: Props) {
   const paneRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
+  const showClasses = !rules.liftRaceClassLimits;
+  const racesKey = races.map((race) => race.uuid).join(" ");
+  const { raceDetail } = rules;
+  useEffect(() => {
+    for (const uuid of racesKey.split(" ").filter(Boolean))
+      warmCompendiumDetail(uuid, raceDetail);
+  }, [racesKey, raceDetail]);
   return (
     <div className="osc-creation-split osc-creation-class-step">
       <div
         ref={paneRef}
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
-        <div className="vm-sheet-head">
-          <h2 className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}>
-            Choose a Race
-          </h2>
+        <div className="u-stack u-gap-1">
+          <div className="vm-sheet-head">
+            <h2
+              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+            >
+              Choose a Race
+            </h2>
+          </div>
           <ScoreLine scores={scores} label="Your scores" />
         </div>
         <fieldset>
@@ -60,7 +75,7 @@ export function RaceStep({
                 <th>Race</th>
                 <th>Requires</th>
                 <th>Ability mods</th>
-                <th>Classes</th>
+                {showClasses && <th>Classes</th>}
               </tr>
             </thead>
             <tbody>
@@ -101,19 +116,31 @@ export function RaceStep({
                         {race.name}
                       </span>
                     </td>
-                    <td className="vm-mono">{requirementText(race) || "—"}</td>
                     <td className="vm-mono">
-                      {formatModifiers(race.modifiers)}
-                    </td>
-                    <td className={eligible ? "vm-mono u-text-dim" : undefined}>
-                      {eligible ? (
-                        classCount(race)
+                      {eligible || showClasses ? (
+                        requirementText(race) || "—"
                       ) : (
                         <span className="osc-creation-class-reason u-fs-xs">
                           Needs {standing.note}
                         </span>
                       )}
                     </td>
+                    <td className="vm-mono">
+                      {formatModifiers(race.modifiers)}
+                    </td>
+                    {showClasses && (
+                      <td
+                        className={eligible ? "vm-mono u-text-dim" : undefined}
+                      >
+                        {eligible ? (
+                          classCount(race)
+                        ) : (
+                          <span className="osc-creation-class-reason u-fs-xs">
+                            Needs {standing.note}
+                          </span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}

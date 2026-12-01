@@ -62,10 +62,12 @@ export function VellumCheckbox({
   label,
   checked,
   onChange,
+  disabled,
 }: {
   label: ReactNode;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  disabled?: boolean;
 }) {
   return (
     <label className="vm-check vm-check-teal">
@@ -73,6 +75,7 @@ export function VellumCheckbox({
         type="checkbox"
         className="vm-check-input"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
       />
       <span className="vm-check-box">

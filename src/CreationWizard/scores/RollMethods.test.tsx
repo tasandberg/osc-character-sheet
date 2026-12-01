@@ -59,7 +59,6 @@ const button = (name: string) =>
     (b) =>
       b.getAttribute("aria-label") === name || b.textContent?.trim() === name,
   )!;
-const press = (name: string) => act(() => button(name).click());
 const pressAsync = (name: string) =>
   act(async () => {
     button(name).click();
@@ -75,9 +74,9 @@ const alerts = () =>
   [...host.querySelectorAll('[role="alert"]')].map((el) => el.textContent);
 
 function type(label: string, value: string) {
-  const input = host.querySelector<HTMLInputElement>(
-    `input[aria-label="${label}"]`,
-  )!;
+  const input = [...host.querySelectorAll("label")].find(
+    (element) => element.textContent === label,
+  )!.control as HTMLInputElement;
   const setValue = Object.getOwnPropertyDescriptor(
     HTMLInputElement.prototype,
     "value",
@@ -94,13 +93,13 @@ describe("Roll methods", () => {
     expect(
       host.querySelector('[role=radiogroup][aria-label="Roll method"]'),
     ).not.toBeNull();
-    expect(button("Custom")).toBeDefined();
+    expect(button("Add")).toBeDefined();
 
     toggle("3d6 and arrange");
     expect(
       host.querySelector('[role=radiogroup][aria-label="Roll method"]'),
     ).toBeNull();
-    expect(button("Custom")).toBeDefined();
+    expect(button("Add")).toBeDefined();
   });
 
   it("keeps the last offered method ticked and says one is required", () => {
@@ -109,17 +108,43 @@ describe("Roll methods", () => {
     expect(alerts()).toEqual(["At least one roll method is required"]);
   });
 
-  it("adds nothing when the label is missing or the formula is invalid", async () => {
+  it("adds nothing when the formula is invalid or the method is already listed", async () => {
     const offered = checkboxes().map((box) => box.label);
-    press("Custom");
-    await pressAsync("Add");
-    expect(alerts()).toEqual(["Give the roll method a label"]);
-
-    type("Roll method label", "Heroic");
-    type("Roll formula", "lots of dice");
+    expect(button("Add").disabled).toBe(true);
+    type("Formula", "lots of dice");
     await pressAsync("Add");
     expect(alerts()[0]).toContain("roll formula");
-    press("Roll methods");
+
+    type("Formula", "3d6");
+    await pressAsync("Add");
+    expect(alerts()).toEqual(["That roll method is already listed"]);
     expect(checkboxes().map((box) => box.label)).toEqual(offered);
+  });
+});
+
+describe("Wizard settings", () => {
+  it("moves between sections with the arrow keys", () => {
+    const tabs = () => [...host.querySelectorAll<HTMLElement>("[role=tab]")];
+    const selected = () =>
+      tabs().find((tab) => tab.getAttribute("aria-selected") === "true")!;
+    const key = (name: string) =>
+      act(() => {
+        document.activeElement!.dispatchEvent(
+          new KeyboardEvent("keydown", { key: name, bubbles: true }),
+        );
+      });
+
+    act(() => tabs()[0].focus());
+    key("ArrowDown");
+    expect(document.activeElement).toBe(selected());
+    expect(selected().textContent).toBe("Hit points");
+    expect(host.querySelector("[role=tabpanel]")!.textContent).toContain(
+      "Maximum hit points at 1st level",
+    );
+
+    key("ArrowDown");
+    key("ArrowDown");
+    key("ArrowDown");
+    expect(selected().textContent).toBe("Ability scores");
   });
 });

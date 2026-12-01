@@ -37,6 +37,10 @@ export function ClassStep({
   const shown = race
     ? classes.filter((cls) => allowed(cls) && !cls.demihuman)
     : classes;
+  const raceMaxLevel = (cls: CreationClass) =>
+    restrictions?.maxLevel?.(cls.name);
+  const showMaxLevel =
+    !!race && shown.some((cls) => raceMaxLevel(cls) !== undefined);
   const closed = race
     ? classes
         .filter((cls) => !allowed(cls) && !cls.demihuman)
@@ -56,11 +60,15 @@ export function ClassStep({
         ref={paneRef}
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
-        <div className="vm-sheet-head">
-          <h2 className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}>
-            Choose a Class
-          </h2>
-          {race && <span className="vm-sheet-head-hint">as {race.name}</span>}
+        <div className="u-stack u-gap-1">
+          <div className="vm-sheet-head">
+            <h2
+              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+            >
+              Choose a Class
+            </h2>
+            {race && <span className="vm-sheet-head-hint">as {race.name}</span>}
+          </div>
           <ScoreLine
             scores={scores}
             label={race ? `Your scores as ${race.name}` : "Your scores"}
@@ -85,7 +93,7 @@ export function ClassStep({
                   <th>Prime req.</th>
                   {!race && <th>Requires</th>}
                   <th>HD</th>
-                  {race && <th>Max level</th>}
+                  {showMaxLevel && <th>Max level</th>}
                   <th>XP adjustment</th>
                 </tr>
               </thead>
@@ -147,9 +155,9 @@ export function ClassStep({
                         </td>
                       )}
                       <td className="vm-mono">{cls.hitDie}</td>
-                      {race && (
+                      {showMaxLevel && (
                         <td className="vm-mono">
-                          {formatMaxLevel(restrictions?.maxLevel?.(cls.name))}
+                          {formatMaxLevel(raceMaxLevel(cls))}
                         </td>
                       )}
                       <td className={eligible ? "vm-mono" : undefined}>
