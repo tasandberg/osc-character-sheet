@@ -1,7 +1,11 @@
 import { useState, type MouseEvent } from "react";
 import type { AttackKind, OSEActor, OSESave, OseItem } from "@domain/types";
 import { skipRollDialog } from "@domain/rolls/skipRollDialog";
-import { buildWeaponAttack } from "@domain/rolls/weaponAttack";
+import {
+  UNARMED_WEAPON_ID,
+  buildWeaponAttack,
+  unarmedWeapon,
+} from "@domain/rolls/weaponAttack";
 import type { RollSpec } from "@domain/vm-types";
 import { selectAbilities } from "@features/actions/abilities";
 import { selectAttackHint, selectAttacks } from "@features/actions/attacks";
@@ -55,7 +59,10 @@ export function ActionsView({ actor }: Props) {
   const onRoll = (spec: RollSpec) => void postRollCard(actor, spec);
   // Straight to OSE's attack roll — the row's mode switch replaces its range dialog.
   const onAttack = (itemId: string, kind: AttackKind, event: MouseEvent) => {
-    const weapon = actor.system.weapons.find((w) => w._id === itemId);
+    const weapon =
+      itemId === UNARMED_WEAPON_ID
+        ? unarmedWeapon()
+        : actor.system.weapons.find((w) => w._id === itemId);
     if (!weapon) return;
     const { rollData, type } = buildWeaponAttack(actor, weapon, kind);
     actor.targetAttack(rollData, type, {

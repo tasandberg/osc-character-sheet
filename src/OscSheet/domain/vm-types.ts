@@ -115,6 +115,7 @@ export interface AttackMode {
 export interface AttackVM {
   id: string;
   itemId: string;
+  synthetic?: boolean;
   name: string;
   img: string;
   /** One per attack mode, melee before missile. length 1 = a single static tag. */

@@ -91,6 +91,32 @@ describe("AttacksTable", () => {
     expect(onAttack.mock.calls[0][1]).toBe("missile");
   });
 
+  it("shows an item-less attack as plain text that can still be rolled", () => {
+    const unarmed: AttackVM = {
+      ...dagger,
+      id: "unarmed",
+      itemId: "unarmed",
+      name: "Unarmed",
+      synthetic: true,
+    };
+    const onAttack = vi.fn();
+    act(() =>
+      root.render(<AttacksTable attacks={[unarmed]} onAttack={onAttack} onOpen={vi.fn()} />),
+    );
+
+    expect(container.textContent).toContain("Unarmed");
+    expect(container.querySelector('[title="Open Unarmed"]')).toBeNull();
+
+    const attack = container.querySelector<HTMLButtonElement>(
+      '[aria-label="Attack with Unarmed"]',
+    )!;
+    act(() => {
+      attack.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    });
+
+    expect(onAttack.mock.calls[0].slice(0, 2)).toEqual(["unarmed", "melee"]);
+  });
+
   describe("targeting", () => {
     const goblin = {
       id: "tok-goblin",
