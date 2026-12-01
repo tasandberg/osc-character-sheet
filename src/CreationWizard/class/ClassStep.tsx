@@ -60,11 +60,15 @@ export function ClassStep({
         ref={paneRef}
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
-        <div className="vm-sheet-head">
-          <h2 className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}>
-            Choose a Class
-          </h2>
-          {race && <span className="vm-sheet-head-hint">as {race.name}</span>}
+        <div className="u-stack u-gap-1">
+          <div className="vm-sheet-head">
+            <h2
+              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+            >
+              Choose a Class
+            </h2>
+            {race && <span className="vm-sheet-head-hint">as {race.name}</span>}
+          </div>
           <ScoreLine
             scores={scores}
             label={race ? `Your scores as ${race.name}` : "Your scores"}

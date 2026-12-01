@@ -54,10 +54,14 @@ export function RaceStep({
         ref={paneRef}
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
-        <div className="vm-sheet-head">
-          <h2 className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}>
-            Choose a Race
-          </h2>
+        <div className="u-stack u-gap-1">
+          <div className="vm-sheet-head">
+            <h2
+              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+            >
+              Choose a Race
+            </h2>
+          </div>
           <ScoreLine scores={scores} label="Your scores" />
         </div>
         <fieldset>
