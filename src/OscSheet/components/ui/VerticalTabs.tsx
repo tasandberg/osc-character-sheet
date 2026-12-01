@@ -60,7 +60,7 @@ export function VerticalTabs({ label, tabs, className }: Props) {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setSelectedId(tab.id)}
               onKeyDown={(event) => onKeyDown(index, event)}
-              className="vm-tab tw:font-sans tw:font-semibold tw:whitespace-nowrap"
+              className="vm-tab tw:border-b-0! tw:font-sans tw:font-semibold tw:whitespace-nowrap"
             >
               {tab.label}
             </button>

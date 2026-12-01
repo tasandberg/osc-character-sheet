@@ -44,14 +44,14 @@ function RaceAndClassSection() {
           value={settings.raceMode}
           onChange={(next) => setSetting("raceMode", next)}
         />
-        <div className="vm-field-helper">
+        <div className="vm-field-helper u-text-muted">
           Only matters when the world has race items.
         </div>
       </div>
       <div className="vm-field">
         <div className="u-stack u-gap-1">
           <span className="vm-key">Race limits</span>
-          <div className="vm-field-helper">
+          <div className="vm-field-helper u-text-muted">
             {raceAsClass
               ? "Switch to separate race and class to lift race limits."
               : "Optional rule."}
