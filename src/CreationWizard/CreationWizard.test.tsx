@@ -843,8 +843,8 @@ describe("CreationWizard", () => {
     act(() => radio("Human").click());
     act(() => next().click());
     expect(rows().map((r) => r.text)).toEqual([
-      "FighterSTR1d8—+5% from STR 13",
-      "ThiefDEX1d4—+5% from DEX 15",
+      "FighterSTR1d8+5% from STR 13",
+      "ThiefDEX1d4+5% from DEX 15",
     ]);
   });
 
@@ -1051,6 +1051,7 @@ describe("CreationWizard details", () => {
     act(() => next().click());
     act(() => radio("Dwarf").click());
     act(() => next().click());
+    expect(host.querySelector("thead")!.textContent).not.toContain("Max level");
     act(() => radio("Thief").click());
     await act(async () => next().click());
 
