@@ -1,4 +1,5 @@
-import { Modal } from "@ui";
+import type { ReactNode } from "react";
+import { Modal, VerticalTabs } from "@ui";
 import {
   VellumCheckbox,
   VellumField,
@@ -13,6 +14,71 @@ const RACE_MODES: { value: RaceMode; label: string }[] = [
   { value: "asClass", label: "Race as class" },
 ];
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="u-stack u-gap-4">
+      <h4 className="vm-section-title u-m-0">{title}</h4>
+      {children}
+    </div>
+  );
+}
+
+function HitPointsSection() {
+  const settings = useOscSettings();
+  return (
+    <Section title="Hit points">
+      <VellumCheckbox
+        label="Maximum hit points at 1st level"
+        checked={settings.maxHitPointsAtFirstLevel}
+        onChange={(checked) => setSetting("maxHitPointsAtFirstLevel", checked)}
+      />
+    </Section>
+  );
+}
+
+function RaceAndClassSection() {
+  const settings = useOscSettings();
+  const raceAsClass = settings.raceMode === "asClass";
+  return (
+    <Section title="Race and class">
+      <div className="u-stack u-gap-2">
+        <VellumSegmented
+          label="Race and class"
+          options={RACE_MODES}
+          value={settings.raceMode}
+          onChange={(next) => setSetting("raceMode", next)}
+        />
+        <div className="vm-field-helper">
+          Only matters when the world has race items.
+        </div>
+      </div>
+      <VellumField
+        label="Race limits"
+        helper={
+          raceAsClass
+            ? "Switch to separate race and class to lift race limits."
+            : "Optional rule."
+        }
+      >
+        <div className="u-stack u-gap-2">
+          <VellumCheckbox
+            label="Any class for any race"
+            checked={settings.liftRaceClassLimits}
+            disabled={raceAsClass}
+            onChange={(checked) => setSetting("liftRaceClassLimits", checked)}
+          />
+          <VellumCheckbox
+            label="No race level limits"
+            checked={settings.liftRaceLevelLimits}
+            disabled={raceAsClass}
+            onChange={(checked) => setSetting("liftRaceLevelLimits", checked)}
+          />
+        </div>
+      </VellumField>
+    </Section>
+  );
+}
+
 export function WizardSettings({
   open,
   onClose,
@@ -20,7 +86,6 @@ export function WizardSettings({
   open: boolean;
   onClose: () => void;
 }) {
-  const settings = useOscSettings();
   if (!open) return null;
 
   return (
@@ -28,63 +93,32 @@ export function WizardSettings({
       open={open}
       title={<span className="vm-heading">Wizard settings</span>}
       onClose={onClose}
-      footer={
-        <button
-          type="button"
-          className="vm-btn vm-btn-secondary"
-          onClick={onClose}
-        >
-          Close
-        </button>
-      }
       className="modal-inset osc-settings-modal osc-wizard-settings-modal"
     >
-      <div className="osc-wizard-settings-columns">
-        <RollMethodsSettings />
-        <div className="u-stack u-gap-6">
-          <VellumField label="Hit points">
-            <VellumCheckbox
-              label="Maximum hit points at 1st level"
-              checked={settings.maxHitPointsAtFirstLevel}
-              onChange={(checked) =>
-                setSetting("maxHitPointsAtFirstLevel", checked)
-              }
-            />
-          </VellumField>
-          <VellumField
-            label="Race and class"
-            helper="Only matters when the world has race items."
-          >
-            <VellumSegmented
-              label="Race and class"
-              options={RACE_MODES}
-              value={settings.raceMode}
-              onChange={(next) => setSetting("raceMode", next)}
-            />
-          </VellumField>
-          <VellumField
-            label="Race limits"
-            helper="Optional rule. Only applies when race and class are separate."
-          >
-            <div className="u-stack u-gap-2">
-              <VellumCheckbox
-                label="Any class for any race"
-                checked={settings.liftRaceClassLimits}
-                onChange={(checked) =>
-                  setSetting("liftRaceClassLimits", checked)
-                }
-              />
-              <VellumCheckbox
-                label="No race level limits"
-                checked={settings.liftRaceLevelLimits}
-                onChange={(checked) =>
-                  setSetting("liftRaceLevelLimits", checked)
-                }
-              />
-            </div>
-          </VellumField>
-        </div>
-      </div>
+      <VerticalTabs
+        label="Wizard settings"
+        tabs={[
+          {
+            id: "scores",
+            label: "Ability scores",
+            content: (
+              <Section title="Ability scores">
+                <RollMethodsSettings />
+              </Section>
+            ),
+          },
+          {
+            id: "hitPoints",
+            label: "Hit points",
+            content: <HitPointsSection />,
+          },
+          {
+            id: "raceAndClass",
+            label: "Race and class",
+            content: <RaceAndClassSection />,
+          },
+        ]}
+      />
     </Modal>
   );
 }

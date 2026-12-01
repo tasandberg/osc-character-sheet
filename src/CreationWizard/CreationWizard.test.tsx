@@ -563,7 +563,9 @@ describe("CreationWizard", () => {
       host.querySelector('[aria-label="Campaign house rules"]'),
     ).toBeNull();
     press("Wizard settings");
-    expect(button("Custom")).toBeDefined();
+    expect(button("Ability scores")!.getAttribute("aria-selected")).toBe(
+      "true",
+    );
   });
 
   it("opens and closes the house rules repeatedly", () => {
@@ -743,7 +745,13 @@ describe("CreationWizard", () => {
     expect(currentStep()).toBe("2Race");
 
     press("Wizard settings");
+    press("Race and class");
     choose("Race as class");
+    expect(
+      [...host.querySelectorAll("label")]
+        .find((l) => l.textContent === "No race level limits")!
+        .querySelector("input")!.disabled,
+    ).toBe(true);
     expect(stepNames()).not.toContain("2Race");
     expect(stepNames()).toHaveLength(5);
     expect(currentStep()).toBe("2Class");

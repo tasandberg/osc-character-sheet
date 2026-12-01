@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { IconButton, Tabs } from "@ui";
-import { VellumCheckbox } from "@features/settings/controls";
+import { IconButton } from "@ui";
+import { VellumCheckbox, VellumField } from "@features/settings/controls";
 import { setSetting, useOscSettings } from "@src/OscSheet/settings";
 import { scoreFormulaError } from "./scoreFormula";
 import {
@@ -28,7 +28,6 @@ export function RollMethodsSettings() {
   );
   const saveCustom = (next: RollMethod[]) =>
     setSetting("customScoreMethods", next);
-  const [adding, setAdding] = useState(false);
   const [label, setLabel] = useState("");
   const [formula, setFormula] = useState("");
   const [arrange, setArrange] = useState(false);
@@ -44,7 +43,6 @@ export function RollMethodsSettings() {
   };
 
   const resetForm = () => {
-    setAdding(false);
     setLabel("");
     setFormula("");
     setArrange(false);
@@ -71,59 +69,9 @@ export function RollMethodsSettings() {
   };
 
   return (
-    <div className="u-stack u-gap-4">
-      <Tabs
-        variant="folder"
-        className="osc-wizard-settings-tabs"
-        tabs={[
-          { id: "methods", label: "Roll methods" },
-          { id: "custom", label: "Custom" },
-        ]}
-        active={adding ? "custom" : "methods"}
-        onSelect={(id) => setAdding(id === "custom")}
-      />
-      {adding ? (
-        <div className="vm-field">
-          <div className="vm-field-helper">
-            Add a custom roll method for ability scores. Use a Foundry roll
-            formula, such as 4d6dl or 2d6+6.
-          </div>
-          <div className="u-row u-gap-2">
-            <input
-              className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-              aria-label="Roll method label"
-              placeholder="Label"
-              value={label}
-              onChange={(event) => setLabel(event.target.value)}
-            />
-            <input
-              className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-              aria-label="Roll formula"
-              placeholder="Formula"
-              value={formula}
-              onChange={(event) => setFormula(event.target.value)}
-            />
-            <button
-              type="button"
-              className="vm-btn vm-btn-secondary vm-btn-sm u-flex-none"
-              onClick={() => void add()}
-            >
-              Add
-            </button>
-          </div>
-          {error && (
-            <p role="alert" className="vm-field-error">
-              {error}
-            </p>
-          )}
-          <VellumCheckbox
-            label="Players arrange the totals"
-            checked={arrange}
-            onChange={setArrange}
-          />
-        </div>
-      ) : (
-        <div className="vm-field">
+    <div className="u-stack u-gap-6">
+      <VellumField label="Roll methods">
+        <div className="u-stack u-gap-2">
           {methods.map((method) => {
             const setting = BUILT_IN_SETTINGS[method.id];
             return (
@@ -175,13 +123,51 @@ export function RollMethodsSettings() {
               change(!checked, () => setSetting("allowScoresManual", checked))
             }
           />
-          {needsOne && (
-            <p role="alert" className="vm-field-error">
-              At least one roll method is required
-            </p>
-          )}
         </div>
-      )}
+        {needsOne && (
+          <p role="alert" className="vm-field-error">
+            At least one roll method is required
+          </p>
+        )}
+      </VellumField>
+      <VellumField label="Add a custom roll method">
+        <div className="vm-field-helper">
+          Use a Foundry roll formula, such as 4d6dl or 2d6+6.
+        </div>
+        <div className="u-row u-gap-2">
+          <input
+            className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+            aria-label="Roll method label"
+            placeholder="Label"
+            value={label}
+            onChange={(event) => setLabel(event.target.value)}
+          />
+          <input
+            className="vm-input u-flex-1 tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+            aria-label="Roll formula"
+            placeholder="Formula"
+            value={formula}
+            onChange={(event) => setFormula(event.target.value)}
+          />
+          <button
+            type="button"
+            className="vm-btn vm-btn-secondary vm-btn-sm u-flex-none"
+            onClick={() => void add()}
+          >
+            Add
+          </button>
+        </div>
+        {error && (
+          <p role="alert" className="vm-field-error">
+            {error}
+          </p>
+        )}
+        <VellumCheckbox
+          label="Players arrange the totals"
+          checked={arrange}
+          onChange={setArrange}
+        />
+      </VellumField>
     </div>
   );
 }

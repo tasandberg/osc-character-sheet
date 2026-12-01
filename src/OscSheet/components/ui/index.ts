@@ -22,6 +22,7 @@ export { Check } from "./Check";
 export { Radio } from "./Radio";
 export { PillSelect } from "./PillSelect";
 export { Tabs } from "./Tabs";
+export { VerticalTabs } from "./VerticalTabs";
 export { ProgressBar } from "./ProgressBar";
 export { Die } from "./Die";
 export { Modal } from "./Modal";
