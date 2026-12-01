@@ -92,6 +92,13 @@ describe("selectFeatures", () => {
     expect(selectFeatures(actor)[0].requiresLabel).toBe("Magic-User");
   });
 
+  it("keeps comma-separated requirements readable in the tag label", () => {
+    const actor = actorWith([
+      ability({ _id: "a1", name: "Read Languages", system: { requirements: "thief, level 4" } }),
+    ]);
+    expect(selectFeatures(actor)[0].requiresLabel).toBe("Thief, Level 4");
+  });
+
   it("leaves requiresLabel undefined when requirements is unset", () => {
     const actor = actorWith([ability({ _id: "a1", name: "Generic", system: {} })]);
     expect(selectFeatures(actor)[0].requiresLabel).toBeUndefined();

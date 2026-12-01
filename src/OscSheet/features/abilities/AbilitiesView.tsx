@@ -14,8 +14,10 @@ import {
 import {
   grantingItems,
   groupAbilities,
+  groupKey,
   hasMissingAbilities,
   itemKey,
+  NO_GROUP,
   useGrantLinks,
   type GrantingItem,
   type GrantLinks,
@@ -37,15 +39,21 @@ function FeatureList({ features }: { features: FeatureVM[] }) {
 
 function AbilitySection({
   title,
+  group,
   controls,
   children,
 }: {
   title: string;
+  group?: string;
   controls?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="osc-section" aria-label={title}>
+    <section
+      className="osc-section"
+      aria-label={title}
+      data-ability-group={group}
+    >
       <SectionHeader title={title} controls={controls} />
       {children}
     </section>
@@ -64,7 +72,11 @@ function GrantingSection({
   const { actor } = useOscSheetContext();
   const [expanded, setExpanded] = useState(true);
   return (
-    <section className="osc-section" aria-label={item.name}>
+    <section
+      className="osc-section"
+      aria-label={item.name}
+      data-ability-group={groupKey(item)}
+    >
       <GrantingItemHeader
         item={item}
         missingAbilities={hasMissingAbilities(actor, item, links)}
@@ -106,7 +118,11 @@ export default function Abilities() {
 
   return (
     <div data-testid="abilities-tab" className="tw:space-y-8">
-      <AbilitySection title="Abilities" controls={addButton}>
+      <AbilitySection
+        title="Abilities"
+        group={items.length ? NO_GROUP : undefined}
+        controls={addButton}
+      >
         {!items.length && <IdentitySection />}
         {items.map((item) => (
           <GrantingSection

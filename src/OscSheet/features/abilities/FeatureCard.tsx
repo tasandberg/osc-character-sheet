@@ -44,6 +44,10 @@ export function FeatureCard({ feature }: { feature: FeatureVM }) {
         expanded={open}
         onToggle={toggle}
         onClick={toggle}
+        draggable={canEdit}
+        onDragStart={(e) =>
+          e.dataTransfer.setData("text/plain", feature.dragData())
+        }
         className="tw:cursor-pointer"
       >
         <RowIcon img={feature.img} name={feature.name} />

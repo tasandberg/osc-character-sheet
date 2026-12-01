@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode } from "react";
+import type { DragEventHandler, MouseEventHandler, ReactNode } from "react";
 import { IconButton } from "@ui/IconButton";
 import { Monogram } from "@ui/Monogram";
 
@@ -29,6 +29,8 @@ export function DisclosureRow({
   expanded,
   onToggle,
   onClick,
+  draggable,
+  onDragStart,
   spacious = false,
   className = "",
   children,
@@ -37,6 +39,8 @@ export function DisclosureRow({
   expanded: boolean;
   onToggle: () => void;
   onClick?: MouseEventHandler<HTMLDivElement>;
+  draggable?: boolean;
+  onDragStart?: DragEventHandler<HTMLDivElement>;
   spacious?: boolean;
   className?: string;
   children: ReactNode;
@@ -45,6 +49,8 @@ export function DisclosureRow({
     <div
       className={`u-flex u-items-center u-gap-2 ${spacious ? "u-py-2" : "u-py-1"} ${className}`}
       onClick={onClick}
+      draggable={draggable}
+      onDragStart={onDragStart}
     >
       <IconButton
         className="ft-chev tw:size-5 tw:text-(length:--fs-sm)"

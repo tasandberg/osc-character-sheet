@@ -23,6 +23,7 @@ function feature(partial: Partial<FeatureVM> = {}): FeatureVM {
     onToggleFavorite: vi.fn(),
     onOpen: vi.fn(),
     onDelete: vi.fn(),
+    dragData: () => "",
     ...partial,
   };
 }
