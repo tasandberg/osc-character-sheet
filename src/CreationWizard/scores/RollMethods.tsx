@@ -171,6 +171,7 @@ export function RollMethodsSettings() {
         <button
           type="button"
           className="vm-btn vm-btn-secondary vm-btn-sm tw:self-start"
+          disabled={!formula.trim()}
           onClick={() => void add()}
         >
           Add

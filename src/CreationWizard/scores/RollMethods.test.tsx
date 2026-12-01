@@ -110,6 +110,7 @@ describe("Roll methods", () => {
 
   it("adds nothing when the formula is invalid or the method is already listed", async () => {
     const offered = checkboxes().map((box) => box.label);
+    expect(button("Add").disabled).toBe(true);
     type("Formula", "lots of dice");
     await pressAsync("Add");
     expect(alerts()[0]).toContain("roll formula");
