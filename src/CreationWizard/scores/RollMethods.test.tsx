@@ -143,6 +143,7 @@ describe("Wizard settings", () => {
 
     key("ArrowDown");
     key("ArrowDown");
+    key("ArrowDown");
     expect(selected().textContent).toBe("Ability scores");
   });
 });

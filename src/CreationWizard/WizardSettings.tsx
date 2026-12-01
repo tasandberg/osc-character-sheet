@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 import { Modal, VerticalTabs } from "@ui";
-import { VellumCheckbox, VellumSegmented } from "@features/settings/controls";
+import {
+  VellumCheckbox,
+  VellumField,
+  VellumSegmented,
+} from "@features/settings/controls";
+import { THEME_OPTIONS } from "@src/OscSheet/theme";
 import { setSetting, useOscSettings } from "@src/OscSheet/settings";
 import type { RaceMode } from "./race/raceDraft";
 import { RollMethodsSettings } from "./scores/RollMethods";
@@ -16,6 +21,22 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h4 className="vm-section-title u-m-0">{title}</h4>
       {children}
     </div>
+  );
+}
+
+function AppearanceSection() {
+  const { theme } = useOscSettings();
+  return (
+    <Section title="Appearance">
+      <VellumField label="Theme" helper="Shared with your character sheets.">
+        <VellumSegmented
+          label="Theme"
+          options={THEME_OPTIONS}
+          value={theme}
+          onChange={(next) => setSetting("theme", next)}
+        />
+      </VellumField>
+    </Section>
   );
 }
 
@@ -113,6 +134,11 @@ export function WizardSettings({
             id: "raceAndClass",
             label: "Race and class",
             content: <RaceAndClassSection />,
+          },
+          {
+            id: "appearance",
+            label: "Appearance",
+            content: <AppearanceSection />,
           },
         ]}
       />

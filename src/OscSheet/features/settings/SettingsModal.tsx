@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Modal } from "@ui";
 import { setSetting, SETTINGS, useOscSettings } from "@src/OscSheet/settings";
-import { type ThemeSetting } from "@src/OscSheet/theme";
+import { THEME_OPTIONS } from "@src/OscSheet/theme";
 import {
   FONT_SCALES,
   FONT_SCALE_FACTOR,
@@ -12,12 +12,6 @@ import {
   type SheetKind,
 } from "@src/OscSheet/appearance";
 import { VellumCheckbox, VellumField, VellumSegmented } from "./controls";
-
-const THEME_OPTIONS: { value: ThemeSetting; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "dark", label: "Dark" },
-  { value: "cream", label: "Light" },
-];
 
 const FONT_SCALE_LABELS: Record<FontScale, string> = {
   compact: "Compact",

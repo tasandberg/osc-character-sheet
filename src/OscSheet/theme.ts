@@ -4,6 +4,12 @@ export type Theme = (typeof THEMES)[number];
 export const THEME_SETTINGS = ["system", ...THEMES] as const;
 export type ThemeSetting = (typeof THEME_SETTINGS)[number];
 
+export const THEME_OPTIONS: { value: ThemeSetting; label: string }[] = [
+  { value: "system", label: "System" },
+  { value: "dark", label: "Dark" },
+  { value: "cream", label: "Light" },
+];
+
 export function resolveThemeSetting(value: unknown): ThemeSetting {
   return value === "dark" || value === "cream" ? value : "system";
 }
