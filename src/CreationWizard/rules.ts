@@ -48,6 +48,7 @@ export type ClassStats = {
 export type ClassRestrictions = {
   allowed?: (className: string) => boolean;
   maxLevel?: (className: string) => number | undefined;
+  npcOnly?: (className: string) => boolean;
 };
 
 export type ClassAbility = {
@@ -79,6 +80,8 @@ export type CreationRules = {
   scoreMethods: ScoreChoice[];
   maxHitPointsAtFirstLevel: boolean;
   raceMode: RaceMode;
+  liftRaceClassLimits: boolean;
+  liftRaceLevelLimits: boolean;
   maximumHitPoints(formula: string): number;
   rollHitPoints(formula: string, label: string): Promise<RolledScore>;
   alignmentText(): Promise<AlignmentText>;

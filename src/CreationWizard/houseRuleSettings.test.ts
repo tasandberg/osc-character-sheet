@@ -40,4 +40,20 @@ describe("houseRules", () => {
       "Multiple classes",
     ]);
   });
+
+  it("names lifted race limits", () => {
+    expect(
+      houseRules({
+        ascendingAC: false,
+        encumbranceOption: "basic",
+        liftRaceClassLimits: true,
+        liftRaceLevelLimits: true,
+      }).map((r) => r.tag),
+    ).toEqual([
+      "Descending AC",
+      "Basic encumbrance",
+      "Any class for any race",
+      "No race level limits",
+    ]);
+  });
 });

@@ -9,6 +9,8 @@ export type HouseRuleSettings = {
   advancedHitDice?: boolean;
   multipleClasses?: boolean;
   raceMode?: RaceMode;
+  liftRaceClassLimits?: boolean;
+  liftRaceLevelLimits?: boolean;
 };
 
 const RACE_MODE: Record<RaceMode, { tag: string; detail: string }> = {
@@ -50,6 +52,8 @@ export function houseRules({
   advancedHitDice,
   multipleClasses,
   raceMode,
+  liftRaceClassLimits,
+  liftRaceLevelLimits,
 }: HouseRuleSettings): HouseRule[] {
   const encumbrance =
     ENCUMBRANCE[String(encumbranceOption)] ?? ENCUMBRANCE.disabled;
@@ -95,6 +99,24 @@ export function houseRules({
         ]
       : []),
     ...(raceMode ? [{ name: "Race", ...RACE_MODE[raceMode] }] : []),
+    ...(liftRaceClassLimits
+      ? [
+          {
+            name: "Race classes",
+            tag: "Any class for any race",
+            detail: "Any race may take any class",
+          },
+        ]
+      : []),
+    ...(liftRaceLevelLimits
+      ? [
+          {
+            name: "Race levels",
+            tag: "No race level limits",
+            detail: "Only the class limits a character’s level",
+          },
+        ]
+      : []),
   ];
 }
 

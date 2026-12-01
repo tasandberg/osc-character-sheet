@@ -31,6 +31,12 @@ export default function CreationWizardApp({
         raceMode: creationRules?.races.length
           ? creationRules.raceMode
           : undefined,
+        ...(creationRules?.races.length && creationRules.raceMode === "separate"
+          ? {
+              liftRaceClassLimits: creationRules.liftRaceClassLimits,
+              liftRaceLevelLimits: creationRules.liftRaceLevelLimits,
+            }
+          : {}),
       }),
     [creationRules],
   );

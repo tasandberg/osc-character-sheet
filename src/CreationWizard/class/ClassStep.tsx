@@ -5,12 +5,7 @@ import { warmCompendiumDetail } from "../useCompendiumDetail";
 import type { ClassRestrictions, CreationClass, CreationRules } from "../rules";
 import { ScoreLine } from "../scores/ScoreLine";
 import { abbreviation, type AbilityScores } from "../scores/scoresDraft";
-import {
-  formatMaxLevel,
-  isNpcOnly,
-  maxLevel,
-  type CreationRace,
-} from "../race/raceDraft";
+import { formatMaxLevel, type CreationRace } from "../race/raceDraft";
 import { ClassDetails } from "./ClassDetails";
 import { ChoiceIcon } from "../ChoiceIcon";
 import { ineligibleReason, isEligible, requirementList } from "./classDraft";
@@ -47,7 +42,8 @@ export function ClassStep({
         .filter((cls) => !allowed(cls) && !cls.demihuman)
         .map((cls) => cls.name)
     : [];
-  const anyNpcOnly = race && shown.some((cls) => isNpcOnly(race, cls));
+  const npcOnly = (cls: CreationClass) => !!restrictions?.npcOnly?.(cls.name);
+  const anyNpcOnly = race && shown.some(npcOnly);
   const shownKey = shown.map((cls) => cls.uuid).join(" ");
   const { classDetail } = rules;
   useEffect(() => {
@@ -131,7 +127,7 @@ export function ClassStep({
                             }
                           />
                           {cls.name}
-                          {race && isNpcOnly(race, cls) && (
+                          {race && npcOnly(cls) && (
                             <span
                               className="vm-tag vm-tag-xs"
                               title="The referee may allow this class for NPCs only"
@@ -153,7 +149,7 @@ export function ClassStep({
                       <td className="vm-mono">{cls.hitDie}</td>
                       {race && (
                         <td className="vm-mono">
-                          {formatMaxLevel(maxLevel(race, cls))}
+                          {formatMaxLevel(restrictions?.maxLevel?.(cls.name))}
                         </td>
                       )}
                       <td className={eligible ? "vm-mono" : undefined}>
@@ -203,6 +199,7 @@ export function ClassStep({
             cls={chosen}
             scores={scores}
             race={race}
+            restrictions={restrictions}
             rules={rules}
           />
         ) : (

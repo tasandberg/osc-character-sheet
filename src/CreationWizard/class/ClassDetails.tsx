@@ -1,14 +1,10 @@
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "@ui/cx";
 import { CompendiumDescription, Facts } from "../CompendiumText";
-import {
-  formatMaxLevel,
-  maxLevel,
-  ordinal,
-  type CreationRace,
-} from "../race/raceDraft";
+import { formatMaxLevel, ordinal, type CreationRace } from "../race/raceDraft";
 import type {
   ClassAbility,
+  ClassRestrictions,
   ClassTable,
   CreationClass,
   CreationRules,
@@ -24,6 +20,7 @@ type Props = {
   cls: CreationClass;
   scores: AbilityScores;
   race?: CreationRace;
+  restrictions?: ClassRestrictions;
   rules: CreationRules;
 };
 
@@ -122,7 +119,13 @@ function FirstLevelTable({ table }: { table: ClassTable }) {
   );
 }
 
-export function ClassDetails({ cls, scores, race, rules }: Props) {
+export function ClassDetails({
+  cls,
+  scores,
+  race,
+  restrictions,
+  rules,
+}: Props) {
   const loaded = useCompendiumDetail(cls.uuid, rules.classDetail);
   const detail = loaded.status === "ready" ? loaded.detail : undefined;
   const stats = rules.classStats(cls, 1);
@@ -132,7 +135,7 @@ export function ClassDetails({ cls, scores, race, rules }: Props) {
       ? ([
           [
             "Max level",
-            `${formatMaxLevel(maxLevel(race, cls))}, as ${withArticle(race.name.toLowerCase())}`,
+            `${formatMaxLevel(restrictions?.maxLevel?.(cls.name))}, as ${withArticle(race.name.toLowerCase())}`,
           ],
         ] as [string, ReactNode][])
       : []),
