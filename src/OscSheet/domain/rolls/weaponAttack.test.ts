@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildWeaponAttack } from "@domain/rolls/weaponAttack";
+import { buildWeaponAttack, unarmedWeapon } from "@domain/rolls/weaponAttack";
 import type { OSEActor, OseWeapon } from "@domain/types";
 
 const weapon = {
@@ -33,5 +33,15 @@ describe("buildWeaponAttack", () => {
     expect(buildWeaponAttack(makeActor("character"), plain, "melee").rollData.roll.save).toBe(
       undefined,
     );
+  });
+});
+
+describe("unarmedWeapon", () => {
+  it("attacks as a melee weapon carrying 1d2 Unarmed item data", () => {
+    const { rollData, type } = buildWeaponAttack(makeActor("character"), unarmedWeapon(), "melee");
+
+    expect(type).toBe("melee");
+    expect(rollData.item).toMatchObject({ name: "Unarmed", system: { damage: "1d2", bonus: 0 } });
+    expect(rollData.roll.save).toBeUndefined();
   });
 });

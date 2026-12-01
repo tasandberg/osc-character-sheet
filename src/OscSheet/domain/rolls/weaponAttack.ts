@@ -22,3 +22,24 @@ export function buildWeaponAttack(
     type: (actor as { type?: string }).type === "character" ? kind : "attack",
   };
 }
+
+export const UNARMED_WEAPON_ID = "unarmed";
+
+export function unarmedWeapon(): OseWeapon {
+  const data = {
+    _id: UNARMED_WEAPON_ID,
+    name: "Unarmed",
+    img: "icons/skills/melee/unarmed-punch-fist-white.webp",
+    type: "weapon",
+    system: {
+      equipped: true,
+      melee: true,
+      missile: false,
+      damage: "1d2",
+      bonus: 0,
+      qualities: [],
+      save: undefined,
+    },
+  };
+  return { ...data, _source: data } as unknown as OseWeapon;
+}

@@ -83,6 +83,40 @@ describe("selectAttacks", () => {
   });
 });
 
+describe("selectAttacks unarmed fallback", () => {
+  const settings = { ascendingAC: false, ignoreAttackBonusOnDamageRoll: false };
+  const strong = (weapons: unknown[]) =>
+    ({
+      ...raistlin,
+      system: {
+        ...raistlin.system,
+        scores: { str: { mod: 2 }, dex: { mod: 1 } },
+        thac0: { value: 19, bba: 0, mod: { melee: 0, missile: 0 } },
+        weapons,
+      },
+    }) as unknown as OSEActor;
+
+  it("gives a single Unarmed melee row rolling 1d2 with STR on hit and damage", () => {
+    const stowed = raistlin.system.weapons.map((w) => ({
+      ...w,
+      system: { ...w.system, equipped: false },
+    }));
+    const vm = selectAttacks(strong(stowed), settings);
+
+    expect(vm.map((a) => a.name)).toEqual(["Unarmed"]);
+    expect(vm[0].modes.map((m) => m.kind)).toEqual(["melee"]);
+    expect(vm[0].modes[0].hit.formula).toBe("1d20+2");
+    expect(vm[0].modes[0].dmg.formula).toBe("1d2+2");
+  });
+
+  it("drops the Unarmed row once a weapon is equipped", () => {
+    const vm = selectAttacks(strong(raistlin.system.weapons), settings);
+
+    expect(vm.length).toBeGreaterThan(0);
+    expect(vm.map((a) => a.name)).not.toContain("Unarmed");
+  });
+});
+
 describe("selectAttackHint", () => {
   const off = { ascendingAC: false, ignoreAttackBonusOnDamageRoll: false };
   const on = { ...off, ascendingAC: true };

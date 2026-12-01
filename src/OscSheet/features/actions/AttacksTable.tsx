@@ -77,7 +77,7 @@ function WeaponRow({
 
   // Drag the weapon image or the Attack button onto the macro hotbar → OSE's
   // hotbarDrop creates an attack macro (same payload as the inventory row).
-  const macroDrag = dragData
+  const macroDrag = dragData && !a.synthetic
     ? {
         draggable: true,
         onDragStart: (e: DragEvent<HTMLElement>) => {
@@ -114,7 +114,7 @@ function WeaponRow({
         <div className="wmain">
           <div className="wline">
             <div className="wname">
-              {onOpen ? (
+              {onOpen && !a.synthetic ? (
                 <button
                   type="button"
                   className="wname-btn"

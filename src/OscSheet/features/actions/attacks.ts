@@ -1,6 +1,7 @@
 import { computeAttack, type AttackSettings } from "@domain/attackMath";
 import { formatMod } from "@domain/format";
-import type { OSEActor } from "@domain/types";
+import { unarmedWeapon } from "@domain/rolls/weaponAttack";
+import type { OSEActor, OseWeapon } from "@domain/types";
 import type { AttackVM, AttackMode, RollSpec } from "@domain/vm-types";
 
 /** OSE's world settings for attack maths. Safe in non-Foundry tests (both default off). */
@@ -37,7 +38,20 @@ export function selectAttacks(
   actor: OSEActor,
   settings: AttackSettings = readAttackSettings(),
 ): AttackVM[] {
-  const { weapons, scores, thac0, config, damage } = actor.system;
+  const rows = weaponAttacks(actor, settings, actor.system.weapons);
+  if (rows.length > 0) return rows;
+  return weaponAttacks(actor, settings, [unarmedWeapon()]).map((row) => ({
+    ...row,
+    synthetic: true,
+  }));
+}
+
+function weaponAttacks(
+  actor: OSEActor,
+  settings: AttackSettings,
+  weapons: OseWeapon[],
+): AttackVM[] {
+  const { scores, thac0, config, damage } = actor.system;
   const out: AttackVM[] = [];
   for (const w of weapons) {
     if (!w.system.equipped) continue;
