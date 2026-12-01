@@ -140,27 +140,29 @@ export function RollMethodsSettings() {
         <h5 className="u-m-0 u-fs-md u-text tw:font-sans tw:font-semibold">
           Add a custom roll method
         </h5>
-        <Field
-          label="Formula"
-          htmlFor={formulaId}
-          hint="Use a Foundry roll formula, such as 4d6dl or 2d6+6."
-        >
-          <input
-            id={formulaId}
-            className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
-            placeholder="4d6dl"
-            value={formula}
-            onChange={(event) => setFormula(event.target.value)}
-          />
-        </Field>
-        <Field label="Placement method">
-          <VellumSegmented
-            label="Placement method"
-            options={PLACEMENTS}
-            value={arrange ? "arrange" : "inOrder"}
-            onChange={(next) => setArrange(next === "arrange")}
-          />
-        </Field>
+        <div className="u-grid-2 u-items-start">
+          <Field
+            label="Formula"
+            htmlFor={formulaId}
+            hint="Use a Foundry roll formula, such as 4d6dl or 2d6+6."
+          >
+            <input
+              id={formulaId}
+              className="vm-input tw:h-8 tw:px-2 tw:text-(length:--fs-sm)"
+              placeholder="4d6dl"
+              value={formula}
+              onChange={(event) => setFormula(event.target.value)}
+            />
+          </Field>
+          <Field label="Placement method">
+            <VellumSegmented
+              label="Placement method"
+              options={PLACEMENTS}
+              value={arrange ? "arrange" : "inOrder"}
+              onChange={(next) => setArrange(next === "arrange")}
+            />
+          </Field>
+        </div>
         {error && (
           <p role="alert" className="vm-field-error">
             {error}
