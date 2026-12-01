@@ -136,7 +136,7 @@ export function RollMethodsSettings() {
           </p>
         )}
       </VellumField>
-      <Card className="u-stack u-gap-3">
+      <Card className="u-stack u-gap-3 u-bg-surface-2">
         <h5 className="u-m-0 u-fs-md u-text tw:font-sans tw:font-semibold">
           Add a custom roll method
         </h5>
