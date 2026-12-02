@@ -17,12 +17,12 @@ export interface GrantLink {
 
 export type GrantLinks = Record<string, GrantLink[]>;
 
-export interface Grant {
+interface Grant {
   type: string;
   key: string;
 }
 
-export const NO_GROUP = "none";
+const NO_GROUP = "none";
 
 const same = (a: string, b: string) =>
   (a ?? "").toLocaleLowerCase().trim() === (b ?? "").toLocaleLowerCase().trim();
@@ -34,14 +34,6 @@ const toKey = (name: string) =>
     .replace(/^-|-$/g, "");
 
 export const itemKey = (item: GrantingItem) => (item.id ?? item.name) as string;
-
-export const groupKey = (item: GrantingItem) =>
-  `${item.type}.${item.system.key ?? ""}`;
-
-export const grantFor = (group: string): Grant => {
-  const [type = NO_GROUP, ...rest] = group.split(".");
-  return { type, key: rest.join(".") };
-};
 
 const unresolvedLinks = (item: GrantingItem): GrantLink[] =>
   (item.system.abilities ?? []).map(({ uuid, level }) => ({

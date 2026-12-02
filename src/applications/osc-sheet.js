@@ -15,7 +15,6 @@ import {
 import { canUserViewFullSheet } from "@src/OscSheet/domain/ownership";
 import { droppedItemData, folderEntries } from "@src/applications/dropFolder";
 import { findSystemDropHandler, isGrantingDrop } from "@src/applications/classDrop";
-import { dropAbilityOnGroup } from "@src/applications/abilityDrop";
 
 import { ReactActorSheetV2 } from "foundry-vtt-react";
 
@@ -167,12 +166,6 @@ class OscSheet extends ReactActorSheetV2 {
         game.system.id
       );
     if (handler) return handler.call(this, event, item);
-    const regrouped =
-      this.actor.isOwner &&
-      dropAbilityOnGroup(this.actor, event, item, (data) =>
-        Item.implementation.create(data, { parent: this.actor, keepId: true })
-      );
-    if (regrouped) return regrouped;
     return super._onDropItem(event, item);
   }
 
