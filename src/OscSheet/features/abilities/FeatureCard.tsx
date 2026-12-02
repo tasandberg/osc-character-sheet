@@ -110,8 +110,12 @@ export function FeatureCard({ feature }: { feature: FeatureVM }) {
         )}
       </DisclosureRow>
       {open && (
-        <div className={`ft-body u-pb-2 ${DISCLOSURE_INDENT}`}>
-          <RichText html={desc} />
+        <div
+          className={`ft-body u-pb-2 ${DISCLOSURE_INDENT} ${canEdit ? "tw:pr-[calc(var(--spacer-6)+var(--spacer-2))]" : ""}`}
+        >
+          <div className="u-bg-surface-2 u-px-3 u-py-2">
+            <RichText html={desc} />
+          </div>
         </div>
       )}
     </div>
