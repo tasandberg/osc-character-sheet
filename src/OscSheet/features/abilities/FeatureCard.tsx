@@ -48,6 +48,7 @@ export function FeatureCard({ feature }: { feature: FeatureVM }) {
         onDragStart={(e) =>
           e.dataTransfer.setData("text/plain", feature.dragData())
         }
+        alignStart
         className="tw:cursor-pointer"
       >
         <RowIcon img={feature.img} name={feature.name} />

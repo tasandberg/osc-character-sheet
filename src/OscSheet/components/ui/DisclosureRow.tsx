@@ -32,6 +32,7 @@ export function DisclosureRow({
   draggable,
   onDragStart,
   spacious = false,
+  alignStart = false,
   className = "",
   children,
 }: {
@@ -42,12 +43,14 @@ export function DisclosureRow({
   draggable?: boolean;
   onDragStart?: DragEventHandler<HTMLDivElement>;
   spacious?: boolean;
+  alignStart?: boolean;
   className?: string;
   children: ReactNode;
 }) {
+  const align = alignStart ? "u-items-start" : "u-items-center";
   return (
     <div
-      className={`u-flex u-items-center u-gap-2 ${spacious ? "u-py-2" : "u-py-1"} ${className}`}
+      className={`u-flex ${align} u-gap-2 ${spacious ? "u-py-2" : "u-py-1"} ${className}`}
       onClick={onClick}
       draggable={draggable}
       onDragStart={onDragStart}
@@ -64,7 +67,7 @@ export function DisclosureRow({
       >
         <i className="fa-solid fa-chevron-right" aria-hidden="true" />
       </IconButton>
-      <div className="u-flex u-items-center u-gap-2 u-flex-1 tw:min-w-0">
+      <div className={`u-flex ${align} u-gap-2 u-flex-1 tw:min-w-0`}>
         {children}
       </div>
     </div>
