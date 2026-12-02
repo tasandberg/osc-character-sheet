@@ -7,16 +7,23 @@ import { houseRules, readHouseRuleSettings } from "./houseRuleSettings";
 import { CreationWizard } from "./CreationWizard";
 import type { CreationRules } from "./rules";
 import type { OSEActor } from "@domain/types";
+import { SheetErrorBoundary } from "@app/ErrorBoundary";
 
-export default function CreationWizardApp({
-  actor,
-  onTitle,
-  onCreated,
-}: {
+type Props = {
   actor?: OSEActor;
   onTitle?: (title: string) => void;
   onCreated?: () => void;
-}) {
+};
+
+export default function CreationWizardApp(props: Props) {
+  return (
+    <SheetErrorBoundary variant="wizard">
+      <CreationWizardRoot {...props} />
+    </SheetErrorBoundary>
+  );
+}
+
+function CreationWizardRoot({ actor, onTitle, onCreated }: Props) {
   const [loadedRules, setCreationRules] = useState<CreationRules>();
   const settings = useOscSettings();
   const creationRules = useMemo(

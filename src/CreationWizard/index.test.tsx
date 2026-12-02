@@ -38,4 +38,29 @@ describe("CreationWizardApp", () => {
       "Couldn’t load the classes and races",
     );
   });
+
+  it("shows a restartable crash page when the wizard fails to render", async () => {
+    vi.stubGlobal("game", {
+      system: { id: "ose" },
+      get world(): never {
+        throw new Error("wizard render broke");
+      },
+      items: { filter: () => [] },
+      packs: { contents: [] },
+      settings: { get: () => undefined },
+    });
+    vi.stubGlobal("CONFIG", { OSE: {} });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const host = document.body.appendChild(document.createElement("div"));
+    root = createRoot(host);
+    await act(async () => root.render(<CreationWizardApp />));
+
+    expect(host.textContent).toContain("wizard render broke");
+    expect(host.textContent).toContain("you'll need to start again");
+    const buttons = [...host.querySelectorAll("button")].map(
+      (button) => button.textContent,
+    );
+    expect(buttons).toContain("Restart wizard");
+    expect(buttons).not.toContain("Use default sheet");
+  });
 });

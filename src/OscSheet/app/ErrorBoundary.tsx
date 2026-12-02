@@ -79,11 +79,27 @@ function IssuesLink({ children }: { children: ReactNode }) {
   );
 }
 
+type Variant = "sheet" | "wizard";
+
+const COPY: Record<Variant, { apology: string; reopen: string }> = {
+  sheet: {
+    apology:
+      "Sorry — the sheet hit an error it couldn't recover from. Your character data is safe; only the display crashed.",
+    reopen: "Reopen sheet",
+  },
+  wizard: {
+    apology:
+      "Sorry — the creation wizard hit an error it couldn't recover from. The character you were making was lost, so you'll need to start again.",
+    reopen: "Restart wizard",
+  },
+};
+
 type FallbackProps = {
   error: Error;
   componentStack?: string;
   onReopen: () => void;
   actor?: OSEActor;
+  variant: Variant;
 };
 
 type SendState = "idle" | "sending" | "sent" | "failed";
@@ -95,7 +111,13 @@ const SEND_LABEL: Record<SendState, string> = {
   failed: "Retry send",
 };
 
-function CrashFallback({ error, componentStack, onReopen, actor }: FallbackProps) {
+function CrashFallback({
+  error,
+  componentStack,
+  onReopen,
+  actor,
+  variant,
+}: FallbackProps) {
   const [copied, setCopied] = useState(false);
   const [sendState, setSendState] = useState<SendState>("idle");
   const canSend = hasDsn();
@@ -122,16 +144,13 @@ function CrashFallback({ error, componentStack, onReopen, actor }: FallbackProps
   };
 
   // Vellum utilities + a few layout/typography one-offs inline; no crash.scss.
-  return (
+  const fallback = (
     <div
       className="u-stack u-items-start u-justify-center u-mx-auto u-py-8 u-px-6"
       style={{ height: "100%", maxWidth: "56ch" }}
     >
       <SectionTitle variant="bare">Well, this is embarrassing</SectionTitle>
-      <p className="u-m-0 u-text-dim u-fs-base">
-        Sorry — the sheet hit an error it couldn&apos;t recover from. Your
-        character data is safe; only the display crashed.
-      </p>
+      <p className="u-m-0 u-text-dim u-fs-base">{COPY[variant].apology}</p>
       <p
         className="mono u-m-0 u-text-danger u-fs-sm"
         style={{ overflowWrap: "anywhere" }}
@@ -206,9 +225,9 @@ function CrashFallback({ error, componentStack, onReopen, actor }: FallbackProps
       )}
       <div className="u-row u-mt-2">
         <Button variant="primary" onClick={onReopen}>
-          Reopen sheet
+          {COPY[variant].reopen}
         </Button>
-        {actor && (
+        {variant === "sheet" && actor && (
           <Button
             variant="outline"
             onClick={() => void switchToDefaultSheet(actor).catch(() => {})}
@@ -219,9 +238,22 @@ function CrashFallback({ error, componentStack, onReopen, actor }: FallbackProps
       </div>
     </div>
   );
+  if (variant !== "wizard") return fallback;
+  return (
+    <div
+      className="osc-sheet-app osc-creation-wizard-app vm-paper"
+      style={{ overflow: "auto" }}
+    >
+      {fallback}
+    </div>
+  );
 }
 
-type BoundaryProps = { actor?: OSEActor; children: ReactNode };
+type BoundaryProps = {
+  actor?: OSEActor;
+  variant?: Variant;
+  children: ReactNode;
+};
 type BoundaryState = {
   error: Error | null;
   componentStack?: string;
@@ -257,6 +289,7 @@ export class SheetErrorBoundary extends Component<BoundaryProps, BoundaryState> 
           componentStack={componentStack}
           onReopen={this.#reopen}
           actor={this.props.actor}
+          variant={this.props.variant ?? "sheet"}
         />
       );
     }
