@@ -44,6 +44,11 @@ export function FeatureCard({ feature }: { feature: FeatureVM }) {
         expanded={open}
         onToggle={toggle}
         onClick={toggle}
+        draggable={canEdit}
+        onDragStart={(e) =>
+          e.dataTransfer.setData("text/plain", feature.dragData())
+        }
+        alignStart
         className="tw:cursor-pointer"
       >
         <RowIcon img={feature.img} name={feature.name} />
@@ -105,8 +110,12 @@ export function FeatureCard({ feature }: { feature: FeatureVM }) {
         )}
       </DisclosureRow>
       {open && (
-        <div className={`ft-body u-pb-2 ${DISCLOSURE_INDENT}`}>
-          <RichText html={desc} />
+        <div
+          className={`ft-body u-pb-2 ${DISCLOSURE_INDENT} ${canEdit ? "tw:pr-[calc(var(--spacer-6)+var(--spacer-2))]" : ""}`}
+        >
+          <div className="u-bg-surface-2 u-px-3 u-py-2">
+            <RichText html={desc} />
+          </div>
         </div>
       )}
     </div>

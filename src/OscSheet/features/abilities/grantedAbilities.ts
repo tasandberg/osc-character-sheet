@@ -22,8 +22,16 @@ interface Grant {
   key: string;
 }
 
+const NO_GROUP = "none";
+
 const same = (a: string, b: string) =>
   (a ?? "").toLocaleLowerCase().trim() === (b ?? "").toLocaleLowerCase().trim();
+
+const toKey = (name: string) =>
+  (name ?? "")
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "");
 
 export const itemKey = (item: GrantingItem) => (item.id ?? item.name) as string;
 
@@ -52,48 +60,31 @@ const abilitySource = (ability: OseAbility) => {
 const ownedKey = (name: string, requirements: string) =>
   `${name}|${requirements}`.toLocaleLowerCase().trim();
 
+const plainName = (name: string) =>
+  (name ?? "").toLocaleLowerCase().replace(/\s+/g, " ").trim();
+
+const withoutTag = (name: string) => name.replace(/\s*\([^()]*\)$/, "");
+
+const sameName = (a: string, b: string) => {
+  const [x, y] = [plainName(a), plainName(b)];
+  return x === y || withoutTag(x) === y || x === withoutTag(y);
+};
+
 export const grantLevel = (item: GrantingItem) =>
   item.type === "race" ? 1 : (item as OseClassItem).system.level;
 
-export function hasMissingAbilities(
-  actor: OSEActor,
-  item: GrantingItem,
-  links: GrantLinks,
-): boolean {
-  const resolved = links[itemKey(item)];
-  if (!resolved) return false;
-  const owned = (
-    Object.values(actor.system.abilities ?? {}) as OseAbility[]
-  ).map((a) => ({
-    name: a.name,
-    requirements: a.system.requirements ?? "",
-    source: abilitySource(a),
-  }));
-  return resolved
-    .filter((l) => l.level <= grantLevel(item))
-    .some(
-      (l) =>
-        !owned.some(
-          (o) =>
-            (o.source && o.source === l.uuid) ||
-            ownedKey(o.name, o.requirements) ===
-              ownedKey(l.name ?? "", l.requirements),
-        ),
-    );
-}
+const ownedAbilities = (actor: OSEActor) =>
+  Object.values(actor.system.abilities ?? {}) as OseAbility[];
 
-function isGrantedBy(
-  ability: OseAbility,
-  item: GrantingItem,
-  links: GrantLink[],
-) {
-  const flags = ability.flags as Record<
-    string,
-    { grantedBy?: Grant } | undefined
-  >;
-  const grantedBy = flags?.[game.system.id]?.grantedBy;
-  if (grantedBy)
-    return grantedBy.type === item.type && grantedBy.key === item.system.key;
+const systemFlags = (ability: OseAbility) =>
+  (
+    ability.flags as Record<
+      string,
+      { grantedBy?: Grant; classTarget?: { classKey?: string } } | undefined
+    >
+  )?.[game.system.id];
+
+function isLinked(ability: OseAbility, links: GrantLink[]) {
   const source = abilitySource(ability);
   const requirements = ability.system.requirements ?? "";
   return links.some(
@@ -105,6 +96,66 @@ function isGrantedBy(
   );
 }
 
+function abilityOwner(
+  ability: OseAbility,
+  owners: GrantingItem[],
+  links: GrantLinks,
+): GrantingItem | null {
+  const { grantedBy, classTarget } = systemFlags(ability) ?? {};
+  if (grantedBy?.type === NO_GROUP) return null;
+  const find = (type: string, key?: string) =>
+    owners.find((o) => o.type === type && o.system.key === key);
+  const named = (ability.system.requirements ?? "")
+    .split(",")
+    .map(toKey)
+    .filter(Boolean);
+  const byName = (type: string) =>
+    owners.find((o) => o.type === type && named.includes(o.system.key ?? ""));
+  return (
+    (grantedBy && find(grantedBy.type, grantedBy.key)) ||
+    (classTarget?.classKey && find("class", classTarget.classKey)) ||
+    byName("class") ||
+    byName("race") ||
+    owners.find((o) =>
+      isLinked(ability, links[itemKey(o)] ?? unresolvedLinks(o)),
+    ) ||
+    null
+  );
+}
+
+export function hasMissingAbilities(
+  actor: OSEActor,
+  item: GrantingItem,
+  links: GrantLinks,
+): boolean {
+  const resolved = links[itemKey(item)];
+  if (!resolved) return false;
+  const owners = grantingItems(actor);
+  const abilities = ownedAbilities(actor);
+  const owned = abilities.map((a) => ({
+    name: a.name,
+    requirements: a.system.requirements ?? "",
+    source: abilitySource(a),
+  }));
+  const grouped = abilities
+    .filter((a) => {
+      const owner = abilityOwner(a, owners, links);
+      return !!owner && itemKey(owner) === itemKey(item);
+    })
+    .map((a) => a.name);
+  return resolved
+    .filter((l) => l.level <= grantLevel(item))
+    .some(
+      (l) =>
+        !owned.some(
+          (o) =>
+            (o.source && o.source === l.uuid) ||
+            ownedKey(o.name, o.requirements) ===
+              ownedKey(l.name ?? "", l.requirements),
+        ) && !grouped.some((name) => sameName(name, l.name ?? "")),
+    );
+}
+
 export function groupAbilities(
   actor: OSEActor,
   links: GrantLinks,
@@ -114,12 +165,8 @@ export function groupAbilities(
     items.map((i) => [itemKey(i), []]),
   );
   const ungranted: string[] = [];
-  for (const ability of Object.values(
-    actor.system.abilities ?? {},
-  ) as OseAbility[]) {
-    const owner = items.find((item) =>
-      isGrantedBy(ability, item, links[itemKey(item)] ?? unresolvedLinks(item)),
-    );
+  for (const ability of ownedAbilities(actor)) {
+    const owner = abilityOwner(ability, items, links);
     (owner ? byItem[itemKey(owner)] : ungranted).push(ability._id as string);
   }
   return { byItem, ungranted };

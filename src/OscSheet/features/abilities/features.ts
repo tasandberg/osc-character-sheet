@@ -1,6 +1,7 @@
 import type { OSEActor, OseAbility, OseRollType } from "@domain/types";
 import { showDeleteDialog } from "@domain/foundryDialogs";
 import { isFavorite, toggleFavorite } from "@domain/favorites";
+import { buildItemMacroDragData } from "@features/inventory/dragToMacro";
 
 export interface FeatureVM {
   id: string;
@@ -32,6 +33,7 @@ export interface FeatureVM {
   onOpen: () => void;
   /** Opens the confirm-delete dialog for the backing item. */
   onDelete: () => void;
+  dragData: () => string;
 }
 
 /** Symbol for the roll comparison (= / ≥ / ≤) from CONFIG.OSE. Falls back to "=". */
@@ -55,10 +57,13 @@ function classSlug(value: string): string {
 function requiresLabel(value?: string): string | undefined {
   if (!value?.trim()) return undefined;
   return value
-    .trim()
-    .split(/[\s-]+/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join("-");
+    .split(",")
+    .map((part) => part.trim().replace(/\s+/g, " "))
+    .filter(Boolean)
+    .map((part) =>
+      part.replace(/(^|[\s-])(\p{L})/gu, (_, sep, c) => sep + c.toUpperCase()),
+    )
+    .join(", ");
 }
 
 /**
@@ -94,6 +99,7 @@ export function selectFeatures(actor: OSEActor): FeatureVM[] {
       onToggleFavorite: () => void toggleFavorite(item),
       onOpen: () => item.sheet.render(true),
       onDelete: () => showDeleteDialog(item),
+      dragData: () => buildItemMacroDragData(actor, item),
     };
   });
   return vms.sort((a, b) => {

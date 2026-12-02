@@ -189,21 +189,39 @@ describe("Abilities tab with class items", () => {
     expect(sectionText("Other abilities")).not.toContain("back-stab");
   });
 
-  it("files an ability by its grantedBy flag even when its name matches another class's link", async () => {
+  it("groups an untagged ability by a class named in its requirements", async () => {
+    await render(
+      actor(
+        [thief()],
+        [ability("Read Languages (RL)", { requirements: "Thief, Level 4" })],
+      ),
+    );
+
+    expect(sectionText("Thief")).toContain("Read Languages (RL)");
+    expect(section("Other abilities")).toBeNull();
+  });
+
+  it("files an ability by its grantedBy flag over its requirements, and keeps a 'none' grant in Other abilities", async () => {
     await render(
       actor(
         [thief()],
         [
           ability("Back-stab", {
             requirements: "Thief",
-            grantedBy: { type: "class", key: "assassin" },
+            grantedBy: { type: "race", key: "elf" },
+          }),
+          ability("Climb Sheer Surfaces", {
+            requirements: "Thief",
+            grantedBy: { type: "none", key: "" },
           }),
         ],
+        elf(),
       ),
     );
 
+    expect(sectionText("Elf")).toContain("Back-stab");
     expect(sectionText("Thief")).not.toContain("Back-stab");
-    expect(sectionText("Other abilities")).toContain("Back-stab");
+    expect(sectionText("Other abilities")).toContain("Climb Sheer Surfaces");
   });
 });
 
@@ -289,6 +307,19 @@ describe("Add missing abilities", () => {
         ability("Back-stab", { requirements: "Thief" }),
         ability("Wall Climbing", {
           source: "Compendium.ose.abilities.Item.climb",
+        }),
+      ]),
+    );
+
+    expect(addLink()).toBeNull();
+  });
+
+  it("counts a grouped ability whose name only adds a trailing tag to the link's name", async () => {
+    await render(
+      offering([
+        ability("Back-stab", { requirements: "Thief" }),
+        ability("Climb  Sheer Surfaces (CS)", {
+          requirements: "Thief, Level 1",
         }),
       ]),
     );
