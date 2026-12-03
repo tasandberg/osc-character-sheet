@@ -84,6 +84,7 @@ function weaponAttacks(
         flavor: `${actor.name} attacks with ${w.name}${tail}`,
         kind: "hit",
         weapon: w.name as string,
+        weaponId: w._id as string,
         img: w.img as string,
         terms: math.hit.terms,
       };

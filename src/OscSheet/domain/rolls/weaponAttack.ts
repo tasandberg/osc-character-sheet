@@ -2,7 +2,7 @@ import type { AttackKind, AttackType, OSEActor, OseWeapon } from "@domain/types"
 
 export type WeaponAttack = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  rollData: { item: any; actor: OSEActor; roll: { save?: string; target: null } };
+  rollData: { item: any; actor: OSEActor; roll: { save?: string; target: unknown } };
   type: AttackType;
 };
 

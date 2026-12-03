@@ -65,7 +65,13 @@ function InheritableSegmented<T extends string>({
 }
 
 function CharacterPreferences() {
-  const { theme, fontScale, showSpellImages } = useOscSettings();
+  const {
+    theme,
+    fontScale,
+    showSpellImages,
+    honestAmmunition,
+    requireHonestAmmunition,
+  } = useOscSettings();
   return (
     <>
       <VellumField label="Theme" helper="Applies to your sheets only.">
@@ -89,6 +95,17 @@ function CharacterPreferences() {
           label={SETTINGS.showSpellImages.hint}
           checked={showSpellImages}
           onChange={(checked) => setSetting("showSpellImages", checked)}
+        />
+      </VellumField>
+      <VellumField
+        label="Ammunition"
+        helper={requireHonestAmmunition ? "Required by the GM." : undefined}
+      >
+        <VellumCheckbox
+          label={SETTINGS.honestAmmunition.hint}
+          checked={requireHonestAmmunition || honestAmmunition}
+          disabled={requireHonestAmmunition}
+          onChange={(checked) => setSetting("honestAmmunition", checked)}
         />
       </VellumField>
     </>

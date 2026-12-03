@@ -151,6 +151,11 @@ export type OSEActor = Actor & {
       skipDialog?: boolean;
     }
   ) => void;
+  rollAttack: (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    data: { [key: string]: any },
+    options: { type: AttackType; skipDialog?: boolean }
+  ) => Promise<unknown>;
   rollCheck: (
     score: string,
     options: { event?: RollEvent; fastForward?: boolean; chatMessage?: string }

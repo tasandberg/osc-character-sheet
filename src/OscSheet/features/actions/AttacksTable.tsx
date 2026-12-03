@@ -37,6 +37,7 @@ type Props = {
    *  decrement), so it's owner-only. false renders the Attack button disabled
    *  (read-only sheet), not hidden. Default true. */
   canAttack?: boolean;
+  canHit?: (itemId: string) => boolean;
   targeting?: AttackTargeting;
 };
 
@@ -63,6 +64,7 @@ function WeaponRow({
   onOpen,
   dragData,
   canAttack = true,
+  canHit = true,
 }: {
   a: AttackVM;
   onRoll?: Props["onRoll"];
@@ -70,6 +72,7 @@ function WeaponRow({
   onOpen?: Props["onOpen"];
   dragData?: Props["dragData"];
   canAttack?: boolean;
+  canHit?: boolean;
 }) {
   const [active, setActive] = useState(0); // index into a.modes (melee = 0)
   const mode = a.modes[active] ?? a.modes[0];
@@ -200,7 +203,7 @@ function WeaponRow({
         variant="raised"
         className="vm-roll-stat wstat hit"
         data-testid={`weapon-hit-${a.itemId}`}
-        disabled={!onRoll}
+        disabled={!onRoll || !canHit}
         onClick={() => onRoll?.(mode.hit)}
         aria-label={`Roll to hit · ${mode.hitTip}`}
       >
@@ -255,6 +258,7 @@ export function AttacksTable({
   onOpen,
   dragData,
   canAttack = true,
+  canHit,
   targeting,
 }: Props) {
   const [prompt, setPrompt] = useState<TargetPrompt | null>(null);
@@ -333,6 +337,7 @@ export function AttacksTable({
             onOpen={onOpen}
             dragData={dragData}
             canAttack={canAttack}
+            canHit={canHit?.(a.itemId) ?? true}
           />
         ))}
       </div>

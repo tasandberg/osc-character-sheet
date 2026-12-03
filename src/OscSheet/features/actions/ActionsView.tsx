@@ -26,7 +26,10 @@ import {
   targetToken,
   useUserTarget,
 } from "@features/actions/attackTargets";
-import { useSetting } from "@src/OscSheet/settings";
+import { useHonestAmmunition, useSetting } from "@src/OscSheet/settings";
+import { findEquippedAmmo, requiredAmmo } from "@domain/ammo";
+import { useInventoryActions } from "@features/inventory/useInventoryActions";
+import { useToast } from "@ui/toastContext";
 import { FavoriteAbilities } from "@features/actions/FavoriteAbilities";
 import { selectFavoriteAbilities } from "@features/abilities/features";
 import { MemorizedSpells } from "@features/actions/MemorizedSpells";
@@ -47,7 +50,10 @@ export function ActionsView({ actor }: Props) {
   // Chat-only rolls (ability/save/exploration/hit/dmg post a card, no actor write)
   // stay available even read-only; the composite Attack can write (missile ammo
   // decrement), so it's gated on the global edit permission.
-  const { canEdit } = useOscSheetContext();
+  const { canEdit, items } = useOscSheetContext();
+  const honestAmmunition = useHonestAmmunition();
+  const { onSetQty } = useInventoryActions();
+  const toast = useToast();
   const [openScore, setOpenScore] = useState<ScoreKey | null>(null);
   const promptForTarget = useSetting("promptForTarget");
   const currentTarget = useUserTarget();
@@ -56,19 +62,71 @@ export function ActionsView({ actor }: Props) {
   // Hit/Damage are custom formula rolls (OSE has no separate hit/damage roll). The
   // Vellum card is target-aware: a hit roll shows HIT/MISS vs the current target's AC,
   // a damage roll offers GMs an apply-damage button. No target → plain card.
-  const onRoll = (spec: RollSpec) => void postRollCard(actor, spec);
+  const findWeapon = (itemId: string) =>
+    itemId === UNARMED_WEAPON_ID
+      ? unarmedWeapon()
+      : actor.system.weapons.find((w) => w._id === itemId);
+  const ammoNeeded = (itemId: string) => {
+    const weapon = findWeapon(itemId);
+    return honestAmmunition &&
+      (actor as { type?: string }).type === "character" &&
+      weapon
+      ? requiredAmmo(weapon)
+      : null;
+  };
+  const takeAmmo = (itemId: string) => {
+    const kind = ammoNeeded(itemId);
+    if (!kind) return { needed: false as const };
+    const ammo = findEquippedAmmo(items, kind);
+    if (!ammo)
+      toast({
+        intent: "warning",
+        title: `No ${kind} equipped`,
+        message: `Equip ${kind} to attack with ${findWeapon(itemId)?.name}`,
+      });
+    return { needed: true as const, ammo };
+  };
+  const spendAmmo = (ammo: OseItem, count: number) => {
+    if (count > 0)
+      onSetQty(
+        ammo._id as string,
+        (ammo.system.quantity?.value ?? 0) - count,
+      );
+  };
+  const onRoll = (spec: RollSpec) => {
+    const supply =
+      spec.kind === "hit" && spec.weaponId
+        ? takeAmmo(spec.weaponId)
+        : { needed: false as const };
+    if (supply.needed && !supply.ammo) return;
+    void postRollCard(actor, spec).then(() => {
+      if (supply.needed && supply.ammo) spendAmmo(supply.ammo, 1);
+    });
+  };
   // Straight to OSE's attack roll — the row's mode switch replaces its range dialog.
-  const onAttack = (itemId: string, kind: AttackKind, event: MouseEvent) => {
-    const weapon =
-      itemId === UNARMED_WEAPON_ID
-        ? unarmedWeapon()
-        : actor.system.weapons.find((w) => w._id === itemId);
+  const onAttack = async (
+    itemId: string,
+    kind: AttackKind,
+    event: MouseEvent,
+  ) => {
+    const weapon = findWeapon(itemId);
     if (!weapon) return;
     const { rollData, type } = buildWeaponAttack(actor, weapon, kind);
-    actor.targetAttack(rollData, type, {
-      type,
-      skipDialog: skipRollDialog(event),
-    });
+    const skipDialog = skipRollDialog(event);
+    const supply = takeAmmo(itemId);
+    if (!supply.needed) {
+      actor.targetAttack(rollData, type, { type, skipDialog });
+      return;
+    }
+    if (!supply.ammo) return;
+    const targets = [...(game.user?.targets ?? [])];
+    let rolled = 0;
+    for (const target of targets.length ? targets : [null]) {
+      if (target) rollData.roll.target = target;
+      const result = await actor.rollAttack(rollData, { type, skipDialog });
+      if (result !== false) rolled += 1;
+    }
+    spendAmmo(supply.ammo, rolled);
   };
   const onOpenWeapon = (itemId: string) =>
     actor.items.get(itemId)?.sheet?.render(true);
@@ -109,7 +167,12 @@ export function ActionsView({ actor }: Props) {
           attacks={attacks}
           hint={selectAttackHint(actor)}
           onRoll={onRoll}
-          onAttack={canEdit ? onAttack : undefined}
+          onAttack={
+            canEdit
+              ? (itemId, kind, event) => void onAttack(itemId, kind, event)
+              : undefined
+          }
+          canHit={(itemId) => canEdit || !ammoNeeded(itemId)}
           onOpen={onOpenWeapon}
           dragData={dragData}
           canAttack={canEdit}

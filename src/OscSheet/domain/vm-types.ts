@@ -84,6 +84,7 @@ export interface RollSpec {
   kind?: "hit" | "damage";
   /** Weapon name, for the chat card header. */
   weapon?: string;
+  weaponId?: string;
   img?: string;
   terms?: AttackTerm[];
 }
