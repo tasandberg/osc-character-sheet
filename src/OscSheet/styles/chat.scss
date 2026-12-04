@@ -24,7 +24,7 @@
   background-color: var(--bg);
   background-image: var(--vellum-grain);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--font-body);
 
   &::after {
     content: "";
@@ -38,11 +38,11 @@
     align-items: center;
     padding: 0 0 var(--spacer-2);
     color: var(--text-dim);
-    font-family: var(--sans);
+    font-family: var(--font-body);
     font-size: var(--fs-xs);
   }
   .message-sender {
-    font-family: var(--sans);
+    font-family: var(--font-body);
     font-weight: 600;
     color: var(--text);
   }
@@ -70,7 +70,7 @@
   background-color: var(--bg);
   background-image: var(--vellum-grain);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: var(--fs-sm);
 
   .rc-head {
@@ -95,7 +95,7 @@
     flex: 1;
     min-width: 0;
     padding-inline: var(--spacer-1);
-    font-family: var(--display);
+    font-family: var(--font-sans);
     font-size: var(--fs-lg);
     line-height: var(--lh-tight);
     letter-spacing: 0.04em;
@@ -119,7 +119,7 @@
     color: var(--text-dim);
   }
   .rc-verdict {
-    font-family: var(--display);
+    font-family: var(--font-sans);
     font-size: var(--fs-xl);
     font-weight: 700;
     text-align: center;
@@ -163,7 +163,7 @@
       display: flex;
       align-items: center;
       gap: var(--spacer-1);
-      font-family: var(--mono);
+      font-family: var(--font-monospace);
       font-size: var(--fs-sm);
       white-space: nowrap;
       color: var(--text-dim);
@@ -223,7 +223,7 @@
       inset -1px -1px 0 var(--btn-shade),
       1px 1px 0 var(--btn-wall);
     color: var(--text);
-    font-family: var(--sans);
+    font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0;

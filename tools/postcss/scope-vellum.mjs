@@ -10,9 +10,15 @@ const SCOPED = ["/styles/vellum/", "/@old-school-chronicle/vellum/"];
 
 const TOKENS = "/@old-school-chronicle/vellum/tokens.css";
 const CHAT_CARD = ".osc-message";
+const CAROLINGIAN_DARK = [
+  "body.crlngn-chat.stream.theme-dark",
+  "body.crlngn-chat :is(#interface, .chat-popout, #chat-popout, #chat-pins).theme-dark",
+  "body.crlngn-chat.theme-dark .chat-popout.theme-light",
+];
+const NOT_CAROLINGIAN_DARK = `:not(${CAROLINGIAN_DARK.map((sel) => `${sel} *`).join(", ")})`;
 const CHAT_CARD_CREAM = [
-  `body.theme-light ${CHAT_CARD}:not(.themed *)`,
-  `.themed.theme-light ${CHAT_CARD}:not(.themed.theme-light .themed.theme-dark *)`,
+  `body.theme-light ${CHAT_CARD}:not(.themed *)${NOT_CAROLINGIAN_DARK}`,
+  `.themed.theme-light ${CHAT_CARD}:not(.themed.theme-light .themed.theme-dark *)${NOT_CAROLINGIAN_DARK}`,
 ];
 const chatCardSelectors = (sel) => {
   if (sel === ROOT) return [sel, CHAT_CARD];

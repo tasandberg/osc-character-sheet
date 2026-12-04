@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect } from "vitest";
 import postcss from "postcss";
 import { scopeVellum } from "./scope-vellum.mjs";
@@ -32,14 +33,30 @@ describe("scopeVellum", () => {
     );
   });
 
-  it("also gives the package tokens to the chat card, cream under the nearest light Foundry theme", () => {
+  describe("chat card tokens", () => {
     const from = "/proj/node_modules/@old-school-chronicle/vellum/tokens.css";
-    expect(run(":root { --bg: #181612; }", from)).toBe(
-      ".osc-sheet, .osc-message { --bg: #181612; }"
-    );
-    expect(run("[data-theme=cream] { --bg: #efe9d8; }", from)).toBe(
-      ".osc-sheet[data-theme=cream], body.theme-light .osc-message:not(.themed *), .themed.theme-light .osc-message:not(.themed.theme-light .themed.theme-dark *) { --bg: #efe9d8; }"
-    );
+    const cream = postcss([scopeVellum]).process("[data-theme=cream] { --bg: #efe9d8; }", { from })
+      .root.first as postcss.Rule;
+    const isCream = (bodyClass: string) => {
+      document.body.outerHTML =
+        `<body class="${bodyClass}"><div id="interface" class="themed theme-dark">` +
+        `<ol class="chat-log themed theme-light"><li class="chat-message osc-message"></li></ol></div></body>`;
+      return document.querySelector(".osc-message")!.matches(cream.selector);
+    };
+
+    it("gives the chat card the dark tokens by default", () => {
+      expect(run(":root { --bg: #181612; }", from)).toBe(
+        ".osc-sheet, .osc-message { --bg: #181612; }"
+      );
+    });
+
+    it("turns the chat card cream in Foundry's light chat list", () => {
+      expect(isCream("theme-dark")).toBe(true);
+    });
+
+    it("keeps the chat card dark where Carolingian UI paints the chat dark", () => {
+      expect(isCream("theme-dark crlngn-ui crlngn-chat")).toBe(false);
+    });
   });
 
   it("leaves non-Vellum files untouched", () => {
