@@ -327,7 +327,7 @@ export function AttacksTable({
             </IconButton>
           ))}
       </SectionTitle>
-      <div className="tw:flex tw:flex-col">
+      <div className="tw:@container/attacks tw:flex tw:flex-col">
         {attacks.map((a) => (
           <WeaponRow
             key={a.id}
