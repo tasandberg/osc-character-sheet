@@ -28,12 +28,12 @@ const missileWeapon = (id: string, name: string) => ({
   },
 });
 
-const quiver = () =>
+const quiver = (arrows = 20) =>
   ({
     _id: "quiver",
     name: "Arrow quiver",
     type: "item",
-    system: { equipped: true, quantity: { value: 20 } },
+    system: { equipped: true, quantity: { value: arrows } },
     update: vi.fn().mockResolvedValue(undefined),
   }) as unknown as OseItem;
 
@@ -89,6 +89,9 @@ const attackWith = async (name: string) => {
   });
 };
 
+const tooltips = () =>
+  [...container.querySelectorAll('[role="tooltip"]')].map((t) => t.textContent);
+
 const toasts = () =>
   container.querySelector('[role="status"]')?.textContent ?? "";
 
@@ -140,5 +143,21 @@ describe("honest ammunition", () => {
     await attackWith("Long bow");
     expect(toasts()).toBe("");
     expect(actor.targetAttack).toHaveBeenCalled();
+  });
+
+  it("shows the arrows left in the quiver on the bow", () => {
+    render([quiver(28)]);
+    expect(tooltips()).toContain("28 arrows left");
+  });
+
+  it("shows when no arrows are equipped for the bow", () => {
+    render([]);
+    expect(tooltips()).toContain("No arrows equipped");
+  });
+
+  it("shows no ammunition count when the setting is off", () => {
+    useSettings({ honestAmmunition: false });
+    render([quiver(28)]);
+    expect(tooltips().join(" ")).not.toMatch(/arrows (left|equipped)/);
   });
 });

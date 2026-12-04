@@ -2,7 +2,7 @@ export type AmmoKind = "arrows" | "bolts";
 
 type AmmoWeapon = { name?: string | null; system: { missile?: boolean } };
 
-type AmmoItem = {
+export type AmmoItem = {
   _id?: string | null;
   name?: string | null;
   type: string;
@@ -42,4 +42,14 @@ export function findEquippedAmmo<T extends AmmoItem>(
         AMMO_NAME[kind].test(item.name ?? ""),
     ) ?? null
   );
+}
+
+export function ammoSupply(
+  items: readonly AmmoItem[],
+  kind: AmmoKind,
+): { count: number; label: string } {
+  const count = findEquippedAmmo(items, kind)?.system.quantity?.value ?? 0;
+  if (count <= 0) return { count: 0, label: `No ${kind} equipped` };
+  const noun = count === 1 ? kind.slice(0, -1) : kind;
+  return { count, label: `${count} ${noun} left` };
 }

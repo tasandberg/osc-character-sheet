@@ -1,4 +1,5 @@
 import { computeAttack, type AttackSettings } from "@domain/attackMath";
+import { ammoSupply, requiredAmmo, type AmmoItem } from "@domain/ammo";
 import { formatMod } from "@domain/format";
 import { unarmedWeapon } from "@domain/rolls/weaponAttack";
 import type { OSEActor, OseWeapon } from "@domain/types";
@@ -37,10 +38,11 @@ export function selectAttackHint(
 export function selectAttacks(
   actor: OSEActor,
   settings: AttackSettings = readAttackSettings(),
+  ammoItems: readonly AmmoItem[] | null = null,
 ): AttackVM[] {
-  const rows = weaponAttacks(actor, settings, actor.system.weapons);
+  const rows = weaponAttacks(actor, settings, actor.system.weapons, ammoItems);
   if (rows.length > 0) return rows;
-  return weaponAttacks(actor, settings, [unarmedWeapon()]).map((row) => ({
+  return weaponAttacks(actor, settings, [unarmedWeapon()], null).map((row) => ({
     ...row,
     synthetic: true,
   }));
@@ -50,6 +52,7 @@ function weaponAttacks(
   actor: OSEActor,
   settings: AttackSettings,
   weapons: OseWeapon[],
+  ammoItems: readonly AmmoItem[] | null,
 ): AttackVM[] {
   const { scores, thac0, config, damage } = actor.system;
   const out: AttackVM[] = [];
@@ -119,6 +122,7 @@ function weaponAttacks(
     if (w.system.melee) modes.push(make("melee"));
     if (w.system.missile) modes.push(make("missile"));
     if (modes.length === 0) continue;
+    const ammoKind = ammoItems ? requiredAmmo(w) : null;
     out.push({
       id: w._id as string,
       itemId: w._id as string,
@@ -126,6 +130,7 @@ function weaponAttacks(
       img: w.img,
       modes,
       qualities,
+      ...(ammoKind && ammoItems && { ammo: ammoSupply(ammoItems, ammoKind) }),
     });
   }
   return out;

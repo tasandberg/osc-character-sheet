@@ -66,13 +66,11 @@ export function ActionsView({ actor }: Props) {
     itemId === UNARMED_WEAPON_ID
       ? unarmedWeapon()
       : actor.system.weapons.find((w) => w._id === itemId);
+  const tracksAmmo =
+    honestAmmunition && (actor as { type?: string }).type === "character";
   const ammoNeeded = (itemId: string) => {
     const weapon = findWeapon(itemId);
-    return honestAmmunition &&
-      (actor as { type?: string }).type === "character" &&
-      weapon
-      ? requiredAmmo(weapon)
-      : null;
+    return tracksAmmo && weapon ? requiredAmmo(weapon) : null;
   };
   const takeAmmo = (itemId: string) => {
     const kind = ammoNeeded(itemId);
@@ -141,7 +139,7 @@ export function ActionsView({ actor }: Props) {
     return item ? buildItemMacroDragData(actor, item) : undefined;
   };
 
-  const attacks = selectAttacks(actor);
+  const attacks = selectAttacks(actor, undefined, tracksAmmo ? items : null);
   const abilities = selectAbilities(actor);
   return (
     <>

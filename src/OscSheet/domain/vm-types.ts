@@ -122,6 +122,12 @@ export interface AttackVM {
   /** One per attack mode, melee before missile. length 1 = a single static tag. */
   modes: AttackMode[];
   qualities: { label: string; icon: string }[];
+  ammo?: AmmoSupplyVM;
+}
+
+export interface AmmoSupplyVM {
+  count: number;
+  label: string;
 }
 
 export interface SaveVM {
