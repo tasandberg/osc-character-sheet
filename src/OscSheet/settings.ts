@@ -72,7 +72,7 @@ export const SETTINGS = {
   },
   honestAmmunition: {
     name: "Honest ammunition",
-    hint: "Bows and crossbows need equipped arrows or bolts and spend one per Hit or Attack roll.",
+    hint: "Bows and crossbows need equipped arrows or bolts and spend one per attack roll.",
     scope: "world",
     config: true,
     type: Boolean,
