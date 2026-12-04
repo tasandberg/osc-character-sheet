@@ -275,6 +275,13 @@
   }
 }
 @container attacks (width < 600px) {
+  .osc-weapon .winfo {
+    align-items: center;
+  }
+  .osc-weapon .wic {
+    width: calc(var(--spacer-6) * 2 + var(--spacer-1));
+    height: calc(var(--spacer-6) * 2 + var(--spacer-1));
+  }
   .osc-weapon .wmain {
     display: flex;
     flex-direction: column;

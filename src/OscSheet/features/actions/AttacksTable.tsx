@@ -201,13 +201,6 @@ function WeaponRow({
                 title={a.ammo.label}
                 tooltip={a.ammo.label}
               >
-                <i
-                  className={cx(
-                    "fa-solid fa-arrow-up-long",
-                    a.ammo.count === 0 && "u-text-danger",
-                  )}
-                  aria-hidden="true"
-                />
                 <span
                   className={cx("tag-txt", a.ammo.count === 0 && "u-text-danger")}
                 >
