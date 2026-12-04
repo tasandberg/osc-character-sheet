@@ -1,7 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { findEquippedAmmo, requiredAmmo } from "@domain/ammo";
 
-const weapon = (name: string, missile = true) => ({ name, system: { missile } });
+const weapon = (name: string, missile = true) => ({
+  name,
+  system: { missile },
+});
 
 const item = (name: string, quantity: number, equipped = true) => ({
   _id: name,
@@ -30,9 +33,16 @@ describe("findEquippedAmmo", () => {
     );
   });
 
-  it("finds magic arrows", () => {
-    const arrows = item("Arrows +1 (10)", 10);
-    expect(findEquippedAmmo([arrows], "arrows")).toBe(arrows);
+  it.each([
+    ["Silver tipped arrow", "arrows", true],
+    ["Arrows +1 (10)", "arrows", true],
+    ["Crossbow Bolts +1 (2d6)", "bolts", true],
+    ["Quarrels", "bolts", true],
+    ["Sparrow", "arrows", false],
+    ["Arrowhead", "arrows", false],
+  ] as const)("%s counts as %s: %s", (name, kind, matches) => {
+    const ammo = item(name, 10);
+    expect(findEquippedAmmo([ammo], kind)).toBe(matches ? ammo : null);
   });
 
   it("ignores an unequipped quiver", () => {

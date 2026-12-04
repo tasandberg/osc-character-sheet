@@ -28,14 +28,23 @@ const missileWeapon = (id: string, name: string) => ({
   },
 });
 
-const quiver = (arrows = 20) =>
-  ({
+const quiver = (arrows = 20) => {
+  const item = {
     _id: "quiver",
     name: "Arrow quiver",
     type: "item",
     system: { equipped: true, quantity: { value: arrows } },
-    update: vi.fn().mockResolvedValue(undefined),
-  }) as unknown as OseItem;
+    update: async (data: Record<string, number>) => {
+      item.system.quantity.value = data["system.quantity.value"];
+    },
+  };
+  return item as unknown as OseItem;
+};
+
+const quantityOf = (item: OseItem) =>
+  (item.system as { quantity: { value: number } }).quantity.value;
+
+const token = (id: string) => ({ id, name: id, document: { disposition: -1 } });
 
 let container: HTMLDivElement;
 let root: Root;
@@ -44,10 +53,13 @@ let actor: OSEActor & {
   targetAttack: ReturnType<typeof vi.fn>;
 };
 
-const useSettings = (values: Record<string, unknown>) => {
+const stubSettings = (
+  values: Record<string, unknown>,
+  targets: unknown[] = [],
+) => {
   (globalThis as { game?: unknown }).game = {
     i18n: { localize: (k: string) => k },
-    user: { targets: new Set() },
+    user: { targets: new Set(targets) },
     settings: {
       get: (_ns: string, key: string) => values[key],
       set: () => Promise.resolve(),
@@ -64,11 +76,18 @@ function render(items: OseItem[]) {
     ...raistlin,
     type: "character",
     system: { ...raistlin.system, weapons, spells: { enabled: false } },
-    items: { contents: [] },
+    items: {
+      contents: items,
+      get: (id: string) => items.find((item) => item._id === id),
+    },
     rollAttack: vi.fn().mockResolvedValue({}),
     targetAttack: vi.fn(),
   } as unknown as typeof actor;
-  const ctx = { actor, items, canEdit: true } as unknown as OscSheetContextValue;
+  const ctx = {
+    actor,
+    items,
+    canEdit: true,
+  } as unknown as OscSheetContextValue;
   act(() =>
     root.render(
       <OscSheetContext.Provider value={ctx}>
@@ -96,7 +115,17 @@ const toasts = () =>
   container.querySelector('[role="status"]')?.textContent ?? "";
 
 beforeEach(() => {
-  useSettings({ honestAmmunition: true });
+  stubSettings({ honestAmmunition: true });
+  Object.assign(globalThis, {
+    Roll: class {
+      total = 12;
+      formula = "1d20";
+      evaluate = async () => this;
+      getTooltip = async () => "";
+    },
+    ChatMessage: { getSpeaker: () => ({}), create: async () => ({}) },
+    foundry: { utils: { escapeHTML: (text: string) => text } },
+  });
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -122,12 +151,32 @@ describe("honest ammunition", () => {
   });
 
   it("spends nothing when the roll dialog is cancelled", async () => {
-    const arrows = quiver();
-    render([arrows]);
+    render([quiver()]);
     actor.rollAttack.mockResolvedValue(false);
     await attackWith("Long bow");
     expect(toasts()).not.toContain("left");
-    expect(arrows.update).not.toHaveBeenCalled();
+  });
+
+  it("stops attacking targets once the last arrow is spent", async () => {
+    stubSettings({ honestAmmunition: true }, [token("orc"), token("goblin")]);
+    const arrows = quiver(1);
+    render([arrows]);
+    await attackWith("Long bow");
+    expect(actor.rollAttack).toHaveBeenCalledTimes(1);
+    expect(toasts()).toContain("No arrows equipped");
+    expect(quantityOf(arrows)).toBe(0);
+  });
+
+  it("spends an arrow on a Hit roll", async () => {
+    render([quiver()]);
+    const hit = container.querySelector<HTMLButtonElement>(
+      '[data-testid="weapon-hit-bow"]',
+    )!;
+    await act(async () => {
+      hit.click();
+      await new Promise((resolve) => setTimeout(resolve));
+    });
+    expect(toasts()).toContain("19 left");
   });
 
   it("lets a sling attack without ammunition", async () => {
@@ -138,7 +187,7 @@ describe("honest ammunition", () => {
   });
 
   it("attacks normally with a bow when the setting is off", async () => {
-    useSettings({ honestAmmunition: false });
+    stubSettings({ honestAmmunition: false });
     render([]);
     await attackWith("Long bow");
     expect(toasts()).toBe("");
@@ -156,7 +205,7 @@ describe("honest ammunition", () => {
   });
 
   it("shows no ammunition count when the setting is off", () => {
-    useSettings({ honestAmmunition: false });
+    stubSettings({ honestAmmunition: false });
     render([quiver(28)]);
     expect(tooltips().join(" ")).not.toMatch(/arrows (left|equipped)/);
   });

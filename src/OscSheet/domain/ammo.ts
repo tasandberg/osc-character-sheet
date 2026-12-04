@@ -15,8 +15,8 @@ export type AmmoItem = {
 };
 
 const AMMO_NAME: Record<AmmoKind, RegExp> = {
-  arrows: /arrow/i,
-  bolts: /\bbolts?\b|quarrel/i,
+  arrows: /\barrows?\b/i,
+  bolts: /\b(bolts?|quarrels?)\b/i,
 };
 
 export function requiredAmmo(weapon: AmmoWeapon): AmmoKind | null {
@@ -44,12 +44,28 @@ export function findEquippedAmmo<T extends AmmoItem>(
   );
 }
 
+export type AmmoSupply = {
+  kind: AmmoKind;
+  itemId: string | null;
+  count: number;
+  label: string;
+};
+
+export const noAmmoLabel = (kind: AmmoKind) => `No ${kind} equipped`;
+
 export function ammoSupply(
   items: readonly AmmoItem[],
   kind: AmmoKind,
-): { count: number; label: string } {
-  const count = findEquippedAmmo(items, kind)?.system.quantity?.value ?? 0;
-  if (count <= 0) return { count: 0, label: `No ${kind} equipped` };
+): AmmoSupply {
+  const item = findEquippedAmmo(items, kind);
+  const count = item?.system.quantity?.value ?? 0;
+  if (!item || count <= 0)
+    return { kind, itemId: null, count: 0, label: noAmmoLabel(kind) };
   const noun = count === 1 ? kind.slice(0, -1) : kind;
-  return { count, label: `${count} ${noun} left` };
+  return {
+    kind,
+    itemId: item._id ?? null,
+    count,
+    label: `${count} ${noun} left`,
+  };
 }

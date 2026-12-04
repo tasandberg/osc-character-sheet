@@ -37,12 +37,14 @@ export function selectAttackHint(
  *  (melee first) so the row can toggle between them. */
 export function selectAttacks(
   actor: OSEActor,
-  settings: AttackSettings = readAttackSettings(),
-  ammoItems: readonly AmmoItem[] | null = null,
+  {
+    settings = readAttackSettings(),
+    ammoItems,
+  }: { settings?: AttackSettings; ammoItems?: readonly AmmoItem[] } = {},
 ): AttackVM[] {
   const rows = weaponAttacks(actor, settings, actor.system.weapons, ammoItems);
   if (rows.length > 0) return rows;
-  return weaponAttacks(actor, settings, [unarmedWeapon()], null).map((row) => ({
+  return weaponAttacks(actor, settings, [unarmedWeapon()]).map((row) => ({
     ...row,
     synthetic: true,
   }));
@@ -52,7 +54,7 @@ function weaponAttacks(
   actor: OSEActor,
   settings: AttackSettings,
   weapons: OseWeapon[],
-  ammoItems: readonly AmmoItem[] | null,
+  ammoItems?: readonly AmmoItem[],
 ): AttackVM[] {
   const { scores, thac0, config, damage } = actor.system;
   const out: AttackVM[] = [];
@@ -122,7 +124,7 @@ function weaponAttacks(
     if (w.system.melee) modes.push(make("melee"));
     if (w.system.missile) modes.push(make("missile"));
     if (modes.length === 0) continue;
-    const ammoKind = ammoItems ? requiredAmmo(w) : null;
+    const ammoKind = ammoItems && requiredAmmo(w);
     out.push({
       id: w._id as string,
       itemId: w._id as string,
@@ -130,7 +132,7 @@ function weaponAttacks(
       img: w.img,
       modes,
       qualities,
-      ...(ammoKind && ammoItems && { ammo: ammoSupply(ammoItems, ammoKind) }),
+      ...(ammoKind && { ammo: ammoSupply(ammoItems, ammoKind) }),
     });
   }
   return out;
