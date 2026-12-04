@@ -13,6 +13,7 @@ import {
   type CreationRace,
 } from "./raceDraft";
 import { RaceDetails } from "./RaceDetails";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = {
   races: CreationRace[];
@@ -55,9 +56,9 @@ export function RaceStep({
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
         <div className="u-stack u-gap-1">
-          <div className="vm-sheet-head">
+          <div className={WIZARD_HEAD}>
             <h2
-              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+              className={cx(WIZARD_HEAD_TITLE, !chosen && "u-text-brass")}
             >
               Choose a Race
             </h2>
@@ -168,8 +169,8 @@ export function RaceStep({
           />
         ) : (
           <>
-            <div className="vm-sheet-head">
-              <h2 className="vm-sheet-head-title">Race</h2>
+            <div className={WIZARD_HEAD}>
+              <h2 className={WIZARD_HEAD_TITLE}>Race</h2>
             </div>
             <p className="vm-help">
               Choose a race to see its abilities, languages and classes.

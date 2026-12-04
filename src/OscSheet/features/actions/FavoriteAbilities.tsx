@@ -57,18 +57,18 @@ function AbilityCard({
     : `Print ${feature.name} to chat`;
   return (
     <div
-      className="fvtt-skill osc-fav-ability"
+      className="vm-roll-row"
       data-testid={`fav-ability-${feature.id}`}
     >
       <Monogram
         img={feature.img}
         monogram={feature.name.charAt(0).toUpperCase()}
-        className="skic tw:grid tw:size-5 tw:place-items-center tw:bg-ink tw:font-semibold tw:text-(length:--fs-2xs) tw:text-stamp-text"
+        className="vm-roll-row-icon tw:grid tw:size-5 tw:place-items-center tw:bg-ink tw:font-semibold tw:text-(length:--fs-2xs) tw:text-stamp-text"
         imgClassName="tw:object-cover"
         data-testid={`fav-ability-img-${feature.id}`}
         {...macroDrag}
       />
-      <span className="skn tw:flex tw:min-w-0 tw:items-baseline tw:gap-x-2">
+      <span className="vm-roll-row-name tw:flex tw:min-w-0 tw:items-baseline tw:gap-x-2">
         <button
           type="button"
           className="tw:min-w-0 tw:truncate tw:cursor-pointer tw:border-0 tw:bg-transparent tw:p-0 tw:text-left tw:text-inherit tw:hover:text-gold tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-gold"
@@ -87,12 +87,12 @@ function AbilityCard({
           </span>
         )}
       </span>
-      <span className="skv" data-testid={`fav-ability-roll-${feature.id}`}>
+      <span className="vm-roll-row-value" data-testid={`fav-ability-roll-${feature.id}`}>
         {feature.rollFormula ?? "chat"}
       </span>
       <IconButton
         variant="raised"
-        className="osc-icon-tone-brass"
+        className="vm-roll-btn"
         title={activateLabel}
         aria-label={activateLabel}
         onClick={() => feature.onActivate()}
@@ -117,7 +117,7 @@ export function FavoriteAbilities({ features, dragData }: Props) {
   return (
     <section className="osc-section">
       <SectionTitle>Abilities</SectionTitle>
-      <div className="fvtt-explore osc-fav-abilities osc-ruled-grid">
+      <div className="vm-roll-grid osc-fav-abilities osc-ruled-grid">
         {features.map((feature) => (
           <AbilityCard key={feature.id} feature={feature} dragData={dragData} />
         ))}

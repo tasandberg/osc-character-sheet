@@ -31,11 +31,11 @@
 
   :is(
     [class*="fa-"],
-    .section-title,
+    .vm-sheet-head,
     .osc-name,
     .osc-monster-name,
     .osc-monster-hit-points-current,
-    .vv-big,
+    .vm-vital-value,
     .osc-mb-name,
     .osc-mb-hp-input,
     .osc-mb-ac-v,
@@ -61,7 +61,7 @@
 
   [data-theme="cream"]
     &
-    :is(.vm-btn-secondary, .vm-icon-btn-raised, .icon-btn.raised):not(
+    .vm-btn-secondary:not(
       .vm-btn-muted,
       :disabled,
       [aria-disabled="true"]
@@ -91,18 +91,6 @@
       display: block;
       line-height: 1;
     }
-  }
-
-  .icon-btn.raised.osc-roll-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacer-1);
-    width: auto;
-    height: var(--spacer-6);
-    padding-inline: var(--spacer-1);
-    font-size: var(--fs-xs);
-    font-weight: 600;
   }
 
   .vm-btn-link {
@@ -192,7 +180,7 @@
     border-color: var(--stamp-wall);
   }
 
-  .section-title > :is(.vm-btn, .vm-tag) {
+  .vm-sheet-head > :is(.vm-btn, .vm-tag) {
     margin-block: calc(var(--spacer-2) * -1) var(--spacer-1);
   }
 

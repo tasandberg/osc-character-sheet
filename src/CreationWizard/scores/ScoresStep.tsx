@@ -18,6 +18,7 @@ import {
   type ScoreChoice,
   type ScoresDraft,
 } from "./scoresDraft";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 const helpFor = (method: ScoreChoice) =>
   method === "manual"
@@ -73,17 +74,17 @@ export function ScoresStep({ draft, rules, onChange }: Props) {
     <div className="osc-creation-split">
       <div className="osc-creation-pane">
         <div className="u-stack u-gap-2">
-          <div className="vm-sheet-head">
+          <div className={WIZARD_HEAD}>
             <h2
               className={cx(
-                "vm-sheet-head-title",
+                WIZARD_HEAD_TITLE,
                 !scoresComplete(draft) && "u-text-brass",
               )}
             >
               Roll Ability Scores
             </h2>
             {!choice && (
-              <span className="vm-sheet-head-hint">
+              <span className={WIZARD_HEAD_HINT}>
                 {scoreChoiceLabel(method)}
               </span>
             )}

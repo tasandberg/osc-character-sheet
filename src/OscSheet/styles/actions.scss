@@ -1,4 +1,3 @@
-@use "mixins" as *;
 @use "breakpoints" as bp;
 // Display-layout helpers for the Actions tab + sheet furniture (pass 1).
 // Pure layout on top of the Vellum component classes; colors come from tokens.
@@ -81,10 +80,6 @@
 }
 
 // --- HP/AC (right column in medium; top-aligned, content height) ---
-// The cards, their labels, numerals and sub-lines are utilities in HeaderBand.tsx
-// — including the XS reflow to 52×76 narrow-tall boxes. The `.vv-big` default
-// colour went with them and is not reproduced: every numeral is inside `.hp` or
-// `.ac`, so the `var(--text)` base was already dead.
 .osc-vitals {
   grid-area: vitals;
 }
@@ -99,40 +94,14 @@
 // Nav + tabs are in actions-features.scss; SavesExploration.tsx is NOT converted.
 
 // --- saves & exploration grid ---
-// Exploration: up to 2-up grid, dropping to one column under ~200px cells.
-.fvtt-explore {
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(max(200px, calc((100% - var(--spacer-4)) / 2)), 1fr)
-  );
-}
-.fvtt-explore.osc-fav-abilities {
+.vm-roll-grid.osc-fav-abilities {
   grid-template-columns: repeat(
     auto-fill,
     minmax(max(240px, calc((100% - var(--spacer-4)) / 2)), 1fr)
   );
 }
-// In the narrow left rail (large view), 2-up is too tight — labels wrap to 3
-// lines. Stack to a single column there. (.osc-rail-extra only renders in two-pane.)
-.osc-rail-extra .fvtt-explore {
+.osc-rail-extra .vm-roll-grid {
   grid-template-columns: 1fr;
-}
-// Box, type and spacing are in actions-features.scss (ExplorationGrid is NOT
-// converted). Only the roll affordance stays here.
-.fvtt-skill {
-  @include rollable-card;
-}
-.osc-sheet .fvtt-skill .icon-btn.raised {
-  width: var(--spacer-6);
-  height: var(--spacer-6);
-  font-size: var(--fs-xs);
-}
-
-// Favorited abilities reuse the exploration row but show name, target and
-// formula at one size. (0,3,0) is required: the base sizes are UNLAYERED, so a
-// `tw:` utility on the element would lose to them regardless of specificity.
-.fvtt-skill.osc-fav-ability .skv {
-  font-size: var(--fs-md);
 }
 
 // --- memorized spells quick-cast ---
@@ -231,9 +200,7 @@
 // MUST live here (after the base .osc-head / .osc-tb-* rules) to win the cascade —
 // shell.scss loads earlier, so XS overrides placed there lose at equal specificity.
 @container app (width < #{bp.$md}) {
-  // Exploration and favorited abilities: 2-up leaves no room for the label, so
-  // both stack. They share the .fvtt-explore grid.
-  .fvtt-explore {
+  .vm-roll-grid {
     grid-template-columns: 1fr;
   }
   // Quick-cast rows: the level badge and slot pool cost a line of the name at

@@ -239,7 +239,7 @@ function LevelUpButton({
   return (
     <IconButton
       variant="raised"
-      className="osc-roll-button osc-icon-tone-brass u-flex-none"
+      className="vm-roll-stat osc-icon-tone-brass u-flex-none"
       aria-label={`Level up ${item.name}`}
       title={`Level up ${item.name}`}
       onClick={onLevelUp}

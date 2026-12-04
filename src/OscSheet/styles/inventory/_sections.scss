@@ -69,7 +69,7 @@
   opacity: 0.4;
 }
 // A fixed child inside the drag-image snapshot paints against the viewport, not the tile.
-.osc-equip-tcard.dragging .osc-hoverpop {
+.osc-equip-tcard.dragging .vm-pop {
   display: none;
 }
 // horizontal insertion line on the leading/trailing edge of the hovered tile (teal)
@@ -115,7 +115,7 @@
 }
 
 // Item detail (.osc-equip-tt-pop*) — appearance and placement are
-// .osc-hoverpop / HoverPop; its content layout is now utilities on the JSX.
+// .vm-pop / HoverPop; its content layout is now utilities on the JSX.
 
 // ---------------------------------------------------------------------------
 // Send Item dialog (target picker + stack split)

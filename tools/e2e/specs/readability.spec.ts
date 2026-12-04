@@ -57,7 +57,7 @@ test.describe("text readability", () => {
     try {
       const sheet = await openCharacterSheet(gamePage, fighter.name);
       const label = sheet
-        .locator('[data-testid="save-death"]:visible .skn')
+        .locator('[data-testid="save-death"]:visible .vm-roll-row-name')
         .first();
       await expect(label).toBeVisible();
 

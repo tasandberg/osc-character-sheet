@@ -29,6 +29,7 @@ import {
   type AbilityScores,
 } from "../scores/scoresDraft";
 import { useCompendiumDetail } from "../useCompendiumDetail";
+import { WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = {
   details: DetailsDraft;
@@ -172,7 +173,7 @@ function Inventory({
       <div className="osc-creation-review-inventory-head u-row u-gap-2">
         <span className="vm-heading vm-heading-sm u-fs-lg">Inventory</span>
         <span className="vm-tab-count">{count}</span>
-        <span className="vm-sheet-head-hint u-fs-xs">{hint}</span>
+        <span className={`${WIZARD_HEAD_HINT} u-fs-xs`}>{hint}</span>
         <span className="u-flex-1" />
         <button
           type="button"
@@ -293,10 +294,10 @@ export function ReviewStep({
             />
           )}
           <div className="u-flex u-flex-1 tw:flex-col u-gap-1">
-            <h2 className="vm-sheet-head-title u-fs-3xl tw:leading-none">
+            <h2 className={`${WIZARD_HEAD_TITLE} u-fs-3xl tw:leading-none`}>
               {name}
             </h2>
-            <span className="vm-sheet-head-hint">
+            <span className={WIZARD_HEAD_HINT}>
               {race ? `${race.name} ${cls.name}` : cls.name} · level {level}
             </span>
           </div>

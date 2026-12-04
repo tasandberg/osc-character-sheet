@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { Popover } from "@ui/Popover";
 import type { Anchor } from "@ui/useFixedAnchor";
 import type { HouseRule } from "./houseRuleSettings";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = { worldName: string; rules: HouseRule[]; compact?: boolean };
 
@@ -49,8 +50,8 @@ export function HouseRules({ worldName, rules, compact }: Props) {
           className="tw:w-[calc(var(--spacer-10)*8)]"
           onClose={() => setAnchor(null)}
         >
-          <div className="vm-sheet-head">
-            <h2 className="vm-sheet-head-title">Set by {worldName}</h2>
+          <div className={WIZARD_HEAD}>
+            <h2 className={WIZARD_HEAD_TITLE}>Set by {worldName}</h2>
           </div>
           <p className="vm-help">
             Your referee chose these. They’re already applied.

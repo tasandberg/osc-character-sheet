@@ -105,7 +105,7 @@ export function HoverPop({
   return (
     <span
       {...rest}
-      className={cx("osc-hoverpop", className)}
+      className={cx("vm-pop", className)}
       role={role}
       ref={ref}
       style={style}

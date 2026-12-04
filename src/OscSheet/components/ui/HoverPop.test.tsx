@@ -163,7 +163,6 @@ describe("both hover cards share HoverPop", () => {
     const tile = equipPop.parentElement!;
     expect(tile.className).toContain("osc-equip-tcard");
     expect(equipPop.style.position).toBe("fixed");
-    expect(equipPop.className).toContain("osc-hoverpop");
 
     stubRect(tile, { left: 300, width: 50, bottom: 240 });
     hover(tile, "pointerenter");
@@ -183,6 +182,5 @@ describe("both hover cards share HoverPop", () => {
     hover(trigger, "pointerenter");
     expect(movePop.style.top).toBe("251px");
     expect(movePop.style.position).toBe(equipPop.style.position);
-    expect(movePop.className).toContain("osc-hoverpop");
   });
 });

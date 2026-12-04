@@ -17,6 +17,7 @@ import {
 import type { CreationClass, CreationRules } from "../rules";
 import { classStanding } from "./classStanding";
 import { ABILITIES, abbreviation, type AbilityScores } from "./scoresDraft";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Standing = {
   key: string;
@@ -57,8 +58,8 @@ export function ScoresAside({ races, classes, scores, xpBonus }: Props) {
 
   const heading = (
     <div className="u-flex-none">
-      <div className="vm-sheet-head">
-        <h2 id={`${id}-heading`} className="vm-sheet-head-title">
+      <div className={WIZARD_HEAD}>
+        <h2 id={`${id}-heading`} className={WIZARD_HEAD_TITLE}>
           Available options
         </h2>
       </div>

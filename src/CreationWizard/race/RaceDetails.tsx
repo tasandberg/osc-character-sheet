@@ -19,6 +19,7 @@ import {
   type CreationRace,
 } from "./raceDraft";
 import { formatSaveNote, raceSaveNotes } from "./raceItems";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = {
   race: CreationRace;
@@ -100,8 +101,8 @@ export function RaceDetails({ race, classes, scores, rules }: Props) {
 
   return (
     <>
-      <div className="vm-sheet-head">
-        <h2 className="vm-sheet-head-title">
+      <div className={WIZARD_HEAD}>
+        <h2 className={WIZARD_HEAD_TITLE}>
           <ChoiceIcon
             name={race.name}
             size={22}
@@ -110,7 +111,7 @@ export function RaceDetails({ race, classes, scores, rules }: Props) {
           />
           {race.name}
         </h2>
-        <span className="vm-sheet-head-hint">race</span>
+        <span className={WIZARD_HEAD_HINT}>race</span>
       </div>
       {standing.status === "failed" && (
         <p className="vm-field-error">
@@ -120,7 +121,7 @@ export function RaceDetails({ race, classes, scores, rules }: Props) {
       <CompendiumDescription loaded={loaded} noun="race" />
       <Facts facts={facts} />
       <section className="u-stack u-gap-3" aria-label="Classes and max level">
-        <h3 className="vm-section-title-hairline">Classes and max level</h3>
+        <h3 className={WIZARD_SECTION_TITLE}>Classes and max level</h3>
         {race.classLimits.length ? (
           <dl className="u-grid tw:grid-cols-[repeat(2,max-content_minmax(0,1fr))] u-gap-x-4 u-gap-y-2 u-items-baseline">
             {race.classLimits.map(({ classKey, maxLevel, npcOnly }) => (
@@ -143,7 +144,7 @@ export function RaceDetails({ race, classes, scores, rules }: Props) {
         )}
       </section>
       <section className="u-stack u-gap-3" aria-label="Racial abilities">
-        <h3 className="vm-section-title-hairline">Racial abilities</h3>
+        <h3 className={WIZARD_SECTION_TITLE}>Racial abilities</h3>
         {loaded.status !== "ready" ? (
           <p className="vm-help">
             {loaded.status === "loading" ? "Loading…" : "Couldn’t load them."}

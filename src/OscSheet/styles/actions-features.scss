@@ -27,43 +27,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacer-3);
 }
-.osc-ability {
-  position: relative;
-  background: linear-gradient(180deg, var(--surface-2-solid), var(--surface-solid));
-  border: 1px solid var(--hairline);
-}
-[data-theme="cream"] .osc-ability {
-  background: linear-gradient(
-    180deg,
-    var(--surface-solid),
-    color-mix(in srgb, var(--surface-solid) 75%, var(--surface-2-solid))
-  );
-}
-.osc-ability::before,
-.osc-ability::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  pointer-events: none;
-}
-.osc-ability::before {
-  border: 1px solid var(--hairline);
-  opacity: 0.5;
-}
-.osc-ability::after {
-  $cap: linear-gradient(var(--hairline), var(--hairline));
-
-  opacity: 0.85;
-  background:
-    $cap 0 0 / 9px 1.5px no-repeat,
-    $cap 0 0 / 1.5px 9px no-repeat,
-    $cap 100% 0 / 9px 1.5px no-repeat,
-    $cap 100% 0 / 1.5px 9px no-repeat,
-    $cap 0 100% / 9px 1.5px no-repeat,
-    $cap 0 100% / 1.5px 9px no-repeat,
-    $cap 100% 100% / 9px 1.5px no-repeat,
-    $cap 100% 100% / 1.5px 9px no-repeat;
-}
 @container sheet (min-width: 470px) {
   .osc-abilities {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -74,26 +37,12 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: calc(var(--spacer-1) * 1.5);
   }
-  .osc-ability {
+  .osc-abilities .vm-plaque {
     border-color: var(--border-soft);
   }
-  .osc-ability::before,
-  .osc-ability::after {
+  .osc-abilities .vm-plaque::before,
+  .osc-abilities .vm-plaque::after {
     display: none;
-  }
-}
-.osc-ability-mod {
-  position: relative;
-}
-@media (pointer: coarse) {
-  .osc-ability-mod::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 44px;
-    height: 44px;
-    transform: translateX(-50%);
   }
 }
 
@@ -136,56 +85,6 @@
 .osc-se-nav .osc-se-tab.active {
   color: var(--text);
   border-bottom-color: var(--gold);
-}
-
-// --- exploration grid ---
-// The column template stayed in actions.scss; only the grid itself was lost.
-.fvtt-explore {
-  display: grid;
-  gap: 0 var(--spacer-4);
-}
-.fvtt-skill {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacer-2);
-  padding: var(--spacer-2) 0;
-  transition:
-    border-color 0.12s,
-    background 0.12s;
-}
-.fvtt-skill .skic {
-  align-self: center;
-  font-size: var(--fs-md, 14px);
-  width: 18px;
-  text-align: center;
-  flex: none;
-}
-.fvtt-skill i.skic {
-  color: var(--text-dim);
-}
-.fvtt-skill .skn {
-  font-size: var(--fs-md);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--text-dim, #b5ad97);
-  flex: 1;
-  min-width: 0;
-  align-self: center;
-}
-.fvtt-skill .skv {
-  // value at the name's size — no pill.
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacer-1);
-  font-size: var(--fs-md);
-  color: var(--text-dim);
-  white-space: nowrap;
-  flex: none;
-  align-self: center;
-  i {
-    font-size: var(--fs-xs);
-  }
 }
 
 // The card's grid template stayed in actions.scss; its box did not.
@@ -284,16 +183,8 @@
   position: relative;
 }
 
-// Hit / Damage — the shared raised roll buttons: a HIT/DMG key and the modifier.
 .wstat {
   position: relative;
-}
-.osc-weapon .wstat .sl {
-  text-transform: uppercase;
-}
-.osc-weapon .wstat .wv {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 .osc-weapon .wstat.hit {
   min-width: 4.25em;

@@ -20,7 +20,6 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
  * @category Controls
  */
 export function IconButton({ variant, size, on, className, type = "button", ...rest }: Props) {
-  return (
-    <button type={type} className={cx("icon-btn", variant, size, on && "on", className)} {...rest} />
-  );
+  const base = variant === "raised" ? "vm-icon-btn vm-icon-btn-raised" : cx("icon-btn", variant);
+  return <button type={type} className={cx(base, size, on && "on", className)} {...rest} />;
 }

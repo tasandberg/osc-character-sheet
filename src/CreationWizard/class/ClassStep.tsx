@@ -10,6 +10,7 @@ import { ClassDetails } from "./ClassDetails";
 import { ChoiceIcon } from "../ChoiceIcon";
 import { ineligibleReason, isEligible, requirementList } from "./classDraft";
 import { XpAdjustmentText } from "./XpAdjustmentText";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = {
   classes: CreationClass[];
@@ -61,13 +62,13 @@ export function ClassStep({
         className="osc-creation-pane osc-creation-class-pane u-gap-3"
       >
         <div className="u-stack u-gap-1">
-          <div className="vm-sheet-head">
+          <div className={WIZARD_HEAD}>
             <h2
-              className={cx("vm-sheet-head-title", !chosen && "u-text-brass")}
+              className={cx(WIZARD_HEAD_TITLE, !chosen && "u-text-brass")}
             >
               Choose a Class
             </h2>
-            {race && <span className="vm-sheet-head-hint">as {race.name}</span>}
+            {race && <span className={WIZARD_HEAD_HINT}>as {race.name}</span>}
           </div>
           <ScoreLine
             scores={scores}
@@ -212,8 +213,8 @@ export function ClassStep({
           />
         ) : (
           <>
-            <div className="vm-sheet-head">
-              <h2 className="vm-sheet-head-title">Class</h2>
+            <div className={WIZARD_HEAD}>
+              <h2 className={WIZARD_HEAD_TITLE}>Class</h2>
             </div>
             <p className="vm-help">
               Choose a class to see what it does at first level.

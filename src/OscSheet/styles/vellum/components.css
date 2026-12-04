@@ -292,40 +292,6 @@
   color: var(--on-accent);
 }
 
-.icon-btn.raised {
-  width: var(--spacer-5);
-  height: var(--spacer-5);
-  font-size: var(--fs-3xs);
-  border: 1px solid var(--raised-wall);
-  border-radius: 0;
-  background: var(--raised-face);
-  color: var(--text);
-  box-shadow:
-    inset 1px 1px 0 var(--raised-lit),
-    inset -1px -1px 0 var(--raised-shade),
-    1px 1px 0 var(--raised-wall);
-}
-.icon-btn.raised:hover:not(:disabled) {
-  background: var(--raised-face-hi);
-  color: var(--text);
-}
-.icon-btn.raised:active:not(:disabled) {
-  box-shadow: inset 1px 1px 0 var(--raised-shade);
-  transform: translate(1px, 1px);
-}
-.icon-btn.raised:disabled {
-  color: var(--text-mute);
-  background: transparent;
-  border-color: var(--border);
-  box-shadow: none;
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .icon-btn.raised:active:not(:disabled) {
-    transform: none;
-  }
-}
-
 .inline-edit {
   display: inline-block;
   vertical-align: baseline;
@@ -421,17 +387,10 @@ button.osc-roll-die:focus-visible {
   box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
-.leader-row {
-  padding-block: 2px;
-}
 .leader-row-fill {
   flex: 1;
   min-width: var(--spacer-2);
   border-bottom: 1px dotted var(--hairline);
-}
-.leader-row-value {
-  font-family: var(--mono);
-  white-space: nowrap;
 }
 
 .divided-row {
@@ -953,9 +912,7 @@ button.pattern-pip.triangle:focus-visible {
 /* ─── SectionHeader — title row + optional right-aligned control ─────────
    The SectionHeader component's layout (was `.osc-feat-head` in features.scss):
    a full-width flex row with a bottom rule, the SectionTitle flexed to fill and
-   its own rule/margins neutralised. `.section-header .section-title` scopes to
-   (0,3,0), outranking the `.section-title` base at (0,2,0), so the title reset
-   wins as before. */
+   its own rule/margins neutralised. */
 .section-header {
   display: flex;
   align-items: center;
@@ -965,7 +922,7 @@ button.pattern-pip.triangle:focus-visible {
   padding-bottom: var(--spacer-1);
   border-bottom: 2px solid var(--border);
 }
-.section-header .section-title {
+.section-header .vm-sheet-head {
   flex: 1;
   margin: 0;
   padding-bottom: 0;

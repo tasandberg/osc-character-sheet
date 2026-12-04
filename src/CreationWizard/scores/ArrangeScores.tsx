@@ -11,6 +11,7 @@ import {
 import { ScoreFigure, ScoreGrid, ScoreTile } from "./ScoreTile";
 import { scoreFaceClass } from "./scoreFace";
 import { useNativeDrag } from "./useNativeDrag";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
 
 type Props = {
   draft: ScoresDraft;
@@ -146,9 +147,9 @@ export function ArrangeScores({
         {announcement}
       </p>
       <section className="u-stack u-gap-3">
-        <div className="vm-sheet-head">
-          <h3 className="vm-sheet-head-title">Your Six Rolls</h3>
-          <span className="vm-sheet-head-hint">
+        <div className={WIZARD_HEAD}>
+          <h3 className={WIZARD_HEAD_TITLE}>Your Six Rolls</h3>
+          <span className={WIZARD_HEAD_HINT}>
             {anyRolled
               ? "drag a roll onto an ability, or tap one then the other"
               : "roll each one, or all that are left"}
@@ -239,9 +240,9 @@ export function ArrangeScores({
         </div>
       </section>
       <section className="u-stack u-gap-3">
-        <div className="vm-sheet-head">
-          <h3 className="vm-sheet-head-title">Place Your Rolls</h3>
-          <span className="vm-sheet-head-hint">{empty.length} to place</span>
+        <div className={WIZARD_HEAD}>
+          <h3 className={WIZARD_HEAD_TITLE}>Place Your Rolls</h3>
+          <span className={WIZARD_HEAD_HINT}>{empty.length} to place</span>
           {anyRolled && (
             <div className="u-row u-gap-3 u-ml-auto tw:-my-1 tw:self-center">
               <button

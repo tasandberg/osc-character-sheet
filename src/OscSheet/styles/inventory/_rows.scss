@@ -6,7 +6,7 @@
 // one file). What stays is what utilities can't say: the row's calc-driven grid
 // template, the load-bar gradient, drop-insertion pseudo-elements, the nesting
 // rail, and the handful of rules that have to out-rank an UNLAYERED shared
-// stylesheet (`.tag`, `.btn`, `.pips`, `.mono`, `.section-title`) — utilities
+// stylesheet (`.tag`, `.btn`, `.pips`, `.mono`) — utilities
 // sit in `@layer utilities` and lose to any unlayered rule whatever its
 // specificity.
 //
@@ -20,9 +20,7 @@
 .osc-inv-head {
   border-bottom: 2px solid var(--section-rule);
 }
-// Out-specifies the unlayered vellum `.section-title` base — a utility in
-// `@layer utilities` would lose to it, so this override can't move.
-.osc-inv-head .section-title {
+.osc-inv-head .vm-sheet-head {
   flex: 0 0 auto;
   margin: 0;
   padding-bottom: 0;

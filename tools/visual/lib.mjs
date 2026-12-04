@@ -102,7 +102,7 @@ export const setTheme = (page, theme) =>
 export async function selectTab(page, name) {
   await page.evaluate((t) => {
     const b = [
-      ...document.querySelectorAll(".osc-sheet .osc-tab, .osc-sheet .osc-htab, .osc-sheet .osc-botbtn"),
+      ...document.querySelectorAll(".osc-sheet .vm-rail-tab, .osc-sheet .vm-htab, .osc-sheet .vm-tabbar-item"),
     ].find((x) => (x.textContent || "").toLowerCase().includes(t));
     b?.click();
   }, name);
