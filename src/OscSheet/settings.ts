@@ -70,19 +70,10 @@ export const SETTINGS = {
     default: false,
     resolve: resolveBoolean(false),
   },
-  requireHonestAmmunition: {
-    name: "Require honest ammunition",
-    hint: "Bows and crossbows need equipped arrows or bolts to attack, and spend one per roll, for every player.",
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-    resolve: resolveBoolean(false),
-  },
   honestAmmunition: {
     name: "Honest ammunition",
-    hint: "Bows and crossbows need equipped arrows or bolts to attack, and spend one per roll.",
-    scope: "user",
+    hint: "Bows and crossbows need equipped arrows or bolts and spend one per Hit or Attack roll.",
+    scope: "world",
     config: true,
     type: Boolean,
     default: false,
@@ -362,12 +353,6 @@ export function useSetting<K extends SettingKey>(key: K): SettingValue<K> {
   );
   const read = useCallback(() => getSetting(key), [key]);
   return useSyncExternalStore(subscribe, read, read);
-}
-
-export function useHonestAmmunition(): boolean {
-  const required = useSetting("requireHonestAmmunition");
-  const chosen = useSetting("honestAmmunition");
-  return required || chosen;
 }
 
 export type SettingRegistration = Omit<

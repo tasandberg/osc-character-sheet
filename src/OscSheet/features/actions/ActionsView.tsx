@@ -26,7 +26,7 @@ import {
   targetToken,
   useUserTarget,
 } from "@features/actions/attackTargets";
-import { useHonestAmmunition, useSetting } from "@src/OscSheet/settings";
+import { useSetting } from "@src/OscSheet/settings";
 import { findEquippedAmmo, requiredAmmo } from "@domain/ammo";
 import { useInventoryActions } from "@features/inventory/useInventoryActions";
 import { useToast } from "@ui/toastContext";
@@ -51,7 +51,7 @@ export function ActionsView({ actor }: Props) {
   // stay available even read-only; the composite Attack can write (missile ammo
   // decrement), so it's gated on the global edit permission.
   const { canEdit, items } = useOscSheetContext();
-  const honestAmmunition = useHonestAmmunition();
+  const honestAmmunition = useSetting("honestAmmunition");
   const { onSetQty } = useInventoryActions();
   const toast = useToast();
   const [openScore, setOpenScore] = useState<ScoreKey | null>(null);
