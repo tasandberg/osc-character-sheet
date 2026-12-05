@@ -21,6 +21,7 @@ import {
   selectProgression,
 } from "@domain/classRules";
 import { DerivedHint } from "./DerivedHint";
+import { HoverTip } from "@ui/HoverTip";
 import { usesAscendingAC } from "@domain/chat/targeting";
 import type { OSESave } from "@domain/types";
 import { FLAGS, flagDeletePath, flagPath, readFlag } from "@domain/flags";
@@ -213,7 +214,33 @@ export function EditModal({
               />
             </label>
             <div className={`${ED_FIELD} ${SPAN_4}`}>
-              <span className={LAB_ID}>Title</span>
+              <div className="u-row u-justify-between">
+                <span className={LAB_ID}>Title</span>
+                {classTitle && sys.details.title !== classTitle && (
+                  <span className="u-inline-flex">
+                    <IconButton
+                      variant="accent"
+                      size="sm"
+                      aria-label={`Use class title “${classTitle}”`}
+                      onClick={() =>
+                        requestConfirm(
+                          "Reset Title?",
+                          `Revert to the class title of ${classTitle}.`,
+                          resetTitle,
+                        )
+                      }
+                    >
+                      <i
+                        className="fas fa-wand-magic-sparkles"
+                        aria-hidden="true"
+                      />
+                    </IconButton>
+                    <HoverTip align="center">
+                      Use class title “{classTitle}”
+                    </HoverTip>
+                  </span>
+                )}
+              </div>
               <ValidatedInput
                 className="input"
                 aria-label="Title"
@@ -221,27 +248,6 @@ export function EditModal({
                 validate={() => null}
                 onCommit={commitTitle}
               />
-              {classTitle && sys.details.title !== classTitle && (
-                <IconButton
-                  variant="accent"
-                  size="sm"
-                  className="tw:absolute tw:top-0 tw:right-0 tw:size-3.5 tw:text-(length:--fs-4xs)"
-                  title={`Use class title “${classTitle}”`}
-                  aria-label={`Use class title “${classTitle}”`}
-                  onClick={() =>
-                    requestConfirm(
-                      "Reset Title?",
-                      `Revert to the class title of ${classTitle}.`,
-                      resetTitle,
-                    )
-                  }
-                >
-                  <i
-                    className="fas fa-wand-magic-sparkles"
-                    aria-hidden="true"
-                  />
-                </IconButton>
-              )}
             </div>
             <label className={`${ED_FIELD} ${SPAN_COMBO}`}>
               <span className={LAB_ID}>Alignment</span>
