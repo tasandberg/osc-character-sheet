@@ -203,7 +203,9 @@ export type OseItem = Omit<Item, "type"> & {
 
 export type OseWeapon = OseItem & { system: WeaponItemData };
 
-export type OseClassItem = OseItem & { system: ClassItemData };
+export type OseClassItem = OseItem & {
+  system: ClassItemData & { readonly title?: string };
+};
 
 export type OseRaceItem = OseItem & { system: RaceItemData };
 

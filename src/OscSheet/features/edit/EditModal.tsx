@@ -103,6 +103,30 @@ export function EditModal({
     void updateActor({ [key]: value });
 
   // --- Identity / progression ---
+  const systemFlagsPath = `flags.${game.system.id}`;
+  const systemFlags = (
+    actor.flags as Record<string, { classTitles?: boolean }> | undefined
+  )?.[game.system.id];
+  const classTitle = (sys.classes ?? [])
+    .map((c) => c.system.title)
+    .filter(Boolean)
+    .join(" / ");
+  const titleOverridden =
+    !!stored?.details?.title || systemFlags?.classTitles === false;
+  const commitTitle = (v: string) =>
+    void updateActor(
+      !v && sys.details.title
+        ? {
+            "system.details.title": "",
+            [`${systemFlagsPath}.classTitles`]: false,
+          }
+        : { "system.details.title": v },
+    );
+  const resetTitle = () =>
+    void updateActor({
+      "system.details.title": "",
+      [`${systemFlagsPath}.-=classTitles`]: null,
+    });
   const isRetainer = sys.retainer?.enabled === true;
   const loyalty = sys.retainer?.loyalty ?? 0;
   const allActors = isRetainer ? worldActors() : [];
@@ -192,15 +216,29 @@ export function EditModal({
                 onCommit={(v) => set("name", v)}
               />
             </label>
-            <label className={`${ED_FIELD} ${SPAN_4}`}>
+            <div className={`${ED_FIELD} ${SPAN_4}`}>
               <span className={LAB_ID}>Title</span>
               <ValidatedInput
                 className="input"
+                aria-label="Title"
                 value={sys.details.title}
                 validate={() => null}
-                onCommit={(v) => set("system.details.title", v)}
+                onCommit={commitTitle}
               />
-            </label>
+              {classTitle && (
+                <OverrideValue
+                  overridden={titleOverridden}
+                  defaultText={`class title · ${classTitle}`}
+                  onResetRequest={() =>
+                    requestConfirm(
+                      "Reset Title?",
+                      `Revert to the class title of ${classTitle}.`,
+                      resetTitle,
+                    )
+                  }
+                />
+              )}
+            </div>
             <label className={`${ED_FIELD} ${SPAN_COMBO}`}>
               <span className={LAB_ID}>Alignment</span>
               <Combobox
