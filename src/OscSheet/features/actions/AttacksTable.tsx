@@ -204,8 +204,8 @@ function WeaponRow({
         onClick={() => onRoll?.(mode.hit)}
         aria-label={`Roll to hit · ${mode.hitTip}`}
       >
-        <span className="sl">Hit</span>
-        <span className="wv">{mode.hitDisplay}</span>
+        <span>Hit</span>
+        <span>{mode.hitDisplay}</span>
         <span className="tag-pop" role="tooltip">
           {`Roll to hit · ${mode.hitTip}`}
         </span>
@@ -217,8 +217,8 @@ function WeaponRow({
         onClick={() => onRoll?.(mode.dmg)}
         aria-label={`Roll damage · ${mode.dmgTip}`}
       >
-        <span className="sl">Dmg</span>
-        <span className="wv">{mode.dmgModDisplay}</span>
+        <span>Dmg</span>
+        <span>{mode.dmgModDisplay}</span>
         <span className="tag-pop" role="tooltip">
           {`Roll damage · ${mode.dmgTip}`}
         </span>

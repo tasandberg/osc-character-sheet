@@ -23,8 +23,8 @@ export function SectionTitle({ hint, variant, children, className, ...rest }: Pr
     <h3
       className={cx(
         "vm-sheet-head",
-        variant === "sub" ? VARIANT_CLASS.sub : "tw:leading-[inherit]",
-        variant && variant !== "sub" && VARIANT_CLASS[variant],
+        variant && VARIANT_CLASS[variant],
+        variant !== "sub" && "tw:leading-[inherit]",
         className,
       )}
       {...rest}

@@ -254,12 +254,11 @@
     grid-area: dmg;
   }
   // hit/dmg: label left, value right, one row each
-  .osc-weapon .osc-roll-button {
+  .osc-weapon .vm-roll-stat {
     justify-self: stretch;
   }
   .osc-weapon .wstat {
     justify-content: space-between;
-    gap: var(--spacer-3);
     min-width: 128px;
   }
   // topbar: the Rest / Edit → ⋮ collapse is a pair of
