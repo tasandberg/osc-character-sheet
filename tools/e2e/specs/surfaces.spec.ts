@@ -107,8 +107,8 @@ test.describe("tab feature surfaces", () => {
     // a stripped stylesheet came out too close to the healthy value to separate
     // the two without pinning a design decision.
     await seTabs.nth(1).click();
-    await expect(rail.locator(".fvtt-skill").first()).toBeVisible();
-    await expect(rail.locator(".fvtt-skill .skv").first()).toBeVisible();
+    await expect(rail.locator(".vm-roll-row").first()).toBeVisible();
+    await expect(rail.locator(".vm-roll-row .vm-roll-row-value").first()).toBeVisible();
 
     // --- Inventory tab --------------------------------------------------------
     const inventoryTab = sheet.locator('[data-testid="tab-inventory"]');

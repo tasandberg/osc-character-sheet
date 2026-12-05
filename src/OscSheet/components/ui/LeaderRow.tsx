@@ -11,10 +11,10 @@ export function LeaderRow({
   valueClassName?: string;
 }) {
   return (
-    <div className="leader-row u-flex u-items-baseline u-gap-1">
+    <div className="vm-leader-row">
       {label}
       <span className="leader-row-fill" aria-hidden="true" />
-      <span className={cx("leader-row-value", valueClassName)}>{children}</span>
+      <span className={cx("vm-leader-row-value", valueClassName)}>{children}</span>
     </div>
   );
 }

@@ -10,7 +10,7 @@ export function InitiativeButton({ mod, onRoll }: Props) {
   return (
     <IconButton
       variant="raised"
-      className="osc-roll-button osc-icon-tone-brass"
+      className="vm-roll-stat osc-icon-tone-brass"
       disabled={!onRoll}
       onClick={onRoll}
       title="Roll initiative"

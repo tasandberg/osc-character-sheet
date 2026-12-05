@@ -25,6 +25,7 @@ import {
   type CharacterDetails,
   type DetailsDraft,
 } from "./detailsDraft";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Props = {
   draft: DetailsDraft;
@@ -270,8 +271,8 @@ function ClassStats({ details, cls, race, scores, rules }: Props) {
       className="osc-creation-aside osc-creation-class-aside u-stack u-gap-3"
       aria-label={`${cls.name} at level ${details.level}`}
     >
-      <div className="vm-sheet-head">
-        <h2 className="vm-sheet-head-title">
+      <div className={WIZARD_HEAD}>
+        <h2 className={WIZARD_HEAD_TITLE}>
           {race ? `${race.name} ${cls.name}` : cls.name}{" "}
           <span className="tw:font-sans tw:font-normal u-fs-sm u-text-muted">
             · level {details.level}
@@ -300,8 +301,8 @@ export function DetailsStep(props: Props) {
         ref={paneRef}
         className="osc-creation-pane osc-creation-details-pane u-gap-5"
       >
-        <div className="vm-sheet-head">
-          <h2 className="vm-sheet-head-title">Character Details</h2>
+        <div className={WIZARD_HEAD}>
+          <h2 className={WIZARD_HEAD_TITLE}>Character Details</h2>
         </div>
         <div
           className={

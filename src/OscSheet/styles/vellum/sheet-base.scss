@@ -1,5 +1,5 @@
 /* The sheet-owned half of what used to be tokens.scss: the element reset, the
-   type helper classes, and the sheet component styles (.stamp, .section-title,
+   type helper classes, and the sheet component styles (.stamp,
    .tab, .spell, .hp-row, .book-spell, …). The token half now comes from
    @old-school-chronicle/vellum.
 
@@ -17,30 +17,12 @@
   * { box-sizing: border-box; }
 }
 
-/* Local scale extension — promote into vellum's _scales.scss on its next publish. */
-:root {
-  --spacer-2-5: 10px;
-}
-
-/* Pins the pre-0.5 3xs step and opaque surfaces until the sheet adopts them. */
+/* Pins the pre-0.5 3xs step until the sheet adopts it. */
 :root {
   --fs-3xs: calc(0.6875rem * var(--fs-scale, 1));
 }
 
-:root,
-[data-theme="cream"] {
-  --bg-2: var(--bg-2-solid);
-  --surface: var(--surface-solid);
-  --surface-2: var(--surface-2-solid);
-}
-
-
-[data-theme="cream"] {
-  --text-mute: #605b58;
-}
-
 :root {
-  --hairline: color-mix(in srgb, var(--text) 55%, transparent);
   --pattern-red: var(--crimson);
   --pattern-orange: oklch(from var(--crimson) calc(l + 0.12) c 55);
   --pattern-yellow: var(--mustard);
@@ -48,39 +30,6 @@
   --pattern-blue: oklch(from var(--teal) l c 250);
   --pattern-purple: oklch(from var(--crimson) l c 320);
   --pattern-white: var(--stamp-text);
-}
-
-:root {
-  --raised-face: var(--surface-2);
-  --raised-face-hi: var(--surface-3);
-  --raised-lit: color-mix(in srgb, var(--surface-3) 85%, var(--text-mute));
-  --raised-shade: color-mix(in srgb, var(--ink) 40%, var(--bg));
-  --raised-wall: var(--ink);
-}
-
-[data-theme="cream"] {
-  --raised-face: var(--surface);
-  --raised-face-hi: color-mix(in srgb, var(--surface) 80%, white);
-  --raised-lit: color-mix(in srgb, var(--surface) 65%, white);
-  --raised-shade: color-mix(in srgb, var(--border) 70%, var(--accent-alt));
-  --raised-wall: color-mix(in srgb, var(--text) 62%, var(--accent-alt));
-}
-
-:root {
-  --mustard-hover: #e6c87e;
-  --teal-accent: var(--teal);
-  --teal-accent-hover: var(--teal-bright);
-  --teal-accent-dim: color-mix(in srgb, var(--teal) 50%, var(--teal-bright));
-  --teal-bright: #57c3c3;
-  --gold-hover: var(--mustard-hover);
-  --gold-disabled: color-mix(in srgb, var(--gold) 50%, var(--text-dim));
-}
-
-[data-theme="cream"] {
-  --mustard-hover: var(--accent-alt-dim);
-  --teal-accent: #1b6a6a;
-  --teal-accent-hover: var(--teal-dim);
-  --teal-accent-dim: var(--teal-dim);
 }
 
 html {
@@ -134,84 +83,9 @@ body {
   line-height: 1;
 }
 
-.stamp.rollable {
-  cursor: pointer;
-  transition: color 0.12s;
-}
-.stamp.rollable:hover {
-  color: var(--gold);
-}
-.stamp.rollable:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-/* Section title — Title Case in IM Fell SC with a rule underneath (the
-   "Vellum" treatment). IM Fell SC renders small caps naturally so we do NOT
-   uppercase.
-
-   The single base rule. An `actions.scss` copy used to shadow this one and
-   never applied: unscoped, it sat at (0,1,0) against this rule's (0,2,0). Its
-   values — the prototype's — are the ones kept here, so the sheet finally
-   renders what that override intended. `--section-rule` aliases `--border` in
-   both themes, which is why the two agree on the rule despite naming different
-   tokens. The `.bare` / `.sub` variants below stay at (0,3,0) and still win. */
-.section-title {
-  font-family: var(--display);
-  font-size: var(--fs-lg);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  display: flex;
-  align-items: baseline;
-  flex-wrap: nowrap;
-  gap: var(--spacer-2);
-  padding-bottom: 1px;
-  border-bottom: 1px solid var(--hairline);
-  margin: 0 0 var(--spacer-2);
-  line-height: unset;
-  text-transform: none;
-}
-.section-title .hint {
-  font-family: var(--sans);
-  font-size: var(--fs-xs);
-  font-weight: 400;
-  color: var(--text-dim);
-  text-transform: none;
-  letter-spacing: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-/* bare — embedded head (e.g. a modal title): keep the display type, drop the
-   rule + margins so it sits inside another framed container. */
-.section-title.hairline {
+.osc-sheet-head-hairline {
   align-items: center;
   margin-bottom: var(--spacer-1);
-}
-
-.section-title.bare {
-  border-bottom: none;
-  margin: 0;
-  padding-bottom: 0;
-}
-
-/* sub — small uppercase sans label for sub-section heads (inventory
-   "Equipped" / "All Items", etc.). */
-.section-title.sub {
-  font-family: var(--sans);
-  font-size: max(var(--fs-3xs), 12px);
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  border-bottom: none;
-  margin: 0;
-  padding-bottom: 0;
-  line-height: var(--lh-normal);
 }
 
 /* Rule callout — italic serif explanatory line, like the print sheet */

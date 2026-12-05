@@ -1,4 +1,3 @@
-import { cx } from "@ui/cx";
 import type { TabItem } from "@layout/types";
 
 type Props = { tabs: TabItem[]; active: string; onSelect: (id: string) => void };
@@ -18,11 +17,11 @@ export function BottomBar({ tabs, active, onSelect }: Props) {
           role="tab"
           aria-selected={t.id === active}
           aria-controls="osc-tabpanel"
-          className={cx("osc-botbtn", t.id === active && "active")}
+          className="vm-tabbar-item tw:flex-1"
           onClick={() => onSelect(t.id)}
         >
-          {t.icon && <span className="osc-botbtn-ic" aria-hidden="true">{t.icon}</span>}
-          <span className="osc-botbtn-lbl">{t.label}</span>
+          {t.icon && <span className="vm-tabbar-icon" aria-hidden="true">{t.icon}</span>}
+          <span>{t.label}</span>
         </button>
       ))}
     </nav>

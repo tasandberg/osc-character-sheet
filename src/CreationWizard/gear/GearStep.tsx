@@ -13,6 +13,7 @@ import {
   type GearDraft,
 } from "./gearDraft";
 import type { GearCategory, GearItem } from "./gearTypes";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Tab = "all" | GearCategory;
 
@@ -191,10 +192,10 @@ function Shop({
       ref={paneRef}
       className="osc-creation-pane osc-creation-shop-pane u-gap-3"
     >
-      <div className="vm-sheet-head">
-        <h2 className="vm-sheet-head-title">Equip Your Character</h2>
+      <div className={WIZARD_HEAD}>
+        <h2 className={WIZARD_HEAD_TITLE}>Equip Your Character</h2>
         {!draft.gold && (
-          <span className="vm-sheet-head-hint">
+          <span className={WIZARD_HEAD_HINT}>
             Roll starting gold to open the shop
           </span>
         )}
@@ -341,9 +342,9 @@ function Pack(props: Props) {
       className="osc-creation-aside u-stack"
       aria-label="Pack"
     >
-      <div className="vm-sheet-head">
-        <h2 className="vm-sheet-head-title">Pack</h2>
-        <span className="vm-sheet-head-hint">
+      <div className={WIZARD_HEAD}>
+        <h2 className={WIZARD_HEAD_TITLE}>Pack</h2>
+        <span className={WIZARD_HEAD_HINT}>
           {count} {count === 1 ? "item" : "items"}
         </span>
       </div>

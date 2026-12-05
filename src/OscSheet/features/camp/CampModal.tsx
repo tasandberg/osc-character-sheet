@@ -127,7 +127,7 @@ export function CampModal({ open, onClose }: Props) {
       title={
         <>
           <i className="fa fa-campground" />
-          Rest <span className="hint">food, rest, and study</span>
+          Rest <span className="vm-sheet-head-hint">food, rest, and study</span>
         </>
       }
       onClose={onClose}

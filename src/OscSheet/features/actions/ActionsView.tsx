@@ -130,7 +130,7 @@ export function ActionsView({ actor }: Props) {
         <section className="u-foundry-lg-display-none">
           <SectionTitle>
             <span className="tw:whitespace-nowrap">Saving Throws</span>
-            <span className="hint">Roll d20 ≥ score</span>
+            <span className="vm-sheet-head-hint">Roll d20 ≥ score</span>
             <SavesModTag wisdomAbility={abilities[2]} />
           </SectionTitle>
           <SavesList saves={selectSaves(actor)} onRoll={onSave} />

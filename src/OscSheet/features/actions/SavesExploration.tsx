@@ -37,24 +37,24 @@ function RollRow({
   testId?: string;
 }) {
   return (
-    <div className="fvtt-skill" data-testid={testId}>
-      <i className={cx("skic", icon)} aria-hidden="true" />
-      <span className="skn">{label}</span>
+    <div className="vm-roll-row" data-testid={testId}>
+      <i className={cx("vm-roll-row-icon", icon)} aria-hidden="true" />
+      <span className="vm-roll-row-name">{label}</span>
       {hint ? (
         <span
           tabIndex={0}
-          className="skv tw:cursor-help tw:underline tw:decoration-(--text-dim) tw:decoration-dotted tw:underline-offset-[2px]"
+          className="vm-roll-row-value tw:cursor-help tw:underline tw:decoration-(--text-dim) tw:decoration-dotted tw:underline-offset-[2px]"
         >
           {value}
           <HoverTip className="tw:tabular-nums">{hint}</HoverTip>
         </span>
       ) : (
-        <span className="skv">{value}</span>
+        <span className="vm-roll-row-value">{value}</span>
       )}
       {onRoll && (
         <IconButton
           variant="raised"
-          className="osc-icon-tone-brass"
+          className="vm-roll-btn"
           title={rollLabel}
           aria-label={rollLabel}
           onClick={onRoll}
@@ -74,7 +74,7 @@ export function SavesList({
   onRoll?: (key: OSESave, event: ActivateEvent) => void;
 }) {
   return (
-    <div className="fvtt-explore">
+    <div className="vm-roll-grid">
       {saves.map((s) => (
         <RollRow
           key={s.key}
@@ -100,7 +100,7 @@ export function ExplorationGrid({
   onRoll?: (key: string, event: ActivateEvent) => void;
 }) {
   return (
-    <div className="fvtt-explore osc-ruled-grid">
+    <div className="vm-roll-grid osc-ruled-grid">
       {exploration.map((e) => (
         <RollRow
           key={e.key}

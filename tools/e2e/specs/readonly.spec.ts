@@ -70,7 +70,7 @@ test.describe("read-only sheet (non-owner)", () => {
     await expect(sheet.locator(".osc-tb-menu-wrap")).toHaveCount(0);
 
     // Sheet is still readable: HP value + AC render.
-    await expect(sheet.locator(".vv-value").first()).toBeVisible();
+    await expect(sheet.locator(".vm-vital-value").first()).toBeVisible();
     await expect(sheet.locator('[data-testid="ac-value"]')).toBeVisible();
 
     // --- Each non-inventory tab: readable, no edit controls ---

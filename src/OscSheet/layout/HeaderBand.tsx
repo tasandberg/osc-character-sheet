@@ -16,29 +16,12 @@ import { HoverPop } from "@ui/HoverPop";
 
 // HP/AC column. At XS it becomes a 52×76 narrow-tall column.
 const VITAL =
-  "osc-vital tw:relative tw:flex tw:flex-col tw:justify-start tw:gap-0.5 tw:text-center" +
-  " tw:@max-md/app:min-h-[76px] tw:@max-md/app:items-center tw:@max-md/app:gap-[1px]" +
+  "vm-vital tw:@max-md/app:min-h-[76px] tw:@max-md/app:items-center tw:@max-md/app:gap-[1px]" +
   " tw:@max-md/app:px-[4px] tw:@max-md/app:pt-[5px] tw:@max-md/app:pb-[6px]";
 
-const VITAL_BIG =
-  "vv-big tw:font-mono tw:font-medium tw:text-(length:--fs-3xl) tw:leading-none tw:tabular-nums" +
-  " tw:@max-md/app:text-(length:--fs-2xl)";
+const VITAL_BIG = "vm-vital-value tw:@max-md/app:text-(length:--fs-2xl)";
 
-const VITAL_SUB =
-  "vv-sub tw:flex tw:items-baseline tw:justify-center tw:whitespace-nowrap tw:text-(length:--fs-xs) tw:leading-none tw:text-text-mute" +
-  " tw:@max-md/app:text-(length:--fs-2xs)";
-
-const POP =
-  "tw:grid tw:min-w-[150px] tw:grid-cols-[minmax(max-content,1fr)_max-content] tw:gap-x-3 tw:gap-y-[3px] tw:text-left";
-const POP_HEAD =
-  "vm-key tw:col-span-full tw:mb-[2px] tw:border-b tw:border-border-soft tw:pb-[3px]";
-const POP_KEY = "tw:text-(length:--fs-xs) tw:text-text-dim";
-const POP_VALUE =
-  "tw:text-right tw:text-(length:--fs-xs) tw:whitespace-nowrap tw:text-text";
-
-const VV_ROW = "vv-row tw:flex tw:items-center tw:justify-center tw:gap-1";
-
-const VV_VALUE = "vv-value tw:min-w-[1.2em] tw:text-center tw:tabular-nums";
+const VV_ROW = "tw:flex tw:items-center tw:justify-center tw:gap-1";
 
 function useHeaderHeight(hasStats: boolean) {
   const ref = useRef<HTMLDivElement>(null);
@@ -96,7 +79,7 @@ export function HeaderBand({ identity, vitals, onSetHp, baseMaxHp, onSetMaxHp, o
         onContextMenu={onPortraitContextMenu}
       />
       <Identity identity={identity} onOpenItem={onOpenItem} />
-      <div className="osc-vitals tw:grid tw:grid-cols-[auto_auto] tw:gap-x-4 tw:self-start tw:@max-md/app:w-[112px] tw:@max-md/app:grid-cols-[repeat(2,52px)] tw:@max-md/app:gap-x-0 tw:@max-md/app:items-stretch tw:@twopane/sheet:w-full tw:@twopane/sheet:grid-cols-2">
+      <div className="osc-vitals vm-vitals tw:@max-md/app:w-[112px] tw:@max-md/app:grid-cols-[repeat(2,52px)] tw:@max-md/app:gap-x-0 tw:@max-md/app:items-stretch tw:@twopane/sheet:w-full tw:@twopane/sheet:grid-cols-2">
         <div className="tw:group tw:relative">
           {onSetHp && (
             <div className="tw:pointer-events-none tw:absolute tw:top-1/2 tw:right-full tw:flex tw:-translate-y-1/2 tw:flex-col tw:gap-1 tw:pr-2 tw:origin-right tw:scale-50 tw:opacity-0 tw:transition-[opacity,scale] tw:duration-200 tw:ease-[cubic-bezier(0.34,1.56,0.64,1)] tw:group-has-focus-visible:pointer-events-auto tw:group-has-focus-visible:scale-100 tw:group-has-focus-visible:opacity-100 tw:group-hover:pointer-events-auto tw:group-hover:scale-100 tw:group-hover:opacity-100 tw:motion-reduce:transition-none tw:@max-md/app:hidden">
@@ -108,18 +91,18 @@ export function HeaderBand({ identity, vitals, onSetHp, baseMaxHp, onSetMaxHp, o
               </IconButton>
             </div>
           )}
-          <div className={`${VITAL} hp`}>
+          <div className={`${VITAL} vm-vital-hp`}>
             <span className="vm-key">HP</span>
             <div className={VV_ROW}>
               <InlineEditValue
                 label="Current HP"
                 parse="int"
                 value={String(vitals.hp.value)}
-                className={`${VITAL_BIG} ${VV_VALUE} tw:text-crimson`}
+                className={VITAL_BIG}
                 onCommit={onSetHp}
               />
             </div>
-            <div className={VITAL_SUB}>
+            <div className="vm-vital-sub">
               <span>/</span>
               <InlineEditValue
                 label="Max HP"
@@ -132,7 +115,7 @@ export function HeaderBand({ identity, vitals, onSetHp, baseMaxHp, onSetMaxHp, o
             </div>
           </div>
         </div>
-        <div className={`${VITAL} ac`}>
+        <div className={`${VITAL} vm-vital-ac`}>
           <span className="vm-key">AC</span>
           <div className={VV_ROW}>
             <span
@@ -140,21 +123,21 @@ export function HeaderBand({ identity, vitals, onSetHp, baseMaxHp, onSetMaxHp, o
               aria-describedby={vitals.ac.parts ? acPopId : undefined}
               className="tw:relative tw:block tw:cursor-default"
             >
-              <span className={`${VITAL_BIG} tw:block tw:text-teal-accent`} data-testid="ac-value">{vitals.ac.value}</span>
+              <span className={`${VITAL_BIG} tw:block`} data-testid="ac-value">{vitals.ac.value}</span>
               {vitals.ac.parts && (
-                <HoverPop id={acPopId} align="center" className={POP}>
-                  <span className={POP_HEAD}>AC {vitals.ac.value}</span>
+                <HoverPop id={acPopId} align="center" className="vm-pop-grid">
+                  <span className="vm-pop-head">AC {vitals.ac.value}</span>
                   {vitals.ac.parts.map((part) => (
                     <span key={part.label} className="tw:contents">
-                      <span className={POP_KEY}>{part.label}</span>
-                      <span className={POP_VALUE}>{part.value}</span>
+                      <span className="vm-pop-key">{part.label}</span>
+                      <span className="vm-pop-value">{part.value}</span>
                     </span>
                   ))}
                 </HoverPop>
               )}
             </span>
           </div>
-          <div className={VITAL_SUB}>
+          <div className="vm-vital-sub">
             <span>{vitals.ac.ascending ? "asc" : "desc"}</span>
           </div>
         </div>

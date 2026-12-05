@@ -50,7 +50,7 @@ function Meta({
             <span className="vm-key u-text-mute">{label}</span>
           )
         }
-        valueClassName="tw:inline-flex tw:items-baseline tw:gap-1 tw:text-(length:--fs-xs) u-text-dim"
+        valueClassName="tw:text-(length:--fs-xs) u-text-dim"
       >
         {children}
       </LeaderRow>

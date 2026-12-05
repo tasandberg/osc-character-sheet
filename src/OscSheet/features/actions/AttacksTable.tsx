@@ -198,27 +198,27 @@ function WeaponRow({
 
       <IconButton
         variant="raised"
-        className="osc-roll-button wstat hit"
+        className="vm-roll-stat wstat hit"
         data-testid={`weapon-hit-${a.itemId}`}
         disabled={!onRoll}
         onClick={() => onRoll?.(mode.hit)}
         aria-label={`Roll to hit · ${mode.hitTip}`}
       >
-        <span className="sl">Hit</span>
-        <span className="wv">{mode.hitDisplay}</span>
+        <span>Hit</span>
+        <span>{mode.hitDisplay}</span>
         <span className="tag-pop" role="tooltip">
           {`Roll to hit · ${mode.hitTip}`}
         </span>
       </IconButton>
       <IconButton
         variant="raised"
-        className="osc-roll-button wstat dmg"
+        className="vm-roll-stat wstat dmg"
         disabled={!onRoll}
         onClick={() => onRoll?.(mode.dmg)}
         aria-label={`Roll damage · ${mode.dmgTip}`}
       >
-        <span className="sl">Dmg</span>
-        <span className="wv">{mode.dmgModDisplay}</span>
+        <span>Dmg</span>
+        <span>{mode.dmgModDisplay}</span>
         <span className="tag-pop" role="tooltip">
           {`Roll damage · ${mode.dmgTip}`}
         </span>
@@ -229,7 +229,7 @@ function WeaponRow({
           Drag-to-hotbar is owner-only too, so macroDrag is omitted when disabled. */}
       <IconButton
         variant="raised"
-        className="osc-roll-button osc-icon-tone-brass"
+        className="vm-roll-stat osc-icon-tone-brass"
         data-testid={`weapon-attack-${a.itemId}`}
         {...(canAttack ? macroDrag : {})}
         disabled={!canAttack || !onAttack}
@@ -292,7 +292,7 @@ export function AttacksTable({
       <SectionTitle>
         Attacks
         {hint && (
-          <span className="hint">
+          <span className="vm-sheet-head-hint">
             <span className="tw:[font-variant-caps:all-small-caps]">{hint.label}</span> {hint.value}
           </span>
         )}

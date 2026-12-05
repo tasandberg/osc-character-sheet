@@ -15,6 +15,7 @@ import { ChoiceIcon } from "../ChoiceIcon";
 import { attackRow } from "./attackRow";
 import { XpAdjustmentText } from "./XpAdjustmentText";
 import { raceSaveNotes } from "../race/raceItems";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "../headClasses";
 
 type Props = {
   cls: CreationClass;
@@ -99,7 +100,7 @@ function FirstLevelTable({ table }: { table: ClassTable }) {
   if (!row) return null;
   return (
     <section className="u-stack u-gap-3" aria-label={table.label}>
-      <h3 className="vm-section-title-hairline">{table.label}</h3>
+      <h3 className={WIZARD_SECTION_TITLE}>{table.label}</h3>
       <dl className="u-grid u-grid-2 u-gap-y-3 u-gap-x-4">
         {table.columns.map(({ key, name }) => (
           <div key={key} className="u-flex tw:flex-col u-gap-1">
@@ -160,8 +161,8 @@ export function ClassDetails({
 
   return (
     <>
-      <div className="vm-sheet-head">
-        <h2 className="vm-sheet-head-title">
+      <div className={WIZARD_HEAD}>
+        <h2 className={WIZARD_HEAD_TITLE}>
           <ChoiceIcon
             name={cls.name}
             iconKey={cls.key}
@@ -171,19 +172,19 @@ export function ClassDetails({
           />
           {race ? `${race.name} ${cls.name}` : cls.name}
         </h2>
-        <span className="vm-sheet-head-hint">level 1</span>
+        <span className={WIZARD_HEAD_HINT}>level 1</span>
       </div>
       <CompendiumDescription loaded={loaded} noun="class" />
       <Facts facts={facts} />
       {race && (
         <section className="u-stack u-gap-3" aria-label="From race">
-          <h3 className="vm-section-title-hairline">From race</h3>
+          <h3 className={WIZARD_SECTION_TITLE}>From race</h3>
           <Facts facts={raceFacts(race, scores)} />
         </section>
       )}
       {detail && detail.abilities.length > 0 && (
         <section className="u-stack u-gap-3" aria-label="Abilities">
-          <h3 className="vm-section-title-hairline">Abilities</h3>
+          <h3 className={WIZARD_SECTION_TITLE}>Abilities</h3>
           <ul className="u-flex tw:flex-col">
             {detail.abilities.map((ability) => (
               <AbilityDisclosure key={ability.name} ability={ability} />
