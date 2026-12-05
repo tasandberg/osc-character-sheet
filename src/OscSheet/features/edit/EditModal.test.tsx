@@ -24,7 +24,7 @@ function deepSet(obj: Record<string, unknown>, path: string, value: unknown) {
 
 const g = globalThis as Record<string, unknown>;
 g.foundry = { utils: { debounce: (fn: unknown) => fn } };
-g.game = { user: { isGM: true } };
+g.game = { user: { isGM: true }, system: { id: "ose" } };
 g.Roll = { validate: () => true };
 g.ChatMessage = { getSpeaker: () => ({}) };
 g.CONFIG = {
@@ -220,6 +220,57 @@ async function pickOption(match: (text: string) => boolean) {
   });
 }
 
+describe("EditModal title", () => {
+  const titledClass = () => {
+    const item = classItem("Fighter", 1, 0);
+    Object.assign(item.system, { title: "Veteran" });
+    return item;
+  };
+
+  const useClassTitle = () =>
+    container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Use class title “Veteran”"]',
+    );
+
+  it("hides the class title button while the title matches it", async () => {
+    await renderModal(makeActor({ classes: [titledClass()] }));
+
+    expect(useClassTitle()).toBeNull();
+  });
+
+  it("blanks a class title and stops class titles filling it back in", async () => {
+    const actor = makeActor({ classes: [titledClass()] });
+    await renderModal(actor);
+
+    await commit(inputByLabel("Title"), "");
+
+    expect(updateOf(actor)).toHaveBeenCalledWith({
+      "system.details.title": "",
+      "flags.ose.classTitles": false,
+    });
+  });
+
+  it("resets a blanked title back to the class title", async () => {
+    const actor = makeActor({
+      classes: [titledClass()],
+      flags: { ose: { classTitles: false } },
+    });
+    actor.system.details.title = "";
+    await renderModal(actor);
+
+    await click(useClassTitle()!);
+    const confirm = Array.from(document.querySelectorAll("button")).find(
+      (b) => b.textContent === "Use class title",
+    )!;
+    await click(confirm);
+
+    expect(updateOf(actor)).toHaveBeenCalledWith({
+      "system.details.title": "",
+      "flags.ose.-=classTitles": null,
+    });
+  });
+});
+
 describe("EditModal alignment", () => {
   it("commits a preset B/X alignment on selection", async () => {
     const actor = makeActor();
@@ -256,7 +307,6 @@ describe("EditModal THAC0 / Attack Bonus", () => {
 
   it("shows Attack Bonus and commits system.thac0.bba (ascending)", async () => {
     (g.game as Record<string, unknown>).settings = { get: () => true };
-    (g.game as Record<string, unknown>).system = { id: "ose" };
     try {
       const actor = makeActor();
       await renderModal(actor);
@@ -270,7 +320,6 @@ describe("EditModal THAC0 / Attack Bonus", () => {
       expect(updateOf(actor)).toHaveBeenCalledWith({ "system.thac0.bba": 4 });
     } finally {
       delete (g.game as Record<string, unknown>).settings;
-      delete (g.game as Record<string, unknown>).system;
     }
   });
 });
@@ -293,9 +342,8 @@ describe("EditModal fields OSE derives from class tables", () => {
   it("shows every saving throw read-only", async () => {
     await renderModal(derivedActor());
 
-    const saves = container.querySelectorAll<HTMLInputElement>(
-      ".ed-save input",
-    );
+    const saves =
+      container.querySelectorAll<HTMLInputElement>(".ed-save input");
     expect(saves).toHaveLength(5);
     for (const input of saves) expect(input.disabled).toBe(true);
     expect(container.querySelector(".ed-save")!.textContent).toContain(
@@ -321,9 +369,9 @@ describe("EditModal fields OSE derives from class tables", () => {
     };
     try {
       await renderModal(derivedActor());
-      const tips = [
-        ...container.querySelectorAll('[role="tooltip"]'),
-      ].map((t) => t.textContent);
+      const tips = [...container.querySelectorAll('[role="tooltip"]')].map(
+        (t) => t.textContent,
+      );
       expect(tips).toEqual([
         "Fighter 1: 19 → 17",
         "Fighter 1: 12 → 12",
@@ -338,9 +386,7 @@ describe("EditModal fields OSE derives from class tables", () => {
   });
 
   it("keeps THAC0 editable for a class item with no table", async () => {
-    await renderModal(
-      makeActor({ classes: [classItem("Hangman", 1, 0)] }),
-    );
+    await renderModal(makeActor({ classes: [classItem("Hangman", 1, 0)] }));
 
     expect(inputByLabel("THAC0").disabled).toBe(false);
   });

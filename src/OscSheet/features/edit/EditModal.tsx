@@ -12,6 +12,7 @@ import {
   Combobox,
   Check,
   Monogram,
+  IconButton,
 } from "@src/OscSheet/components/ui";
 import { useOscSheetContext } from "@app/context";
 import {
@@ -20,6 +21,7 @@ import {
   selectProgression,
 } from "@domain/classRules";
 import { DerivedHint } from "./DerivedHint";
+import { HoverTip } from "@ui/HoverTip";
 import { usesAscendingAC } from "@domain/chat/targeting";
 import type { OSESave } from "@domain/types";
 import { FLAGS, flagDeletePath, flagPath, readFlag } from "@domain/flags";
@@ -65,7 +67,12 @@ const SAVE_DEFS: { k: OSESave; n: string }[] = [
   { k: "breath", n: "Breath Attacks" },
   { k: "spell", n: "Spells / Rods / Staves" },
 ];
-type ConfirmState = { title: string; body: string; fn: () => void } | null;
+type ConfirmState = {
+  title: string;
+  body: string;
+  fn: () => void;
+  confirmLabel?: string;
+} | null;
 
 function HeaderPortrait({ src }: { src?: string }) {
   const [broken, setBroken] = useState(false);
@@ -91,8 +98,12 @@ export function EditModal({
 }) {
   const { actor, updateActor } = useOscSheetContext();
   const [confirm, setConfirm] = useState<ConfirmState>(null);
-  const requestConfirm = (title: string, body: string, fn: () => void) =>
-    setConfirm({ title, body, fn });
+  const requestConfirm = (
+    title: string,
+    body: string,
+    fn: () => void,
+    confirmLabel?: string,
+  ) => setConfirm({ title, body, fn, confirmLabel });
 
   if (!open) return null;
 
@@ -103,6 +114,26 @@ export function EditModal({
     void updateActor({ [key]: value });
 
   // --- Identity / progression ---
+  const systemFlagsPath = `flags.${game.system.id}`;
+  const classTitle = (sys.classes ?? [])
+    .map((c) => c.system.title)
+    .filter(Boolean)
+    .join(" / ");
+  const usingClassTitle = sys.details.title === classTitle;
+  const commitTitle = (v: string) =>
+    void updateActor(
+      !v && sys.details.title
+        ? {
+            "system.details.title": "",
+            [`${systemFlagsPath}.classTitles`]: false,
+          }
+        : { "system.details.title": v },
+    );
+  const resetTitle = () =>
+    void updateActor({
+      "system.details.title": "",
+      [`${systemFlagsPath}.-=classTitles`]: null,
+    });
   const isRetainer = sys.retainer?.enabled === true;
   const loyalty = sys.retainer?.loyalty ?? 0;
   const allActors = isRetainer ? worldActors() : [];
@@ -192,15 +223,41 @@ export function EditModal({
                 onCommit={(v) => set("name", v)}
               />
             </label>
-            <label className={`${ED_FIELD} ${SPAN_4}`}>
+            <div className={`${ED_FIELD} ${SPAN_4}`}>
               <span className={LAB_ID}>Title</span>
+              {classTitle && !usingClassTitle && (
+                <span className="u-inline-flex tw:absolute tw:top-0 tw:right-0">
+                  <IconButton
+                    variant="accent"
+                    size="sm"
+                    aria-label={`Use class title “${classTitle}”`}
+                    onClick={() =>
+                      requestConfirm(
+                        "Use class title?",
+                        `Replace the title with the class title “${classTitle}”.`,
+                        resetTitle,
+                        "Use class title",
+                      )
+                    }
+                  >
+                    <i
+                      className="fas fa-wand-magic-sparkles"
+                      aria-hidden="true"
+                    />
+                  </IconButton>
+                  <HoverTip align="center">
+                    Use class title “{classTitle}”
+                  </HoverTip>
+                </span>
+              )}
               <ValidatedInput
                 className="input"
+                aria-label="Title"
                 value={sys.details.title}
                 validate={() => null}
-                onCommit={(v) => set("system.details.title", v)}
+                onCommit={commitTitle}
               />
-            </label>
+            </div>
             <label className={`${ED_FIELD} ${SPAN_COMBO}`}>
               <span className={LAB_ID}>Alignment</span>
               <Combobox
@@ -439,7 +496,7 @@ export function EditModal({
         open={confirm != null}
         title={confirm?.title ?? ""}
         body={confirm?.body ?? ""}
-        confirmLabel="Reset"
+        confirmLabel={confirm?.confirmLabel ?? "Reset"}
         variant="primary"
         onConfirm={() => {
           confirm?.fn();
