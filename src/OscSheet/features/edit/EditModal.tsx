@@ -228,7 +228,7 @@ export function EditModal({
               {classTitle && (
                 <OverrideValue
                   overridden={titleOverridden}
-                  defaultText={`class title · ${classTitle}`}
+                  defaultText={`use class title “${classTitle}”`}
                   onResetRequest={() =>
                     requestConfirm(
                       "Reset Title?",
