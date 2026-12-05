@@ -119,6 +119,7 @@ export function EditModal({
     .map((c) => c.system.title)
     .filter(Boolean)
     .join(" / ");
+  const usingClassTitle = sys.details.title === classTitle;
   const commitTitle = (v: string) =>
     void updateActor(
       !v && sys.details.title
@@ -223,34 +224,32 @@ export function EditModal({
               />
             </label>
             <div className={`${ED_FIELD} ${SPAN_4}`}>
-              <div className="u-row u-justify-between">
-                <span className={LAB_ID}>Title</span>
-                {classTitle && sys.details.title !== classTitle && (
-                  <span className="u-inline-flex">
-                    <IconButton
-                      variant="accent"
-                      size="sm"
-                      aria-label={`Use class title “${classTitle}”`}
-                      onClick={() =>
-                        requestConfirm(
-                          "Use class title?",
-                          `Replace the title with the class title “${classTitle}”.`,
-                          resetTitle,
-                          "Use class title",
-                        )
-                      }
-                    >
-                      <i
-                        className="fas fa-wand-magic-sparkles"
-                        aria-hidden="true"
-                      />
-                    </IconButton>
-                    <HoverTip align="center">
-                      Use class title “{classTitle}”
-                    </HoverTip>
-                  </span>
-                )}
-              </div>
+              <span className={LAB_ID}>Title</span>
+              {classTitle && !usingClassTitle && (
+                <span className="u-inline-flex tw:absolute tw:top-0 tw:right-0">
+                  <IconButton
+                    variant="accent"
+                    size="sm"
+                    aria-label={`Use class title “${classTitle}”`}
+                    onClick={() =>
+                      requestConfirm(
+                        "Use class title?",
+                        `Replace the title with the class title “${classTitle}”.`,
+                        resetTitle,
+                        "Use class title",
+                      )
+                    }
+                  >
+                    <i
+                      className="fas fa-wand-magic-sparkles"
+                      aria-hidden="true"
+                    />
+                  </IconButton>
+                  <HoverTip align="center">
+                    Use class title “{classTitle}”
+                  </HoverTip>
+                </span>
+              )}
               <ValidatedInput
                 className="input"
                 aria-label="Title"
