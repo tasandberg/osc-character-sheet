@@ -19,7 +19,7 @@ import {
   type CreationRace,
 } from "./raceDraft";
 import { formatSaveNote, raceSaveNotes } from "./raceItems";
-import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "../headClasses";
 
 type Props = {
   race: CreationRace;

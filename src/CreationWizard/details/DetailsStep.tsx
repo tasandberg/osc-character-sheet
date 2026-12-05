@@ -25,7 +25,7 @@ import {
   type CharacterDetails,
   type DetailsDraft,
 } from "./detailsDraft";
-import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Props = {
   draft: DetailsDraft;

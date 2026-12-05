@@ -17,7 +17,7 @@ import {
 import type { CreationClass, CreationRules } from "../rules";
 import { classStanding } from "./classStanding";
 import { ABILITIES, abbreviation, type AbilityScores } from "./scoresDraft";
-import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Standing = {
   key: string;

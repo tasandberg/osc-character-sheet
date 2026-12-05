@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { Popover } from "@ui/Popover";
 import type { Anchor } from "@ui/useFixedAnchor";
 import type { HouseRule } from "./houseRuleSettings";
-import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "./headClasses";
 
 type Props = { worldName: string; rules: HouseRule[]; compact?: boolean };
 

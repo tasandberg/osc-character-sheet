@@ -13,7 +13,7 @@ import {
   type CreationRace,
 } from "./raceDraft";
 import { RaceDetails } from "./RaceDetails";
-import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Props = {
   races: CreationRace[];

@@ -18,7 +18,7 @@ import {
   type ScoreChoice,
   type ScoresDraft,
 } from "./scoresDraft";
-import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "../headClasses";
 
 const helpFor = (method: ScoreChoice) =>
   method === "manual"

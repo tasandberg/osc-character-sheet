@@ -15,7 +15,7 @@ import { ChoiceIcon } from "../ChoiceIcon";
 import { attackRow } from "./attackRow";
 import { XpAdjustmentText } from "./XpAdjustmentText";
 import { raceSaveNotes } from "../race/raceItems";
-import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE, WIZARD_SECTION_TITLE } from "../headClasses";
 
 type Props = {
   cls: CreationClass;

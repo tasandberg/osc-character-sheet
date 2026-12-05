@@ -11,7 +11,7 @@ import {
 import { ScoreFigure, ScoreGrid, ScoreTile } from "./ScoreTile";
 import { scoreFaceClass } from "./scoreFace";
 import { useNativeDrag } from "./useNativeDrag";
-import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Props = {
   draft: ScoresDraft;

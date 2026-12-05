@@ -13,7 +13,7 @@ import {
   type GearDraft,
 } from "./gearDraft";
 import type { GearCategory, GearItem } from "./gearTypes";
-import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD, WIZARD_HEAD_HINT, WIZARD_HEAD_TITLE } from "../headClasses";
 
 type Tab = "all" | GearCategory;
 

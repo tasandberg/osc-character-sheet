@@ -1,5 +1,5 @@
 import { ABILITIES, abbreviation, type AbilityScores } from "./scoresDraft";
-import { WIZARD_HEAD_HINT } from "@src/CreationWizard/headClasses";
+import { WIZARD_HEAD_HINT } from "../headClasses";
 
 export function ScoreLine({
   scores,
