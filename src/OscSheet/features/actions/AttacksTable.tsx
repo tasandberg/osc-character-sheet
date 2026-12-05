@@ -192,6 +192,19 @@ function WeaponRow({
                 </Tag>
               </Fragment>
             ))}
+            {a.ammo && (
+              <Tag
+                variant="chip"
+                title={a.ammo.label}
+                tooltip={a.ammo.label}
+              >
+                <span
+                  className={cx("tag-txt", a.ammo.count === 0 && "u-text-danger")}
+                >
+                  {a.ammo.count}
+                </span>
+              </Tag>
+            )}
           </div>
         </div>
       </div>
@@ -200,7 +213,7 @@ function WeaponRow({
         variant="raised"
         className="vm-roll-stat wstat hit"
         data-testid={`weapon-hit-${a.itemId}`}
-        disabled={!onRoll}
+        disabled={!onRoll || (!canAttack && !!a.ammo)}
         onClick={() => onRoll?.(mode.hit)}
         aria-label={`Roll to hit · ${mode.hitTip}`}
       >
@@ -323,7 +336,7 @@ export function AttacksTable({
             </IconButton>
           ))}
       </SectionTitle>
-      <div className="tw:flex tw:flex-col">
+      <div className="tw:@container/attacks tw:flex tw:flex-col">
         {attacks.map((a) => (
           <WeaponRow
             key={a.id}

@@ -70,6 +70,15 @@ export const SETTINGS = {
     default: false,
     resolve: resolveBoolean(false),
   },
+  honestAmmunition: {
+    name: "Honest ammunition",
+    hint: "Bows and crossbows need equipped arrows or bolts and spend one per attack roll.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    resolve: resolveBoolean(false),
+  },
   fontScale: {
     name: "Sheet font size",
     hint: "Scales all sheet text up for readability.",

@@ -27,6 +27,7 @@ import {
   useUserTarget,
 } from "@features/actions/attackTargets";
 import { useSetting } from "@src/OscSheet/settings";
+import { untrackedShot, useAmmunition } from "@features/actions/useAmmunition";
 import { FavoriteAbilities } from "@features/actions/FavoriteAbilities";
 import { selectFavoriteAbilities } from "@features/abilities/features";
 import { MemorizedSpells } from "@features/actions/MemorizedSpells";
@@ -47,28 +48,57 @@ export function ActionsView({ actor }: Props) {
   // Chat-only rolls (ability/save/exploration/hit/dmg post a card, no actor write)
   // stay available even read-only; the composite Attack can write (missile ammo
   // decrement), so it's gated on the global edit permission.
-  const { canEdit } = useOscSheetContext();
+  const { canEdit, items } = useOscSheetContext();
+  const honestAmmunition = useSetting("honestAmmunition");
   const [openScore, setOpenScore] = useState<ScoreKey | null>(null);
   const promptForTarget = useSetting("promptForTarget");
   const currentTarget = useUserTarget();
   const onAbility = (key: string, event: ActivateEvent) =>
     actor.rollCheck(key, { event });
+  const attacks = selectAttacks(actor, {
+    ammoItems:
+      honestAmmunition && (actor as { type?: string }).type === "character"
+        ? items
+        : undefined,
+  });
+  const ammunition = useAmmunition(actor, attacks);
   // Hit/Damage are custom formula rolls (OSE has no separate hit/damage roll). The
   // Vellum card is target-aware: a hit roll shows HIT/MISS vs the current target's AC,
   // a damage roll offers GMs an apply-damage button. No target → plain card.
-  const onRoll = (spec: RollSpec) => void postRollCard(actor, spec);
+  const onRoll = (spec: RollSpec) => {
+    const shot =
+      spec.kind === "hit" && spec.weaponId
+        ? ammunition.nock(spec.weaponId, true)
+        : untrackedShot;
+    if (!shot) return;
+    void postRollCard(actor, spec).then(shot.spend, shot.cancel);
+  };
   // Straight to OSE's attack roll — the row's mode switch replaces its range dialog.
-  const onAttack = (itemId: string, kind: AttackKind, event: MouseEvent) => {
+  const onAttack = async (
+    itemId: string,
+    kind: AttackKind,
+    event: MouseEvent,
+  ) => {
     const weapon =
       itemId === UNARMED_WEAPON_ID
         ? unarmedWeapon()
         : actor.system.weapons.find((w) => w._id === itemId);
     if (!weapon) return;
     const { rollData, type } = buildWeaponAttack(actor, weapon, kind);
-    actor.targetAttack(rollData, type, {
-      type,
-      skipDialog: skipRollDialog(event),
-    });
+    const skipDialog = skipRollDialog(event);
+    if (!ammunition.tracks(itemId)) {
+      actor.targetAttack(rollData, type, { type, skipDialog });
+      return;
+    }
+    const targets = [...(game.user?.targets ?? [])];
+    for (const target of targets.length ? targets : [null]) {
+      const shot = ammunition.nock(itemId, skipDialog);
+      if (!shot) return;
+      if (target) rollData.roll.target = target;
+      const result = await actor.rollAttack(rollData, { type, skipDialog });
+      if (result === false) shot.cancel();
+      else shot.spend();
+    }
   };
   const onOpenWeapon = (itemId: string) =>
     actor.items.get(itemId)?.sheet?.render(true);
@@ -83,7 +113,6 @@ export function ActionsView({ actor }: Props) {
     return item ? buildItemMacroDragData(actor, item) : undefined;
   };
 
-  const attacks = selectAttacks(actor);
   const abilities = selectAbilities(actor);
   return (
     <>
@@ -109,7 +138,11 @@ export function ActionsView({ actor }: Props) {
           attacks={attacks}
           hint={selectAttackHint(actor)}
           onRoll={onRoll}
-          onAttack={canEdit ? onAttack : undefined}
+          onAttack={
+            canEdit
+              ? (itemId, kind, event) => void onAttack(itemId, kind, event)
+              : undefined
+          }
           onOpen={onOpenWeapon}
           dragData={dragData}
           canAttack={canEdit}

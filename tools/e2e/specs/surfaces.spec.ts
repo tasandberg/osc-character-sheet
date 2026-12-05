@@ -165,19 +165,18 @@ test.describe("tab feature surfaces", () => {
 });
 
 test.describe("narrower layouts", () => {
-  test("medium keeps the header, attack rows and save rows side by side", async ({
+  test("at medium width a weapon shows its name with Hit, Damage and Attack buttons, and saves stay side by side", async ({
     gamePage,
     fighter,
   }) => {
     const sheet = await openCharacterSheet(gamePage, fighter.name, { width: 650 });
     await expect(sheet.locator('[data-testid="tab-rail"]')).toBeVisible();
 
-    const weaponRows = sheet.locator('[data-testid^="weapon-row-"]');
-    await expect(weaponRows.first()).toBeVisible();
-    for (const row of await weaponRows.all()) {
-      const parts = row.locator(".wtags > :visible").or(row.getByRole("button"));
-      expect(rowsOf(await boxesOf(parts))).toBe(1);
-    }
+    const dagger = sheet.getByRole("row").filter({ hasText: fighter.weapon });
+    await expect(dagger.getByRole("button", { name: fighter.weapon, exact: true })).toBeVisible();
+    await expect(dagger.getByRole("button", { name: /^Roll to hit/ })).toBeVisible();
+    await expect(dagger.getByRole("button", { name: /^Roll damage/ })).toBeVisible();
+    await expect(dagger.getByRole("button", { name: `Attack with ${fighter.weapon}` })).toBeVisible();
 
     const saves = sheet.locator('[data-testid^="save-"]:visible');
     await expect(saves).toHaveCount(5);

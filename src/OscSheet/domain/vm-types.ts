@@ -5,6 +5,7 @@ import type {
   OseSpell,
 } from "@domain/types";
 import type { AttackTerm } from "@domain/attackMath";
+import type { AmmoSupply } from "@domain/ammo";
 
 export interface IdentityVM {
   name: string;
@@ -84,6 +85,7 @@ export interface RollSpec {
   kind?: "hit" | "damage";
   /** Weapon name, for the chat card header. */
   weapon?: string;
+  weaponId?: string;
   img?: string;
   terms?: AttackTerm[];
 }
@@ -121,6 +123,7 @@ export interface AttackVM {
   /** One per attack mode, melee before missile. length 1 = a single static tag. */
   modes: AttackMode[];
   qualities: { label: string; icon: string }[];
+  ammo?: AmmoSupply;
 }
 
 export interface SaveVM {

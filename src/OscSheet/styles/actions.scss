@@ -265,6 +265,44 @@
   // `@max-md/app:` utilities on the two elements (Topbar.tsx).
 }
 
+@container attacks (width >= 600px) {
+  .osc-weapon .wmain {
+    flex-wrap: wrap;
+    row-gap: var(--spacer-1);
+  }
+  .osc-weapon .wtags {
+    flex-wrap: nowrap;
+  }
+}
+@container attacks (width < 600px) {
+  .osc-weapon .winfo {
+    align-items: center;
+  }
+  .osc-weapon .wic {
+    width: calc(var(--spacer-6) * 2 + var(--spacer-1));
+    height: calc(var(--spacer-6) * 2 + var(--spacer-1));
+  }
+  .osc-weapon .wmain {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacer-1);
+  }
+  .osc-weapon .wtags {
+    margin-top: 0;
+  }
+  .osc-weapon .wtags .vm-tag.tag-chip,
+  .osc-weapon .wtags .vm-tag.tag-chip i,
+  .osc-weapon .wtags .vm-tag.vm-tag-xs {
+    font-size: var(--fs-3xs);
+  }
+  .osc-weapon .wtags .vm-segmented .vm-segment {
+    height: var(--spacer-6);
+    padding: 0 var(--spacer-2);
+    font-size: var(--fs-3xs);
+  }
+}
+
 .osc-attack-targets {
   list-style: none;
   margin: 0;

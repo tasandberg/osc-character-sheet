@@ -221,6 +221,7 @@ describe("settings snapshot", () => {
       customScoreMethods: [],
       disableMemorization: false,
       promptForTarget: false,
+      honestAmmunition: false,
       fontScale: "medium",
       monsterTheme: "inherit",
       monsterFontScale: "inherit",

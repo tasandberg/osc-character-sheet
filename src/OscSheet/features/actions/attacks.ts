@@ -1,4 +1,5 @@
 import { computeAttack, type AttackSettings } from "@domain/attackMath";
+import { ammoSupply, requiredAmmo, type AmmoItem } from "@domain/ammo";
 import { formatMod } from "@domain/format";
 import { unarmedWeapon } from "@domain/rolls/weaponAttack";
 import type { OSEActor, OseWeapon } from "@domain/types";
@@ -36,9 +37,12 @@ export function selectAttackHint(
  *  (melee first) so the row can toggle between them. */
 export function selectAttacks(
   actor: OSEActor,
-  settings: AttackSettings = readAttackSettings(),
+  {
+    settings = readAttackSettings(),
+    ammoItems,
+  }: { settings?: AttackSettings; ammoItems?: readonly AmmoItem[] } = {},
 ): AttackVM[] {
-  const rows = weaponAttacks(actor, settings, actor.system.weapons);
+  const rows = weaponAttacks(actor, settings, actor.system.weapons, ammoItems);
   if (rows.length > 0) return rows;
   return weaponAttacks(actor, settings, [unarmedWeapon()]).map((row) => ({
     ...row,
@@ -50,6 +54,7 @@ function weaponAttacks(
   actor: OSEActor,
   settings: AttackSettings,
   weapons: OseWeapon[],
+  ammoItems?: readonly AmmoItem[],
 ): AttackVM[] {
   const { scores, thac0, config, damage } = actor.system;
   const out: AttackVM[] = [];
@@ -84,6 +89,7 @@ function weaponAttacks(
         flavor: `${actor.name} attacks with ${w.name}${tail}`,
         kind: "hit",
         weapon: w.name as string,
+        weaponId: w._id as string,
         img: w.img as string,
         terms: math.hit.terms,
       };
@@ -118,6 +124,7 @@ function weaponAttacks(
     if (w.system.melee) modes.push(make("melee"));
     if (w.system.missile) modes.push(make("missile"));
     if (modes.length === 0) continue;
+    const ammoKind = ammoItems && requiredAmmo(w);
     out.push({
       id: w._id as string,
       itemId: w._id as string,
@@ -125,6 +132,7 @@ function weaponAttacks(
       img: w.img,
       modes,
       qualities,
+      ...(ammoKind && { ammo: ammoSupply(ammoItems, ammoKind) }),
     });
   }
   return out;

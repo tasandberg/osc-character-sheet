@@ -54,8 +54,7 @@ describe("selectAttacks", () => {
 
   it("a magic weapon's bonus lands on the roll, the display and the tip alike", () => {
     const melee = selectAttacks(withMagicDagger(), {
-      ascendingAC: false,
-      ignoreAttackBonusOnDamageRoll: false,
+      settings: { ascendingAC: false, ignoreAttackBonusOnDamageRoll: false },
     })[0].modes[0];
     expect(melee.hit.formula).toBe("1d20+1");
     expect(melee.hitDisplay).toBe("+1");
@@ -69,15 +68,13 @@ describe("selectAttacks", () => {
 
   it("respects the damage opt-outs and the ascending-AC base attack bonus", () => {
     const worldOptOut = selectAttacks(withMagicDagger(), {
-      ascendingAC: true,
-      ignoreAttackBonusOnDamageRoll: true,
+      settings: { ascendingAC: true, ignoreAttackBonusOnDamageRoll: true },
     })[0].modes[0];
     expect(worldOptOut.hit.formula).toBe("1d20+1+1");
     expect(worldOptOut.dmg.formula).toBe("1d4");
 
     const actorOptOut = selectAttacks(withMagicDagger({ ignoreBonusDamage: true }), {
-      ascendingAC: false,
-      ignoreAttackBonusOnDamageRoll: false,
+      settings: { ascendingAC: false, ignoreAttackBonusOnDamageRoll: false },
     })[0].modes[0];
     expect(actorOptOut.dmg.formula).toBe("1d4");
   });
@@ -101,7 +98,7 @@ describe("selectAttacks unarmed fallback", () => {
       ...w,
       system: { ...w.system, equipped: false },
     }));
-    const vm = selectAttacks(strong(stowed), settings);
+    const vm = selectAttacks(strong(stowed), { settings });
 
     expect(vm.map((a) => a.name)).toEqual(["Unarmed"]);
     expect(vm[0].modes.map((m) => m.kind)).toEqual(["melee"]);
@@ -110,7 +107,7 @@ describe("selectAttacks unarmed fallback", () => {
   });
 
   it("drops the Unarmed row once a weapon is equipped", () => {
-    const vm = selectAttacks(strong(raistlin.system.weapons), settings);
+    const vm = selectAttacks(strong(raistlin.system.weapons), { settings });
 
     expect(vm.length).toBeGreaterThan(0);
     expect(vm.map((a) => a.name)).not.toContain("Unarmed");
