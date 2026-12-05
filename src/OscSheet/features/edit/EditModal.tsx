@@ -104,15 +104,10 @@ export function EditModal({
 
   // --- Identity / progression ---
   const systemFlagsPath = `flags.${game.system.id}`;
-  const systemFlags = (
-    actor.flags as Record<string, { classTitles?: boolean }> | undefined
-  )?.[game.system.id];
   const classTitle = (sys.classes ?? [])
     .map((c) => c.system.title)
     .filter(Boolean)
     .join(" / ");
-  const titleOverridden =
-    !!stored?.details?.title || systemFlags?.classTitles === false;
   const commitTitle = (v: string) =>
     void updateActor(
       !v && sys.details.title
@@ -225,9 +220,9 @@ export function EditModal({
                 validate={() => null}
                 onCommit={commitTitle}
               />
-              {classTitle && (
+              {classTitle && sys.details.title !== classTitle && (
                 <OverrideValue
-                  overridden={titleOverridden}
+                  overridden
                   defaultText={`use class title “${classTitle}”`}
                   onResetRequest={() =>
                     requestConfirm(

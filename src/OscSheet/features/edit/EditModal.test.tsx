@@ -227,6 +227,12 @@ describe("EditModal title", () => {
     return item;
   };
 
+  it("hides the class title link while the title matches it", async () => {
+    await renderModal(makeActor({ classes: [titledClass()] }));
+
+    expect(fieldByLabel("Title")!.textContent).not.toContain("class title");
+  });
+
   it("blanks a class title and stops class titles filling it back in", async () => {
     const actor = makeActor({ classes: [titledClass()] });
     await renderModal(actor);
@@ -244,6 +250,7 @@ describe("EditModal title", () => {
       classes: [titledClass()],
       flags: { ose: { classTitles: false } },
     });
+    actor.system.details.title = "";
     await renderModal(actor);
 
     await click(resetLink("Title") as HTMLButtonElement);
