@@ -12,6 +12,7 @@ import {
   Combobox,
   Check,
   Monogram,
+  IconButton,
 } from "@src/OscSheet/components/ui";
 import { useOscSheetContext } from "@app/context";
 import {
@@ -221,17 +222,25 @@ export function EditModal({
                 onCommit={commitTitle}
               />
               {classTitle && sys.details.title !== classTitle && (
-                <OverrideValue
-                  overridden
-                  defaultText={`use class title “${classTitle}”`}
-                  onResetRequest={() =>
+                <IconButton
+                  variant="accent"
+                  size="sm"
+                  className="tw:absolute tw:top-0 tw:right-0 tw:size-3.5 tw:text-(length:--fs-4xs)"
+                  title={`Use class title “${classTitle}”`}
+                  aria-label={`Use class title “${classTitle}”`}
+                  onClick={() =>
                     requestConfirm(
                       "Reset Title?",
                       `Revert to the class title of ${classTitle}.`,
                       resetTitle,
                     )
                   }
-                />
+                >
+                  <i
+                    className="fas fa-wand-magic-sparkles"
+                    aria-hidden="true"
+                  />
+                </IconButton>
               )}
             </div>
             <label className={`${ED_FIELD} ${SPAN_COMBO}`}>
