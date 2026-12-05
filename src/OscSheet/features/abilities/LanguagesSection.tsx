@@ -3,6 +3,7 @@ import { useOscSheetContext } from "@app/context";
 import { SectionHeader } from "@ui/SectionHeader";
 import { IconButton } from "@ui/IconButton";
 import { Tag } from "@ui/Tag";
+import { Combobox } from "@ui/Combobox";
 import { cx } from "@ui/cx";
 import { FLAVOUR } from "@features/abilities/classes";
 
@@ -27,7 +28,6 @@ function useFlavour(): string | null {
 export function LanguagesSection({ editing: forced }: { editing?: boolean }) {
   const { actor, updateActor, canEdit } = useOscSheetContext();
   const [localEditing, setLocalEditing] = useState(false);
-  const [draft, setDraft] = useState("");
   // Read-only sheets can never enter edit mode (chips stay static, no add/remove).
   const editing = canEdit && (forced || localEditing);
 
@@ -46,7 +46,6 @@ export function LanguagesSection({ editing: forced }: { editing?: boolean }) {
     const value = lang.trim();
     if (!value || current.includes(value)) return;
     persist([...current, value]);
-    setDraft("");
   };
 
   const remove = (lang: string) =>
@@ -96,36 +95,17 @@ export function LanguagesSection({ editing: forced }: { editing?: boolean }) {
       </div>
 
       {editing && (
-        <div className="tw:mt-3 tw:flex tw:items-center tw:gap-2">
-          <input
-            className="tw:max-w-[220px] tw:min-w-0 tw:flex-1 tw:border tw:border-border-soft tw:bg-bg-2 tw:px-2 tw:py-1 tw:text-(length:--fs-md) tw:text-text tw:placeholder:text-text-mute tw:focus-visible:outline-2 tw:focus-visible:-outline-offset-1 tw:focus-visible:outline-gold"
-            type="text"
-            list="osc-lang-choices"
+        <label className="tw:mt-3 tw:block tw:max-w-[220px]">
+          <span className="tw:sr-only">Add a language</span>
+          <Combobox
+            value=""
+            options={choices.map((l) => ({ value: l, label: l }))}
+            onCommit={add}
             placeholder="Add a language…"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                add(draft);
-              }
-            }}
+            createHint="Type to add a custom language"
+            newOptionLabel={(q) => `Add “${q}”`}
           />
-          <datalist id="osc-lang-choices">
-            {choices.map((l) => (
-              <option key={l} value={l} />
-            ))}
-          </datalist>
-          <IconButton
-            variant="round"
-            title="Add language"
-            aria-label="Add language"
-            disabled={!draft.trim()}
-            onClick={() => add(draft)}
-          >
-            <i className="fas fa-plus" aria-hidden="true" />
-          </IconButton>
-        </div>
+        </label>
       )}
 
       {flavour && <p className={FLAVOUR}>{flavour}</p>}
