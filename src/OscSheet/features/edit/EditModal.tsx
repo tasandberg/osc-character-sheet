@@ -67,7 +67,12 @@ const SAVE_DEFS: { k: OSESave; n: string }[] = [
   { k: "breath", n: "Breath Attacks" },
   { k: "spell", n: "Spells / Rods / Staves" },
 ];
-type ConfirmState = { title: string; body: string; fn: () => void } | null;
+type ConfirmState = {
+  title: string;
+  body: string;
+  fn: () => void;
+  confirmLabel?: string;
+} | null;
 
 function HeaderPortrait({ src }: { src?: string }) {
   const [broken, setBroken] = useState(false);
@@ -93,8 +98,12 @@ export function EditModal({
 }) {
   const { actor, updateActor } = useOscSheetContext();
   const [confirm, setConfirm] = useState<ConfirmState>(null);
-  const requestConfirm = (title: string, body: string, fn: () => void) =>
-    setConfirm({ title, body, fn });
+  const requestConfirm = (
+    title: string,
+    body: string,
+    fn: () => void,
+    confirmLabel?: string,
+  ) => setConfirm({ title, body, fn, confirmLabel });
 
   if (!open) return null;
 
@@ -224,9 +233,10 @@ export function EditModal({
                       aria-label={`Use class title “${classTitle}”`}
                       onClick={() =>
                         requestConfirm(
-                          "Reset Title?",
-                          `Revert to the class title of ${classTitle}.`,
+                          "Use class title?",
+                          `Replace the title with the class title “${classTitle}”.`,
                           resetTitle,
+                          "Use class title",
                         )
                       }
                     >
@@ -487,7 +497,7 @@ export function EditModal({
         open={confirm != null}
         title={confirm?.title ?? ""}
         body={confirm?.body ?? ""}
-        confirmLabel="Reset"
+        confirmLabel={confirm?.confirmLabel ?? "Reset"}
         variant="primary"
         onConfirm={() => {
           confirm?.fn();

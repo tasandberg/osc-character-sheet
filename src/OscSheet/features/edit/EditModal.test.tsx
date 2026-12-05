@@ -260,7 +260,7 @@ describe("EditModal title", () => {
 
     await click(useClassTitle()!);
     const confirm = Array.from(document.querySelectorAll("button")).find(
-      (b) => b.textContent === "Reset",
+      (b) => b.textContent === "Use class title",
     )!;
     await click(confirm);
 
