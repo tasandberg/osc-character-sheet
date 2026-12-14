@@ -117,12 +117,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--spacer-3);
-  align-items: start;
-}
-@container app (width >= #{bp.$md}) {
-  .osc-weapon {
-    align-items: center;
-  }
 }
 // What's left of the weapon card below is the segmented kind switch's corner
 // maths, the segment colour states, and the `& + &` divider — none of which a

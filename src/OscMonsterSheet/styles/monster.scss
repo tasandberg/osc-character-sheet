@@ -158,7 +158,6 @@
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     --name-line: calc(var(--fs-sm) * 1.45);
-    align-items: start;
     padding-block: var(--attack-row-padding);
 
     > [role="cell"]:not(.osc-monster-attack-name, .osc-monster-pattern-cell) {

@@ -99,7 +99,7 @@ function WeaponRow({
 
   return (
     <div
-      className="osc-weapon osc-ruled-row"
+      className="osc-weapon osc-ruled-row u-items-start"
       role="row"
       data-testid={`weapon-row-${a.itemId}`}
     >

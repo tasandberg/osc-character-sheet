@@ -167,7 +167,7 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
         role="row"
         key={attack.id}
         className={cx(
-          "osc-monster-attack-row",
+          "osc-monster-attack-row u-items-start",
           attack.exhausted && "is-exhausted",
         )}
         onContextMenu={weapon && ((event) => openMenu(weapon, event))}

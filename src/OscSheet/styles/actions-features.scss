@@ -166,7 +166,9 @@
   gap: 4px;
 }
 @container app (width >= #{bp.$md}) {
-  .osc-weapon .winfo {
+  .osc-weapon .wline,
+  .osc-weapon .osc-attack-buttons {
+    min-height: var(--spacer-8);
     align-items: center;
   }
 }
