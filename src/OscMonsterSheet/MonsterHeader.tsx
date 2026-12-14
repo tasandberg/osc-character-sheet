@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { cx } from "@ui/cx";
 import { openImagePicker } from "@ui/imagePicker";
 import { InlineEditValue } from "@ui/InlineEditValue";
@@ -13,7 +12,7 @@ type Props = {
   img: string;
   view?: MonsterView;
   commit?: Commit;
-  onRollHp?: (event: MouseEvent) => void;
+  onSetHp?: (next: string) => void;
   onPickImage?: (path: string) => void;
 };
 
@@ -49,7 +48,7 @@ export function MonsterHeader({
   img,
   view,
   commit,
-  onRollHp,
+  onSetHp,
   onPickImage,
 }: Props) {
   return (
@@ -93,23 +92,7 @@ export function MonsterHeader({
       </div>
       {view && (
         <div className="osc-monster-hit-points u-flex-none">
-          <span className="osc-monster-label u-flex u-items-center u-justify-end">
-            Hit Points
-            {onRollHp && view.hp.rollable && (
-              <button
-                type="button"
-                className="osc-roll-die"
-                aria-label="Roll hit points"
-                title="Roll hit points from Hit Dice"
-                onClick={onRollHp}
-              >
-                <i
-                  className="fa-solid fa-dice-d20 roll-label-die"
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-          </span>
+          <div className="osc-monster-label">Hit Points</div>
           <div className="u-mt-1">
             <span>
               <InlineEditValue
@@ -117,7 +100,7 @@ export function MonsterHeader({
                 className="osc-monster-hit-points-current u-fs-5xl"
                 value={view.hp.value}
                 placeholder="0"
-                onCommit={commit?.number("system.hp.value")}
+                onCommit={onSetHp}
               />
               <span className="osc-monster-value u-text-dim">
                 {" / "}

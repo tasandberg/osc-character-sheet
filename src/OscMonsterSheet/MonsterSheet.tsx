@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useOscSheetContext } from "@app/context";
 import type { OSEActor, OseItem } from "@domain/types";
+import { EffectsModal } from "@features/effects/EffectsModal";
+import { countEffects } from "@features/effects/effects";
 import { InventoryView } from "@features/inventory";
 import {
   selectEncumbrance,
@@ -13,7 +15,6 @@ import Spells from "@features/spells/SpellsView";
 import { Tabs } from "@ui/Tabs";
 import { AbilitiesSection } from "./AbilitiesSection";
 import { AttacksSection } from "./AttacksSection";
-import { rollHitPoints } from "./actions";
 import { makeCommit } from "./commit";
 import { MonsterHeader } from "./MonsterHeader";
 import { MonsterSettingsButton } from "./parts/MonsterSettingsButton";
@@ -22,6 +23,7 @@ import { openSaveGenerator } from "./systemSheet";
 import { readMonsterSettings } from "./systemSettings";
 import { useMonsterSheet } from "./useMonsterSheet";
 import { selectMonster } from "./viewModel";
+import { hpUpdate } from "@domain/hp";
 
 type TabId = "stats" | "inventory" | "spells" | "notes";
 
@@ -52,6 +54,7 @@ function MonsterInventory() {
 export function MonsterSheet() {
   const { actor, updateActor, canEdit } = useMonsterSheet();
   const [selectedTab, setTab] = useState<TabId>("stats");
+  const [effectsOpen, setEffectsOpen] = useState(false);
   const tabIds: TabId[] = [
     "stats",
     ...(actor.system.config?.enableInventory ? ["inventory" as const] : []),
@@ -61,6 +64,13 @@ export function MonsterSheet() {
   const tab = tabIds.includes(selectedTab) ? selectedTab : "stats";
   const view = selectMonster(actor, readMonsterSettings());
   const commit = canEdit ? makeCommit(updateActor) : undefined;
+  const onSetHp = canEdit
+    ? (next: string) => {
+        const shown = Number(next);
+        if (next !== "" && Number.isFinite(shown))
+          void updateActor(hpUpdate(actor, shown));
+      }
+    : undefined;
 
   return (
     <div className="osc-monster-layout">
@@ -70,9 +80,7 @@ export function MonsterSheet() {
           img={view.img}
           view={view}
           commit={commit}
-          onRollHp={
-            canEdit ? (event) => void rollHitPoints(actor, event) : undefined
-          }
+          onSetHp={onSetHp}
           onPickImage={
             canEdit ? (path) => void updateActor({ img: path }) : undefined
           }
@@ -82,6 +90,10 @@ export function MonsterSheet() {
             actor={actor}
             view={view}
             commit={commit}
+            effects={{
+              count: countEffects(actor as unknown as OSEActor),
+              onOpen: () => setEffectsOpen(true),
+            }}
             onGenerateSaves={
               canEdit ? () => openSaveGenerator(actor) : undefined
             }
@@ -129,6 +141,7 @@ export function MonsterSheet() {
           <MonsterSettingsButton />
         </div>
       </div>
+      <EffectsModal open={effectsOpen} onClose={() => setEffectsOpen(false)} />
     </div>
   );
 }

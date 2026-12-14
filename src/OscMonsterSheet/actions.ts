@@ -5,6 +5,7 @@ import { computeAttack } from "@domain/attackMath";
 import type { OSEActor, RollEvent } from "@domain/types";
 import type { MonsterActor, MonsterItem } from "./types";
 import { text } from "./viewModel";
+import { hpUpdate } from "@domain/hp";
 
 export async function rollMonsterItem(item: MonsterItem, event?: RollEvent) {
   if (item.type === "weapon") {
@@ -62,7 +63,7 @@ export async function rollHitPoints(actor: MonsterActor, event?: RollEvent) {
   const roll = await actor.rollHitDice({ event });
   const total = roll?.total;
   if (typeof total !== "number" || !Number.isFinite(total)) return;
-  await actor.update({ "system.hp.max": total, "system.hp.value": total });
+  await actor.update({ "system.hp.max": total, ...hpUpdate(actor, total) });
 }
 
 export function rollBareAttack(actor: MonsterActor, event?: RollEvent) {

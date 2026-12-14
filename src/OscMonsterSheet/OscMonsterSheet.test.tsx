@@ -29,7 +29,14 @@ let settings: Record<string, unknown>;
       return Promise.resolve(value);
     },
   },
-  i18n: { localize: (key: string) => key },
+  i18n: {
+    has: () => true,
+    localize: (key: string) =>
+      ({
+        "OSE.category.effects": "Effects",
+        "OSE.effects.passive": "Passive Effects",
+      })[key] ?? key,
+  },
 };
 (globalThis as { CONFIG?: unknown }).CONFIG = {
   OSE: {
@@ -197,13 +204,13 @@ describe("OscMonsterSheet", () => {
     expect(actor.rollSave).toHaveBeenCalledWith("paralysis", expect.anything());
   });
 
-  it("sets current and max hit points to the rolled total", async () => {
+  it("sets current and max hit points to the Hit Dice roll", async () => {
     const actor = makeMonster();
     actor.rollHitDice = async () => ({ total: 97 });
     actor.update = vi.fn().mockResolvedValue(actor);
     await mount(actor);
 
-    await act(async () => button("Roll hit points").click());
+    await act(async () => button("Roll Hit Dice").click());
 
     expect(actor.update).toHaveBeenCalledWith({
       "system.hp.max": 97,
@@ -399,6 +406,31 @@ describe("OscMonsterSheet", () => {
     expect(sleeping.roll).toHaveBeenCalled();
   });
 
+  it("shows the effect count and opens the effects list", async () => {
+    const actor = makeMonster();
+    const blessed = {
+      ...actor,
+      allApplicableEffects: () => [
+        {
+          uuid: "Effect.bless",
+          name: "Bless",
+          img: "",
+          disabled: false,
+          isTemporary: false,
+          parent: blessed,
+        },
+      ],
+    } as MonsterActor;
+    await mount(blessed);
+    expect(
+      container.querySelector("[aria-label='Statistics']")?.textContent,
+    ).toContain("Effects1");
+    click(button("Effects"));
+    expect(
+      container.querySelector("[aria-label='Passive Effects']")?.textContent,
+    ).toContain("Bless");
+  });
+
   it("is read-only for observers", async () => {
     await mount(makeMonster(), { canEdit: false });
     expect(container.querySelectorAll("[aria-label^='Edit ']")).toHaveLength(0);
@@ -409,7 +441,13 @@ describe("OscMonsterSheet", () => {
     await mount(makeMonster(), { canEdit: false, canViewFullSheet: false });
     expect(text()).toContain("Dragon Turtle");
     expect(text()).toContain("Lurks beneath the waves.");
-    for (const hidden of ["Armour Class", "Claw", "Hit Points", "Chaotic"])
+    for (const hidden of [
+      "Armour Class",
+      "Claw",
+      "Hit Points",
+      "Chaotic",
+      "Effects",
+    ])
       expect(text()).not.toContain(hidden);
   });
 

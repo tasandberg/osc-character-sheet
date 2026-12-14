@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@ui/Button";
 import { DividedRow } from "@ui/DividedRow";
+import { EffectsLeaderRow } from "@features/effects/EffectsLeaderRow";
 import { LeaderRow } from "@ui/LeaderRow";
 import { RollLeaderRow } from "@ui/RollLeaderRow";
 import { RuleFrame } from "@ui/RuleFrame";
@@ -8,7 +9,7 @@ import { InlineEditValue } from "@ui/InlineEditValue";
 import { MovementPopover } from "./parts/MovementPopover";
 import { RollLabel } from "@ui/RollLabel";
 import { TreasureValue } from "./parts/TreasureValue";
-import { clearTreasure, rollBareAttack } from "./actions";
+import { clearTreasure, rollBareAttack, rollHitPoints } from "./actions";
 import type { Commit } from "./commit";
 import type { MonsterActor } from "./types";
 import type { MonsterView } from "./viewModel";
@@ -17,10 +18,17 @@ type Props = {
   actor: MonsterActor;
   view: MonsterView;
   commit?: Commit;
+  effects: { count: number; onOpen: () => void };
   onGenerateSaves?: () => void;
 };
 
-export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
+export function StatFrame({
+  actor,
+  view,
+  commit,
+  effects,
+  onGenerateSaves,
+}: Props) {
   const [movementAnchor, setMovementAnchor] = useState<DOMRect | null>(null);
   const canEdit = !!commit;
   const { appearing, movement } = view;
@@ -47,9 +55,11 @@ export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
           <RollLeaderRow
             label="Hit Dice"
             onRoll={
-              view.hitDice.rollable
-                ? (event) => actor.rollHitDice({ event })
-                : undefined
+              !view.hitDice.rollable
+                ? undefined
+                : commit
+                  ? (event) => void rollHitPoints(actor, event)
+                  : (event) => actor.rollHitDice({ event })
             }
           >
             <InlineEditValue
@@ -150,6 +160,7 @@ export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
               onClear={canEdit ? () => void clearTreasure(actor) : undefined}
             />
           </LeaderRow>
+          <EffectsLeaderRow count={effects.count} onOpen={effects.onOpen} />
         </div>
       </div>
       <div className="u-mt-3">

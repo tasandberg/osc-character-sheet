@@ -18,6 +18,7 @@ import { monogram } from "@features/inventory/monogram";
 import { Button } from "@ui/Button";
 import { Empty } from "@ui/Empty";
 import { Modal } from "@ui/Modal";
+import { hpUpdate } from "@domain/hp";
 import { SectionTitle } from "@ui/SectionTitle";
 import { useToast } from "@ui/toastContext";
 
@@ -84,7 +85,7 @@ export function CampModal({ open, onClose }: Props) {
         { speaker, flavor: "Recovery — a full day's rest (1d3)" } as any,
       );
       const healed = Math.min(hpMax - hp, roll.total ?? 0);
-      if (healed > 0) await updateActor({ "system.hp.value": hp + healed });
+      if (healed > 0) await updateActor(hpUpdate(actor, hp + healed));
       setRestedFor(healed);
       toast({
         intent: "success",

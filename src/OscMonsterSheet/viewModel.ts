@@ -205,7 +205,6 @@ export function selectMonster(actor: MonsterActor, settings: MonsterSettings) {
     hp: {
       value: text(system.hp.value),
       max: text(system.hp.max),
-      rollable: isRollableFormula(hd),
     },
     hitDice: {
       value: hd,
