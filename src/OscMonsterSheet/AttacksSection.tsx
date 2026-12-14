@@ -250,24 +250,20 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             )}
           </span>
         </span>
-        <span role="cell" className="osc-monster-attack-rolls">
+        <span role="cell" className="osc-monster-attack-rolls u-row u-gap-2">
           {canEdit && weapon && (
-            <AttackButtons
-              itemId={weapon.id}
-              name={attack.name}
-              mode={monsterAttackMode(actor, weapon)}
-              onRoll={(spec) => void rollMonsterSpec(actor, weapon, spec)}
-              onAttack={(_id, _kind, event) =>
-                void rollMonsterAttack(actor, weapon, event)
-              }
-              hitDisabled={attack.exhausted}
-              canAttack={!attack.exhausted}
-            />
-          )}
-        </span>
-        {canEdit && (
-          <span role="cell" className="u-flex u-items-center">
-            {weapon && (
+            <>
+              <AttackButtons
+                itemId={weapon.id}
+                name={attack.name}
+                mode={monsterAttackMode(actor, weapon)}
+                onRoll={(spec) => void rollMonsterSpec(actor, weapon, spec)}
+                onAttack={(_id, _kind, event) =>
+                  void rollMonsterAttack(actor, weapon, event)
+                }
+                hitDisabled={attack.exhausted}
+                canAttack={!attack.exhausted}
+              />
               <IconButton
                 size="sm"
                 aria-label={`More actions for ${attack.name}`}
@@ -286,9 +282,9 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
                   aria-hidden="true"
                 />
               </IconButton>
-            )}
-          </span>
-        )}
+            </>
+          )}
+        </span>
       </div>
     );
   };
@@ -328,7 +324,7 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
         <div
           role="table"
           aria-label="Attacks"
-          className={cx("osc-monster-attack-table", canEdit && "has-actions")}
+          className="osc-monster-attack-table"
         >
           {groups.flatMap((group) =>
             group.attacks.map((attack, index) =>
