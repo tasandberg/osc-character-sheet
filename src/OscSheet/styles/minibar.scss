@@ -129,6 +129,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  cursor: default;
   .osc-mb-stamp,
   .osc-mb-hp-max { transition: opacity 0.12s ease; }
 }
