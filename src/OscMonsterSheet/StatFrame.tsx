@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Button } from "@ui/Button";
 import { DividedRow } from "@ui/DividedRow";
-import { EffectsCount } from "@features/effects/EffectsMetaRow";
-import { effectsLabel } from "@features/effects/effects";
+import { EffectsLeaderRow } from "@features/effects/EffectsLeaderRow";
 import { LeaderRow } from "@ui/LeaderRow";
 import { RollLeaderRow } from "@ui/RollLeaderRow";
 import { RuleFrame } from "@ui/RuleFrame";
@@ -161,15 +160,7 @@ export function StatFrame({
               onClear={canEdit ? () => void clearTreasure(actor) : undefined}
             />
           </LeaderRow>
-          <LeaderRow
-            label={
-              <span className="vm-key">
-                {effectsLabel("OSE.category.effects")}
-              </span>
-            }
-          >
-            <EffectsCount count={effects.count} onOpen={effects.onOpen} />
-          </LeaderRow>
+          <EffectsLeaderRow count={effects.count} onOpen={effects.onOpen} />
         </div>
       </div>
       <div className="u-mt-3">
