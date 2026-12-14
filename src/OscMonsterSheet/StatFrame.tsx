@@ -14,6 +14,9 @@ import type { Commit } from "./commit";
 import type { MonsterActor } from "./types";
 import type { MonsterView } from "./viewModel";
 
+const WRAPPING_VALUE =
+  "u-wrap u-justify-end tw:min-w-0 tw:text-end tw:whitespace-normal";
+
 type Props = {
   actor: MonsterActor;
   view: MonsterView;
@@ -154,7 +157,10 @@ export function StatFrame({
               />
             </RollLeaderRow>
           )}
-          <LeaderRow label={<span className="vm-key">Treasure</span>}>
+          <LeaderRow
+            label={<span className="vm-key">Treasure</span>}
+            valueClassName={WRAPPING_VALUE}
+          >
             <TreasureValue
               treasure={view.treasure}
               onClear={canEdit ? () => void clearTreasure(actor) : undefined}
@@ -164,7 +170,10 @@ export function StatFrame({
         </div>
       </div>
       <div className="u-mt-3">
-        <LeaderRow label={<span className="vm-key">Movement</span>}>
+        <LeaderRow
+          label={<span className="vm-key">Movement</span>}
+          valueClassName={WRAPPING_VALUE}
+        >
           {commit ? (
             <button
               type="button"
@@ -190,7 +199,7 @@ export function StatFrame({
           )}
         </LeaderRow>
       </div>
-      <DividedRow className="u-items-center u-mt-3 u-pt-3 u-pb-1 tw:border-t tw:border-(--hairline)">
+      <DividedRow className="osc-monster-saves u-items-center u-mt-3 u-pt-3 u-pb-1 tw:border-t tw:border-(--hairline)">
         {view.saves.map((save) => (
           <div
             key={save.key}
