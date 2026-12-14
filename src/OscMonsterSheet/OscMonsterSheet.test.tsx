@@ -29,7 +29,14 @@ let settings: Record<string, unknown>;
       return Promise.resolve(value);
     },
   },
-  i18n: { localize: (key: string) => key },
+  i18n: {
+    has: () => true,
+    localize: (key: string) =>
+      ({
+        "OSE.category.effects": "Effects",
+        "OSE.effects.passive": "Passive Effects",
+      })[key] ?? key,
+  },
 };
 (globalThis as { CONFIG?: unknown }).CONFIG = {
   OSE: {
@@ -397,6 +404,29 @@ describe("OscMonsterSheet", () => {
 
     click(button("roll 1d100 =5"));
     expect(sleeping.roll).toHaveBeenCalled();
+  });
+
+  it("shows the effect count and opens the effects list", async () => {
+    const actor = makeMonster();
+    const blessed = {
+      ...actor,
+      allApplicableEffects: () => [
+        {
+          uuid: "Effect.bless",
+          name: "Bless",
+          img: "",
+          disabled: false,
+          isTemporary: false,
+          parent: blessed,
+        },
+      ],
+    } as MonsterActor;
+    await mount(blessed);
+    expect(text()).toContain("1Effects");
+    click(button("Effects"));
+    expect(
+      container.querySelector("[aria-label='Passive Effects']")?.textContent,
+    ).toContain("Bless");
   });
 
   it("is read-only for observers", async () => {

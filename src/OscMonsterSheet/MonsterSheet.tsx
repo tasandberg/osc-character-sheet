@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useOscSheetContext } from "@app/context";
 import type { OSEActor, OseItem } from "@domain/types";
+import { EffectsModal } from "@features/effects/EffectsModal";
+import { countEffects } from "@features/effects/effects";
 import { InventoryView } from "@features/inventory";
 import {
   selectEncumbrance,
@@ -52,6 +54,7 @@ function MonsterInventory() {
 export function MonsterSheet() {
   const { actor, updateActor, canEdit } = useMonsterSheet();
   const [selectedTab, setTab] = useState<TabId>("stats");
+  const [effectsOpen, setEffectsOpen] = useState(false);
   const tabIds: TabId[] = [
     "stats",
     ...(actor.system.config?.enableInventory ? ["inventory" as const] : []),
@@ -76,6 +79,10 @@ export function MonsterSheet() {
           onPickImage={
             canEdit ? (path) => void updateActor({ img: path }) : undefined
           }
+          effects={{
+            count: countEffects(actor as unknown as OSEActor),
+            onOpen: () => setEffectsOpen(true),
+          }}
         />
         {tab === "stats" && (
           <StatFrame
@@ -129,6 +136,7 @@ export function MonsterSheet() {
           <MonsterSettingsButton />
         </div>
       </div>
+      <EffectsModal open={effectsOpen} onClose={() => setEffectsOpen(false)} />
     </div>
   );
 }
