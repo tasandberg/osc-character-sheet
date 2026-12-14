@@ -239,4 +239,20 @@
   .osc-monster-ability-toggle {
     margin-left: var(--spacer-4);
   }
+
+  .osc-monster-stats {
+    container: monster-stats / inline-size;
+  }
+
+  @container monster-stats (width < 31em) {
+    .osc-monster-stats .osc-monster-saves {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--spacer-2);
+
+      > :nth-child(3n + 1) {
+        border-left: none;
+      }
+    }
+  }
 }
