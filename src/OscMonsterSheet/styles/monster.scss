@@ -145,11 +145,11 @@
   .osc-monster-attack-table {
     display: grid;
     --attack-row-padding: var(--spacer-2);
-    grid-template-columns: max-content minmax(0, 1fr) repeat(3, max-content);
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
     column-gap: var(--spacer-3);
 
     &.has-actions {
-      grid-template-columns: max-content minmax(0, 1fr) repeat(4, max-content);
+      grid-template-columns: max-content minmax(0, 1fr) repeat(2, max-content);
     }
   }
 
@@ -175,10 +175,10 @@
 
   @container app (width < #{bp.$md}) {
     .osc-monster-attack-table {
-      grid-template-columns: max-content minmax(0, 1fr) repeat(2, max-content);
+      grid-template-columns: max-content minmax(0, 1fr);
 
       &.has-actions {
-        grid-template-columns: max-content minmax(0, 1fr) repeat(3, max-content);
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
       }
     }
 

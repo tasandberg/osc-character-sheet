@@ -99,7 +99,7 @@ function AttacksPerRound({
   if (!onSetMax && max <= 1) return null;
   return (
     <span className="osc-monster-value u-text-dim u-ml-1">
-      ×{" "}
+      ×
       <InlineEditValue
         label={`${name} attacks per round`}
         value={max ? String(max) : ""}
@@ -222,6 +222,22 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
                   : undefined
               }
             />
+            {attack.uses && (
+              <span className="u-inline-flex u-ml-2">
+                <Uses
+                  name={attack.name}
+                  uses={attack.uses}
+                  onSet={
+                    canEdit && weapon
+                      ? (value) => void setUses(weapon, value)
+                      : undefined
+                  }
+                />
+              </span>
+            )}
+            <span className="osc-monster-value u-text-dim u-ml-2">
+              {attack.damage ?? EMPTY_VALUE}
+            </span>
             {attack.save && (
               <Tag size="xs" className="u-ml-2">
                 {attack.save}
@@ -248,20 +264,6 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
               canAttack={!attack.exhausted}
             />
           )}
-        </span>
-        <span role="cell" className="osc-monster-value">
-          {attack.damage ?? EMPTY_VALUE}
-        </span>
-        <span role="cell" className="u-flex u-justify-end">
-          <Uses
-            name={attack.name}
-            uses={attack.uses}
-            onSet={
-              canEdit && weapon
-                ? (value) => void setUses(weapon, value)
-                : undefined
-            }
-          />
         </span>
         {canEdit && (
           <span role="cell" className="u-flex u-items-center">
