@@ -5,13 +5,16 @@ import { effectsLabel } from "./effects";
 export function EffectsLeaderRow({
   count,
   onOpen,
+  compact,
 }: {
   count: number;
   onOpen: () => void;
+  compact?: boolean;
 }) {
   const label = effectsLabel("OSE.category.effects");
   return (
     <LeaderRow
+      compact={compact}
       label={
         <RollLabel
           className="vm-key"

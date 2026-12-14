@@ -39,9 +39,10 @@ export function MetaEyebrow({
   return (
     <section
       aria-label="Statistics"
-      className="u-flex u-wrap tw:gap-x-5 tw:*:flex-[1_0_auto] tw:@min-[480px]/stats:gap-x-10 tw:@twopane/sheet:flex-col"
+      className="u-flex u-wrap u-justify-between u-gap-x-4 tw:@twopane/sheet:flex-col"
     >
       <LeaderRow
+        compact
         label={
           <span className="vm-key">
             <span className="tw:@max-[640px]/sheet:hidden">Movement</span>
@@ -65,7 +66,7 @@ export function MetaEyebrow({
         </span>
       </LeaderRow>
       {hitDice !== undefined && (
-        <LeaderRow label={<span className="vm-key">HD</span>}>
+        <LeaderRow compact label={<span className="vm-key">HD</span>}>
           {hitDiceParts
             ? hitDiceParts.map((part, i) => (
                 <Fragment key={part.name}>
@@ -87,10 +88,11 @@ export function MetaEyebrow({
         </LeaderRow>
       )}
       {onOpenEffects && (
-        <EffectsLeaderRow count={effectCount} onOpen={onOpenEffects} />
+        <EffectsLeaderRow compact count={effectCount} onOpen={onOpenEffects} />
       )}
       {retainer && (
         <RollLeaderRow
+          compact
           label="Loyalty"
           onRoll={
             retainer.value != null && onRollLoyalty ? onRollLoyalty : undefined
@@ -100,7 +102,7 @@ export function MetaEyebrow({
         </RollLeaderRow>
       )}
       {retainer && (
-        <LeaderRow label={<span className="vm-key">Wage</span>}>
+        <LeaderRow compact label={<span className="vm-key">Wage</span>}>
           <span data-testid="wage">
             <InlineEditValue
               label="Wage"

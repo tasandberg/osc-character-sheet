@@ -6,15 +6,18 @@ export function RollLeaderRow({
   label,
   prefix,
   onRoll,
+  compact,
   children,
 }: {
   label: string;
   prefix?: ReactNode;
   onRoll?: (event: MouseEvent<HTMLButtonElement>) => void;
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
     <LeaderRow
+      compact={compact}
       label={
         <>
           {prefix}
