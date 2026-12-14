@@ -14,6 +14,7 @@
 import type { OSEActor } from "@domain/types";
 import { MODULE_ID } from "@domain/flags";
 import logger from "@src/util/logger";
+import { hpUpdate } from "@domain/hp";
 
 interface DamageFlag {
   amount: number;
@@ -31,9 +32,7 @@ const flags = (m: ChatMessage): FlagMsg => m as unknown as FlagMsg;
 
 /** Apply `amount` to the actor's HP, clamped ≥ 0. */
 async function applyToActor(actor: OSEActor, amount: number): Promise<void> {
-  const hp = actor.system.hp;
-  const next = Math.max(0, (hp?.value ?? 0) - amount);
-  await actor.update({ "system.hp.value": next });
+  await actor.update(hpUpdate(actor, (actor.system.hp?.value ?? 0) - amount));
 }
 
 /** Render-time handler for our chat cards. Marks OUR messages so chat.scss can take

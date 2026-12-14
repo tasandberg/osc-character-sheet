@@ -17,6 +17,7 @@ import { tabs, TabIds } from "@app/tabs";
 import { selectTabCounts } from "@app/tabCounts";
 import { WarningsStrip } from "@features/warnings/WarningsStrip";
 import getLabel from "@src/util/getLabel";
+import { hpUpdate } from "@domain/hp";
 import { ActionsView, SavesExploration } from "@features/actions";
 import { InventoryView } from "@features/inventory";
 import { selectTopbar } from "@domain/topbar";
@@ -96,10 +97,10 @@ export default function SheetShell() {
     : (value: number) => {
         const next = Math.max(0, Math.min(vitals.hp.max, value));
         if (next === vitals.hp.value) return;
-        const update = { "system.hp.value": next };
+        const write = hpUpdate(actor, next);
         if (optimisticUpdate)
-          optimisticUpdate("actor", update, () => updateActor(update));
-        else void updateActor(update);
+          optimisticUpdate("actor", { "system.hp.value": next }, () => updateActor(write));
+        else void updateActor(write);
       };
 
   const onSetMaxHp = !canEdit

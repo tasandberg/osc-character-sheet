@@ -12,6 +12,7 @@ type Props = {
   img: string;
   view?: MonsterView;
   commit?: Commit;
+  onSetHp?: (next: string) => void;
   onPickImage?: (path: string) => void;
 };
 
@@ -42,7 +43,14 @@ export function MonsterPortrait({
   );
 }
 
-export function MonsterHeader({ name, img, view, commit, onPickImage }: Props) {
+export function MonsterHeader({
+  name,
+  img,
+  view,
+  commit,
+  onSetHp,
+  onPickImage,
+}: Props) {
   return (
     <header className="u-flex u-items-center u-gap-4">
       <MonsterPortrait img={img} onPickImage={onPickImage} />
@@ -92,7 +100,7 @@ export function MonsterHeader({ name, img, view, commit, onPickImage }: Props) {
                 className="osc-monster-hit-points-current u-fs-5xl"
                 value={view.hp.value}
                 placeholder="0"
-                onCommit={commit?.number("system.hp.value")}
+                onCommit={onSetHp}
               />
               <span className="osc-monster-value u-text-dim">
                 {" / "}

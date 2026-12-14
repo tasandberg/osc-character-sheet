@@ -24,6 +24,7 @@ import { DerivedHint } from "./DerivedHint";
 import { HoverTip } from "@ui/HoverTip";
 import { usesAscendingAC } from "@domain/chat/targeting";
 import type { OSESave } from "@domain/types";
+import { hpUpdate } from "@domain/hp";
 import { FLAGS, flagDeletePath, flagPath, readFlag } from "@domain/flags";
 import { ExplorationSection } from "./ExplorationSection";
 import {
@@ -276,7 +277,9 @@ export function EditModal({
                 value={sys.hp.value}
                 min={0}
                 max={sys.hp.max}
-                onCommit={(n) => set("system.hp.value", n)}
+                onCommit={(n) =>
+                  void updateActor(hpUpdate(actor, n, sys.hp.max))
+                }
               />
             </label>
             <label className={`${ED_FIELD} ${SPAN_4}`}>
