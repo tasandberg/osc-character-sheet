@@ -1,16 +1,12 @@
 import { MetaRow } from "@features/actions/MetaRow";
 import { effectsLabel } from "./effects";
 
-export function EffectsMetaRow({
-  count,
-  onOpen,
-}: {
-  count: number;
-  onOpen: () => void;
-}) {
+type Props = { count: number; onOpen: () => void };
+
+export function EffectsCount({ count, onOpen }: Props) {
   const label = effectsLabel("OSE.category.effects");
   return (
-    <MetaRow label={label} onLabelClick={onOpen}>
+    <>
       <span data-testid="effect-count">{count}</span>
       <button
         type="button"
@@ -21,6 +17,14 @@ export function EffectsMetaRow({
       >
         <i className="fa-solid fa-eye roll-label-die" aria-hidden="true" />
       </button>
+    </>
+  );
+}
+
+export function EffectsMetaRow({ count, onOpen }: Props) {
+  return (
+    <MetaRow label={effectsLabel("OSE.category.effects")} onLabelClick={onOpen}>
+      <EffectsCount count={count} onOpen={onOpen} />
     </MetaRow>
   );
 }
