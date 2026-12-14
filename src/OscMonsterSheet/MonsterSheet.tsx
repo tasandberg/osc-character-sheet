@@ -75,16 +75,16 @@ export function MonsterSheet() {
           onPickImage={
             canEdit ? (path) => void updateActor({ img: path }) : undefined
           }
-          effects={{
-            count: countEffects(actor as unknown as OSEActor),
-            onOpen: () => setEffectsOpen(true),
-          }}
         />
         {tab === "stats" && (
           <StatFrame
             actor={actor}
             view={view}
             commit={commit}
+            effects={{
+              count: countEffects(actor as unknown as OSEActor),
+              onOpen: () => setEffectsOpen(true),
+            }}
             onGenerateSaves={
               canEdit ? () => openSaveGenerator(actor) : undefined
             }

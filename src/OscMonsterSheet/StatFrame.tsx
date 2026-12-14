@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@ui/Button";
 import { DividedRow } from "@ui/DividedRow";
+import { EffectsMetaRow } from "@features/effects/EffectsMetaRow";
 import { LeaderRow } from "@ui/LeaderRow";
 import { RollLeaderRow } from "@ui/RollLeaderRow";
 import { RuleFrame } from "@ui/RuleFrame";
@@ -17,10 +18,17 @@ type Props = {
   actor: MonsterActor;
   view: MonsterView;
   commit?: Commit;
+  effects: { count: number; onOpen: () => void };
   onGenerateSaves?: () => void;
 };
 
-export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
+export function StatFrame({
+  actor,
+  view,
+  commit,
+  effects,
+  onGenerateSaves,
+}: Props) {
   const [movementAnchor, setMovementAnchor] = useState<DOMRect | null>(null);
   const canEdit = !!commit;
   const { appearing, movement } = view;
@@ -152,6 +160,7 @@ export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
               onClear={canEdit ? () => void clearTreasure(actor) : undefined}
             />
           </LeaderRow>
+          <EffectsMetaRow count={effects.count} onOpen={effects.onOpen} />
         </div>
       </div>
       <div className="u-mt-3">

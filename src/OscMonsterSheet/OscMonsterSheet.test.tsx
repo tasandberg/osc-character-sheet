@@ -422,7 +422,9 @@ describe("OscMonsterSheet", () => {
       ],
     } as MonsterActor;
     await mount(blessed);
-    expect(text()).toContain("1Effects");
+    expect(
+      container.querySelector("[aria-label='Statistics']")?.textContent,
+    ).toContain("Effects1");
     click(button("Effects"));
     expect(
       container.querySelector("[aria-label='Passive Effects']")?.textContent,
@@ -439,7 +441,13 @@ describe("OscMonsterSheet", () => {
     await mount(makeMonster(), { canEdit: false, canViewFullSheet: false });
     expect(text()).toContain("Dragon Turtle");
     expect(text()).toContain("Lurks beneath the waves.");
-    for (const hidden of ["Armour Class", "Claw", "Hit Points", "Chaotic"])
+    for (const hidden of [
+      "Armour Class",
+      "Claw",
+      "Hit Points",
+      "Chaotic",
+      "Effects",
+    ])
       expect(text()).not.toContain(hidden);
   });
 

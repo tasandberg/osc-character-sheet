@@ -1,7 +1,6 @@
 import { cx } from "@ui/cx";
 import { openImagePicker } from "@ui/imagePicker";
 import { InlineEditValue } from "@ui/InlineEditValue";
-import { effectsLabel } from "@features/effects/effects";
 import type { Commit } from "./commit";
 import { MonsterSettingsButton } from "./parts/MonsterSettingsButton";
 import type { MonsterView } from "./viewModel";
@@ -14,7 +13,6 @@ type Props = {
   view?: MonsterView;
   commit?: Commit;
   onPickImage?: (path: string) => void;
-  effects?: { count: number; onOpen: () => void };
 };
 
 export function MonsterPortrait({
@@ -44,15 +42,7 @@ export function MonsterPortrait({
   );
 }
 
-export function MonsterHeader({
-  name,
-  img,
-  view,
-  commit,
-  onPickImage,
-  effects,
-}: Props) {
-  const effectsName = effects && effectsLabel("OSE.category.effects");
+export function MonsterHeader({ name, img, view, commit, onPickImage }: Props) {
   return (
     <header className="u-flex u-items-center u-gap-4">
       <MonsterPortrait img={img} onPickImage={onPickImage} />
@@ -89,27 +79,6 @@ export function MonsterHeader({
               />
               <span className="osc-monster-label">XP</span>
             </span>
-            {effects && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="u-row u-gap-1 u-items-baseline">
-                  <span className="osc-monster-value">{effects.count}</span>
-                  <span className="osc-monster-label">{effectsName}</span>
-                  <button
-                    type="button"
-                    className="osc-roll-die"
-                    aria-label={effectsName}
-                    title={`View ${effectsName}`}
-                    onClick={effects.onOpen}
-                  >
-                    <i
-                      className="fa-solid fa-eye roll-label-die"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </span>
-              </>
-            )}
           </div>
         )}
       </div>

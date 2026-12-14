@@ -1,11 +1,10 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import type { EncumbranceVM, LoyaltyVM, MoveBands } from "@domain/vm-types";
 import { armorTierLabel } from "@domain/format";
-import { effectsLabel } from "@features/effects/effects";
-import { LeaderRow } from "@ui/LeaderRow";
+import { EffectsMetaRow } from "@features/effects/EffectsMetaRow";
+import { MetaRow } from "./MetaRow";
 import { MoveTooltip } from "@ui/MovePop";
 import { HoverTip } from "@ui/HoverTip";
-import { RollLabel } from "@ui/RollLabel";
 import { RollDieButton } from "@ui/RollDieButton";
 import { InlineEditValue } from "@ui/InlineEditValue";
 import type { ActivateEvent } from "@ui/rollable";
@@ -23,41 +22,6 @@ type Props = {
   onSetWage?: (wage: string) => void;
 };
 
-function Meta({
-  label,
-  onLabelClick,
-  children,
-}: {
-  label: ReactNode;
-  onLabelClick?: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <div className="tw:min-w-0">
-      <LeaderRow
-        label={
-          onLabelClick ? (
-            <RollLabel
-              className="vm-key u-text-mute"
-              glyph={false}
-              tabIndex={-1}
-              aria-hidden="true"
-              onRoll={onLabelClick}
-            >
-              {label}
-            </RollLabel>
-          ) : (
-            <span className="vm-key u-text-mute">{label}</span>
-          )
-        }
-        valueClassName="tw:text-(length:--fs-xs) u-text-dim"
-      >
-        {children}
-      </LeaderRow>
-    </div>
-  );
-}
-
 export function MetaEyebrow({
   moveBands,
   hitDice,
@@ -71,13 +35,12 @@ export function MetaEyebrow({
   onSetWage,
 }: Props) {
   const enc = encumbrance?.enabled ? encumbrance : undefined;
-  const effects = onOpenEffects && effectsLabel("OSE.category.effects");
   return (
     <section
       aria-label="Statistics"
       className="tw:grid tw:grid-cols-2 tw:gap-x-5 tw:@min-[320px]/stats:grid-cols-[repeat(3,minmax(max-content,1fr))] tw:@min-[480px]/stats:gap-x-10 tw:@twopane/sheet:grid-cols-1"
     >
-      <Meta
+      <MetaRow
         label={
           <>
             <span className="tw:@max-[640px]/sheet:hidden">Movement</span>
@@ -99,9 +62,9 @@ export function MetaEyebrow({
             armor={enc?.armorTier ? armorTierLabel(enc.armorTier) : undefined}
           />
         </span>
-      </Meta>
+      </MetaRow>
       {hitDice !== undefined && (
-        <Meta label="HD">
+        <MetaRow label="HD">
           {hitDiceParts
             ? hitDiceParts.map((part, i) => (
                 <Fragment key={part.name}>
@@ -120,32 +83,21 @@ export function MetaEyebrow({
           {hitDice && onRollHitDice && (
             <RollDieButton label="Hit Dice" onRoll={onRollHitDice} />
           )}
-        </Meta>
+        </MetaRow>
       )}
-      {onOpenEffects && effects && (
-        <Meta label={effects} onLabelClick={onOpenEffects}>
-          <span data-testid="effect-count">{effectCount}</span>
-          <button
-            type="button"
-            className="osc-roll-die"
-            aria-label={effects}
-            title={`View ${effects}`}
-            onClick={onOpenEffects}
-          >
-            <i className="fa-solid fa-eye roll-label-die" aria-hidden="true" />
-          </button>
-        </Meta>
+      {onOpenEffects && (
+        <EffectsMetaRow count={effectCount} onOpen={onOpenEffects} />
       )}
       {retainer && (
-        <Meta label="Loyalty">
+        <MetaRow label="Loyalty">
           <span data-testid="loyalty">{retainer.value ?? "—"}</span>
           {retainer.value != null && onRollLoyalty && (
             <RollDieButton label="Loyalty" onRoll={onRollLoyalty} />
           )}
-        </Meta>
+        </MetaRow>
       )}
       {retainer && (
-        <Meta label="Wage">
+        <MetaRow label="Wage">
           <span data-testid="wage">
             <InlineEditValue
               label="Wage"
@@ -154,7 +106,7 @@ export function MetaEyebrow({
               onCommit={onSetWage}
             />
           </span>
-        </Meta>
+        </MetaRow>
       )}
     </section>
   );
