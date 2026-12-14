@@ -32,7 +32,7 @@ export function AttackButtons({
   attackDrag,
 }: Props) {
   return (
-    <>
+    <div className="osc-attack-buttons u-flex u-gap-1">
       <IconButton
         variant="raised"
         className="vm-roll-stat wstat hit"
@@ -73,6 +73,6 @@ export function AttackButtons({
         <i className="fa-solid fa-dice-d20" aria-hidden="true" />
         <span>Attack</span>
       </IconButton>
-    </>
+    </div>
   );
 }

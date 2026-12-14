@@ -213,6 +213,9 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             >
               {attack.name}
             </RollLabel>
+            <span className="osc-monster-value u-text-dim u-ml-1">
+              {attack.damage ?? EMPTY_VALUE}
+            </span>
             <AttacksPerRound
               name={attack.name}
               max={attack.uses?.max ?? 0}
@@ -235,9 +238,6 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
                 />
               </span>
             )}
-            <span className="osc-monster-value u-text-dim u-ml-2">
-              {attack.damage ?? EMPTY_VALUE}
-            </span>
             {attack.save && (
               <Tag size="xs" className="u-ml-2">
                 {attack.save}
@@ -250,7 +250,7 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             )}
           </span>
         </span>
-        <span role="cell" className="osc-monster-attack-rolls u-row u-gap-1">
+        <span role="cell" className="osc-monster-attack-rolls">
           {canEdit && weapon && (
             <AttackButtons
               itemId={weapon.id}

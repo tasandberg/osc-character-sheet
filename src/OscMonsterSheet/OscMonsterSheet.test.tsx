@@ -253,13 +253,13 @@ describe("OscMonsterSheet", () => {
     expect(postedFormula()).toBe("1d6+2");
   });
 
-  it("reads each attack as name, count, uses, then damage dice", async () => {
+  it("reads each attack as name, damage dice, count, then uses", async () => {
     await mount(makeMonster());
 
     const claw = container.querySelector<HTMLElement>(
       "[role=row]:has([aria-label='Claw: 2 of 2 uses left'])",
     );
-    expect(claw?.textContent).toMatch(/^Claw×2.*1d8/);
+    expect(claw?.textContent).toMatch(/^Claw1d8×2/);
   });
 
   it("sets how many times an attack can be used per round", async () => {

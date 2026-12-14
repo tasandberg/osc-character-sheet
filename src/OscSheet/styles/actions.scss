@@ -110,12 +110,12 @@
 // Spells-tab `.osc-spell` (see spells.scss).
 
 // --- attacks: woodcut weapon cards (ported from prototype .fvtt-weapon) ---
-// Row grid: Item (icon + name/tags) | Hit | Damage | Attack, packed right on the name line.
+// Row grid: Item (icon + name/tags) | Hit · Damage · Attack, packed right on the name line.
 // AttacksTable is NOT converted — the card's box, info column, monogram, name,
 // tags and hit/dmg cells are in actions-features.scss.
 .osc-weapon {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--spacer-3);
   align-items: start;
 }
@@ -150,8 +150,7 @@
 // with an icon + label — the same primitive as the "with icon" outline story.
 // The bespoke `.fvtt-atk` rules that used to sit here (appearance AND the XS
 // `grid-area: atk`) are gone: no markup has carried the class since before this
-// branch, so they styled nothing. The button keeps its place in the XS weapon
-// grid by auto-placement into the free `atk` cell, exactly as it already did.
+// branch, so they styled nothing.
 
 
 // --- rollable affordance (table rows wired to system rolls) ---
@@ -229,14 +228,11 @@
   // Attack button.
   .osc-weapon {
     grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "info hit"
-      "info dmg"
-      "info atk";
-    gap: var(--spacer-1) var(--spacer-3);
+  }
+  .osc-weapon .osc-attack-buttons {
+    flex-direction: column;
   }
   .osc-weapon .winfo {
-    grid-area: info;
     align-self: start;
     align-items: flex-start;
   }
@@ -247,16 +243,7 @@
   .osc-weapon .wtags {
     margin-top: var(--spacer-1);
   }
-  .osc-weapon .wstat.hit {
-    grid-area: hit;
-  }
-  .osc-weapon .wstat.dmg {
-    grid-area: dmg;
-  }
   // hit/dmg: label left, value right, one row each
-  .osc-weapon .vm-roll-stat {
-    justify-self: stretch;
-  }
   .osc-weapon .wstat {
     justify-content: space-between;
     min-width: 128px;
