@@ -39,7 +39,7 @@ export function MetaEyebrow({
   return (
     <section
       aria-label="Statistics"
-      className="u-flex u-wrap tw:gap-x-5 tw:*:flex-[1_0_auto] tw:@min-[480px]/stats:gap-x-10 tw:@twopane/sheet:flex-col"
+      className="u-flex u-wrap tw:gap-x-3 tw:*:flex-[1_0_auto] tw:@twopane/sheet:flex-col"
     >
       <LeaderRow
         label={
