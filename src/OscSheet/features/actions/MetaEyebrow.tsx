@@ -1,9 +1,8 @@
 import { Fragment } from "react";
 import type { EncumbranceVM, LoyaltyVM, MoveBands } from "@domain/vm-types";
 import { armorTierLabel } from "@domain/format";
-import { EffectsLeaderRow } from "@features/effects/EffectsLeaderRow";
-import { LeaderRow } from "@ui/LeaderRow";
-import { RollLeaderRow } from "@ui/RollLeaderRow";
+import { EffectsMetaRow } from "@features/effects/EffectsMetaRow";
+import { MetaRow } from "./MetaRow";
 import { MoveTooltip } from "@ui/MovePop";
 import { HoverTip } from "@ui/HoverTip";
 import { RollDieButton } from "@ui/RollDieButton";
@@ -39,14 +38,14 @@ export function MetaEyebrow({
   return (
     <section
       aria-label="Statistics"
-      className="u-flex u-wrap tw:gap-x-5 tw:*:flex-[1_0_auto] tw:@min-[480px]/stats:gap-x-10 tw:@twopane/sheet:flex-col"
+      className="tw:grid tw:grid-cols-2 tw:gap-x-5 tw:@min-[320px]/stats:grid-cols-[repeat(3,minmax(max-content,1fr))] tw:@min-[480px]/stats:gap-x-10 tw:@twopane/sheet:grid-cols-1"
     >
-      <LeaderRow
+      <MetaRow
         label={
-          <span className="vm-key">
+          <>
             <span className="tw:@max-[640px]/sheet:hidden">Movement</span>
             <span className="tw:hidden tw:@max-[640px]/sheet:inline">Move</span>
-          </span>
+          </>
         }
       >
         <span tabIndex={0} className="tw:relative tw:cursor-default">
@@ -63,9 +62,9 @@ export function MetaEyebrow({
             armor={enc?.armorTier ? armorTierLabel(enc.armorTier) : undefined}
           />
         </span>
-      </LeaderRow>
+      </MetaRow>
       {hitDice !== undefined && (
-        <LeaderRow label={<span className="vm-key">HD</span>}>
+        <MetaRow label="HD">
           {hitDiceParts
             ? hitDiceParts.map((part, i) => (
                 <Fragment key={part.name}>
@@ -84,23 +83,21 @@ export function MetaEyebrow({
           {hitDice && onRollHitDice && (
             <RollDieButton label="Hit Dice" onRoll={onRollHitDice} />
           )}
-        </LeaderRow>
+        </MetaRow>
       )}
       {onOpenEffects && (
-        <EffectsLeaderRow count={effectCount} onOpen={onOpenEffects} />
+        <EffectsMetaRow count={effectCount} onOpen={onOpenEffects} />
       )}
       {retainer && (
-        <RollLeaderRow
-          label="Loyalty"
-          onRoll={
-            retainer.value != null && onRollLoyalty ? onRollLoyalty : undefined
-          }
-        >
+        <MetaRow label="Loyalty">
           <span data-testid="loyalty">{retainer.value ?? "—"}</span>
-        </RollLeaderRow>
+          {retainer.value != null && onRollLoyalty && (
+            <RollDieButton label="Loyalty" onRoll={onRollLoyalty} />
+          )}
+        </MetaRow>
       )}
       {retainer && (
-        <LeaderRow label={<span className="vm-key">Wage</span>}>
+        <MetaRow label="Wage">
           <span data-testid="wage">
             <InlineEditValue
               label="Wage"
@@ -109,7 +106,7 @@ export function MetaEyebrow({
               onCommit={onSetWage}
             />
           </span>
-        </LeaderRow>
+        </MetaRow>
       )}
     </section>
   );
