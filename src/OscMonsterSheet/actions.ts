@@ -2,7 +2,10 @@ import { postRollCard } from "@domain/chat/attackCard";
 import { skipRollDialog } from "@domain/rolls/skipRollDialog";
 import { readAttackSettings } from "@features/actions/attacks";
 import { computeAttack } from "@domain/attackMath";
-import type { OSEActor, RollEvent } from "@domain/types";
+import { formatMod } from "@domain/format";
+import { buildWeaponAttack } from "@domain/rolls/weaponAttack";
+import type { OSEActor, OseWeapon, RollEvent } from "@domain/types";
+import type { AttackMode, RollSpec } from "@domain/vm-types";
 import type { MonsterActor, MonsterItem } from "./types";
 import { text } from "./viewModel";
 
@@ -14,8 +17,11 @@ export async function rollMonsterItem(item: MonsterItem, event?: RollEvent) {
   item.roll({ skipDialog: skipRollDialog(event) });
 }
 
-function attackMath(actor: MonsterActor, item: MonsterItem) {
-  return computeAttack(
+export function monsterAttackMode(
+  actor: MonsterActor,
+  item: MonsterItem,
+): AttackMode {
+  const { hit, dmg } = computeAttack(
     {
       kind: "melee",
       die: text(item.system.damage),
@@ -27,34 +33,70 @@ function attackMath(actor: MonsterActor, item: MonsterItem) {
     },
     readAttackSettings(),
   );
+  return {
+    kind: "melee",
+    kindLabel: "Melee",
+    hit: {
+      label: hit.label,
+      formula: hit.formula,
+      flavor: `${actor.name} attacks with ${item.name}`,
+      kind: "hit",
+      weapon: item.name,
+      img: item.img,
+      terms: hit.terms,
+    },
+    hitDisplay: hit.display,
+    hitTip: hit.tip,
+    dmg: {
+      label: dmg.label,
+      formula: dmg.formula,
+      flavor: `${actor.name} deals damage with ${item.name}`,
+      kind: "damage",
+      weapon: item.name,
+      img: item.img,
+      terms: dmg.terms,
+    },
+    dmgDisplay: dmg.display,
+    dmgDie:
+      dmg.terms
+        .filter((term) => term.label === "die")
+        .map((term) => term.value)
+        .join("+") || dmg.display,
+    dmgModDisplay: formatMod(dmg.total),
+    dmgTip: dmg.tip,
+  };
 }
 
-export async function rollMonsterHit(actor: MonsterActor, item: MonsterItem) {
+async function spendUse(item: MonsterItem) {
   const remaining = Number(item.system.counter?.value) || 0;
   if (item.system.counter?.max)
     await item.update({ "system.counter.value": Math.max(0, remaining - 1) });
-  const { hit } = attackMath(actor, item);
-  return postRollCard(actor as unknown as OSEActor, {
-    label: hit.label,
-    formula: hit.formula,
-    flavor: `${actor.name} attacks with ${item.name}`,
-    kind: "hit",
-    weapon: item.name,
-    img: item.img,
-    terms: hit.terms,
-  });
 }
 
-export function rollMonsterDamage(actor: MonsterActor, item: MonsterItem) {
-  const { dmg } = attackMath(actor, item);
-  return postRollCard(actor as unknown as OSEActor, {
-    label: dmg.label,
-    formula: dmg.formula,
-    flavor: `${actor.name} deals damage with ${item.name}`,
-    kind: "damage",
-    weapon: item.name,
-    img: item.img,
-    terms: dmg.terms,
+export async function rollMonsterSpec(
+  actor: MonsterActor,
+  item: MonsterItem,
+  spec: RollSpec,
+) {
+  if (spec.kind === "hit") await spendUse(item);
+  return postRollCard(actor as unknown as OSEActor, spec);
+}
+
+export async function rollMonsterAttack(
+  actor: MonsterActor,
+  item: MonsterItem,
+  event?: RollEvent,
+) {
+  await spendUse(item);
+  const oseActor = actor as unknown as OSEActor;
+  const { rollData, type } = buildWeaponAttack(
+    oseActor,
+    item as unknown as OseWeapon,
+    "melee",
+  );
+  oseActor.targetAttack(rollData, type, {
+    type,
+    skipDialog: skipRollDialog(event),
   });
 }
 

@@ -78,14 +78,14 @@ async function mount(
 
 const text = () => container.textContent ?? "";
 
-function button(name: string) {
+function button(name: string | RegExp) {
   const match = [
     ...container.querySelectorAll<HTMLElement>("button, [role=button]"),
-  ].find(
-    (element) =>
-      (element.getAttribute("aria-label") ?? element.textContent)?.trim() ===
-      name,
-  );
+  ].find((element) => {
+    const label =
+      (element.getAttribute("aria-label") ?? element.textContent)?.trim() ?? "";
+    return typeof name === "string" ? label === name : name.test(label);
+  });
   if (!match) throw new Error(`No button named "${name}"`);
   return match;
 }
@@ -211,33 +211,45 @@ describe("OscMonsterSheet", () => {
     });
   });
 
-  it("rolls to hit from ATK, spending a use, and opens the attack from its name", async () => {
-    settings.ascendingAC = true;
+  it("attacks with hit and damage together, spending a use, and opens the attack from its name", async () => {
     const gaze = makeItem({
       name: "Gaze",
-      system: { pattern: "red", bonus: 1, counter: { value: 1, max: 1 } },
+      system: { save: "paralysis", counter: { value: 1, max: 1 } },
     });
     gaze.update = vi.fn().mockResolvedValue(gaze);
     gaze.sheet = { render: vi.fn() };
-    await mount(makeMonster({}, [gaze]));
+    const actor = makeMonster({}, [gaze]);
+    actor.targetAttack = vi.fn();
+    await mount(actor);
 
     await act(async () => button("Attack with Gaze").click());
     expect(gaze.update).toHaveBeenCalledWith({ "system.counter.value": 0 });
-    expect(postedFormula()).toBe("1d20+14+1");
+    expect(actor.targetAttack).toHaveBeenCalledWith(
+      expect.objectContaining({ roll: { save: "paralysis", target: null } }),
+      "attack",
+      { type: "attack", skipDialog: false },
+    );
 
     click(button("Gaze"));
     expect(gaze.sheet.render).toHaveBeenCalledWith(true);
   });
 
-  it("rolls damage with the weapon bonus from DMG", async () => {
+  it("rolls to hit and damage from HIT and DMG, showing each bonus", async () => {
+    settings.ascendingAC = true;
     const spear = makeItem({
       name: "Spear",
       system: { damage: "1d6", bonus: 2 },
     });
     await mount(makeMonster({}, [spear]));
 
-    await act(async () => button("Roll damage for Spear").click());
+    const hit = button(/^Roll to hit/);
+    expect(hit.textContent).toContain("Hit+16");
+    await act(async () => hit.click());
+    expect(postedFormula()).toBe("1d20+14+2");
 
+    const damage = button(/^Roll damage/);
+    expect(damage.textContent).toContain("Dmg+2");
+    await act(async () => damage.click());
     expect(postedFormula()).toBe("1d6+2");
   });
 

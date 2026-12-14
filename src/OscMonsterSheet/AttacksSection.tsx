@@ -6,6 +6,7 @@ import {
   type ContextMenuEntry,
   type ContextMenuState,
 } from "@ui/ContextMenu";
+import { AttackButtons } from "@features/actions/AttackButtons";
 import { IconButton } from "@ui/IconButton";
 import { PatternPip } from "@ui/PatternPip";
 import type { Anchor } from "@ui/useFixedAnchor";
@@ -15,8 +16,9 @@ import { Tag } from "@ui/Tag";
 import { cx } from "@ui/cx";
 import {
   resetAttacks,
-  rollMonsterDamage,
-  rollMonsterHit,
+  monsterAttackMode,
+  rollMonsterAttack,
+  rollMonsterSpec,
   setAttacksPerRound,
   setPattern,
   setUses,
@@ -232,37 +234,23 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             )}
           </span>
         </span>
-        <span role="cell">
+        <span role="cell" className="osc-monster-attack-rolls u-row u-gap-1">
           {canEdit && weapon && (
-            <IconButton
-              variant="raised"
-              className="vm-roll-stat"
-              aria-label={`Attack with ${attack.name}`}
-              title={`Attack with ${attack.name}`}
-              disabled={attack.exhausted}
-              onClick={() => void rollMonsterHit(actor, weapon)}
-            >
-              ATK
-            </IconButton>
-          )}
-        </span>
-        <span role="cell">
-          {canEdit && weapon && (
-            <IconButton
-              variant="raised"
-              className="vm-roll-stat"
-              aria-label={`Roll damage for ${attack.name}`}
-              title={`Roll damage for ${attack.name}`}
-              onClick={() => void rollMonsterDamage(actor, weapon)}
-            >
-              DMG
-            </IconButton>
+            <AttackButtons
+              itemId={weapon.id}
+              name={attack.name}
+              mode={monsterAttackMode(actor, weapon)}
+              onRoll={(spec) => void rollMonsterSpec(actor, weapon, spec)}
+              onAttack={(_id, _kind, event) =>
+                void rollMonsterAttack(actor, weapon, event)
+              }
+              hitDisabled={attack.exhausted}
+              canAttack={!attack.exhausted}
+            />
           )}
         </span>
         <span role="cell" className="osc-monster-value">
           {attack.damage ?? EMPTY_VALUE}
-          {attack.bonus != null &&
-            ` ${attack.bonus > 0 ? "+" : ""}${attack.bonus}`}
         </span>
         <span role="cell" className="u-flex u-justify-end">
           <Uses
