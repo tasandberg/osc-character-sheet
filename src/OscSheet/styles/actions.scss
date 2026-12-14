@@ -240,9 +240,6 @@
   .osc-weapon .wname {
     white-space: normal;
   } // size bump now lives on the base rule
-  .osc-weapon .wtags {
-    margin-top: var(--spacer-1);
-  }
   // hit/dmg: label left, value right, one row each
   .osc-weapon .wstat {
     justify-content: space-between;
@@ -252,31 +249,12 @@
   // `@max-md/app:` utilities on the two elements (Topbar.tsx).
 }
 
-@container attacks (width >= 600px) {
-  .osc-weapon .wmain {
-    flex-wrap: wrap;
-    row-gap: var(--spacer-1);
-  }
-  .osc-weapon .wtags {
-    flex-wrap: nowrap;
-  }
-}
 @container attacks (width < 600px) {
-  .osc-weapon .winfo {
-    align-items: center;
+  .osc-weapon .wtags .osc-weapon-quality-icon {
+    display: inline-flex;
   }
-  .osc-weapon .wic {
-    width: calc(var(--spacer-6) * 2 + var(--spacer-1));
-    height: calc(var(--spacer-6) * 2 + var(--spacer-1));
-  }
-  .osc-weapon .wmain {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--spacer-1);
-  }
-  .osc-weapon .wtags {
-    margin-top: 0;
+  .osc-weapon .wtags .osc-weapon-quality-label {
+    display: none;
   }
   .osc-weapon .wtags .vm-tag.tag-chip,
   .osc-weapon .wtags .vm-tag.tag-chip i,

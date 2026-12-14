@@ -116,9 +116,15 @@
   object-fit: cover;
 }
 .osc-weapon .wmain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacer-1) var(--spacer-2);
   min-width: 0;
 }
 .osc-weapon .wline {
+  flex: 0 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -158,23 +164,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  margin-top: 3px;
 }
 @container app (width >= #{bp.$md}) {
   .osc-weapon .winfo {
     align-items: center;
-  }
-  .osc-weapon .wmain {
-    display: flex;
-    align-items: center;
-    gap: var(--spacer-3);
-  }
-  .osc-weapon .wline {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  .osc-weapon .wtags {
-    margin-top: 0;
   }
 }
 
