@@ -6,6 +6,7 @@ import {
   type ContextMenuEntry,
   type ContextMenuState,
 } from "@ui/ContextMenu";
+import { AttackButtons } from "@features/actions/AttackButtons";
 import { IconButton } from "@ui/IconButton";
 import { PatternPip } from "@ui/PatternPip";
 import type { Anchor } from "@ui/useFixedAnchor";
@@ -15,8 +16,9 @@ import { Tag } from "@ui/Tag";
 import { cx } from "@ui/cx";
 import {
   resetAttacks,
-  rollMonsterDamage,
-  rollMonsterHit,
+  monsterAttackMode,
+  rollMonsterAttack,
+  rollMonsterSpec,
   setAttacksPerRound,
   setPattern,
   setUses,
@@ -97,7 +99,7 @@ function AttacksPerRound({
   if (!onSetMax && max <= 1) return null;
   return (
     <span className="osc-monster-value u-text-dim u-ml-1">
-      ×{" "}
+      ×
       <InlineEditValue
         label={`${name} attacks per round`}
         value={max ? String(max) : ""}
@@ -165,7 +167,7 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
         role="row"
         key={attack.id}
         className={cx(
-          "osc-monster-attack-row",
+          "osc-monster-attack-row u-items-start",
           attack.exhausted && "is-exhausted",
         )}
         onContextMenu={weapon && ((event) => openMenu(weapon, event))}
@@ -211,6 +213,9 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             >
               {attack.name}
             </RollLabel>
+            <span className="osc-monster-value u-text-dim u-ml-1">
+              {attack.damage ?? EMPTY_VALUE}
+            </span>
             <AttacksPerRound
               name={attack.name}
               max={attack.uses?.max ?? 0}
@@ -220,6 +225,19 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
                   : undefined
               }
             />
+            {attack.uses && (
+              <span className="u-inline-flex u-ml-2">
+                <Uses
+                  name={attack.name}
+                  uses={attack.uses}
+                  onSet={
+                    canEdit && weapon
+                      ? (value) => void setUses(weapon, value)
+                      : undefined
+                  }
+                />
+              </span>
+            )}
             {attack.save && (
               <Tag size="xs" className="u-ml-2">
                 {attack.save}
@@ -232,52 +250,20 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
             )}
           </span>
         </span>
-        <span role="cell">
+        <span role="cell" className="osc-monster-attack-rolls u-row u-gap-2">
           {canEdit && weapon && (
-            <IconButton
-              variant="raised"
-              className="vm-roll-stat"
-              aria-label={`Attack with ${attack.name}`}
-              title={`Attack with ${attack.name}`}
-              disabled={attack.exhausted}
-              onClick={() => void rollMonsterHit(actor, weapon)}
-            >
-              ATK
-            </IconButton>
-          )}
-        </span>
-        <span role="cell">
-          {canEdit && weapon && (
-            <IconButton
-              variant="raised"
-              className="vm-roll-stat"
-              aria-label={`Roll damage for ${attack.name}`}
-              title={`Roll damage for ${attack.name}`}
-              onClick={() => void rollMonsterDamage(actor, weapon)}
-            >
-              DMG
-            </IconButton>
-          )}
-        </span>
-        <span role="cell" className="osc-monster-value">
-          {attack.damage ?? EMPTY_VALUE}
-          {attack.bonus != null &&
-            ` ${attack.bonus > 0 ? "+" : ""}${attack.bonus}`}
-        </span>
-        <span role="cell" className="u-flex u-justify-end">
-          <Uses
-            name={attack.name}
-            uses={attack.uses}
-            onSet={
-              canEdit && weapon
-                ? (value) => void setUses(weapon, value)
-                : undefined
-            }
-          />
-        </span>
-        {canEdit && (
-          <span role="cell" className="u-flex u-items-center">
-            {weapon && (
+            <>
+              <AttackButtons
+                itemId={weapon.id}
+                name={attack.name}
+                mode={monsterAttackMode(actor, weapon)}
+                onRoll={(spec) => void rollMonsterSpec(actor, weapon, spec)}
+                onAttack={(_id, _kind, event) =>
+                  void rollMonsterAttack(actor, weapon, event)
+                }
+                hitDisabled={attack.exhausted}
+                canAttack={!attack.exhausted}
+              />
               <IconButton
                 size="sm"
                 aria-label={`More actions for ${attack.name}`}
@@ -296,9 +282,9 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
                   aria-hidden="true"
                 />
               </IconButton>
-            )}
-          </span>
-        )}
+            </>
+          )}
+        </span>
       </div>
     );
   };
@@ -338,7 +324,7 @@ export function AttacksSection({ actor, groups, canEdit }: Props) {
         <div
           role="table"
           aria-label="Attacks"
-          className={cx("osc-monster-attack-table", canEdit && "has-actions")}
+          className="osc-monster-attack-table"
         >
           {groups.flatMap((group) =>
             group.attacks.map((attack, index) =>

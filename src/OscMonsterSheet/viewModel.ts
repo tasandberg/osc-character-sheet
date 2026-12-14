@@ -18,7 +18,6 @@ export type AttackRow = {
   name: string;
   pattern: string;
   damage: string | null;
-  bonus: number | null;
   slow: boolean;
   save: string | null;
   uses: { value: number; max: number } | null;
@@ -125,13 +124,11 @@ function attackRow(item: MonsterItem, pattern: string): AttackRow {
   const max = Number(item.system.counter?.max) || 0;
   const value = Number(item.system.counter?.value) || 0;
   const damage = text(item.system.damage);
-  const bonus = Number(item.system.bonus) || 0;
   return {
     id: item.id,
     name: item.name,
     pattern,
     damage: damage && damage !== "0" ? damage : null,
-    bonus: bonus || null,
     slow: !!item.system.slow,
     save: saveLabel(item.system.save),
     uses: max > 0 ? { value: Math.max(0, value), max } : null,

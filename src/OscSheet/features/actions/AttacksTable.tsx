@@ -6,6 +6,7 @@ import { IconButton } from "@ui/IconButton";
 import { Tag } from "@ui/Tag";
 import { cx } from "@ui/cx";
 import { Monogram } from "@ui/Monogram";
+import { AttackButtons } from "@features/actions/AttackButtons";
 import { TargetDialog } from "@features/actions/TargetDialog";
 import type { AttackTargetVM } from "@features/actions/attackTargets";
 
@@ -98,7 +99,7 @@ function WeaponRow({
 
   return (
     <div
-      className="osc-weapon osc-ruled-row"
+      className="osc-weapon osc-ruled-row u-items-start"
       role="row"
       data-testid={`weapon-row-${a.itemId}`}
     >
@@ -176,7 +177,7 @@ function WeaponRow({
               <Fragment key={q.label}>
                 <Tag
                   variant="chip"
-                  className="u-foundry-lg-display-none"
+                  className="osc-weapon-quality-icon u-foundry-lg-display-none"
                   title={q.label}
                   icon={q.icon || undefined}
                   tooltip={q.icon ? q.label : undefined}
@@ -186,7 +187,7 @@ function WeaponRow({
                 <Tag
                   size="xs"
                   icon={q.icon || undefined}
-                  className="u-foundry-xs-display-none u-foundry-lg-display-inline-flex"
+                  className="osc-weapon-quality-label u-foundry-xs-display-none u-foundry-lg-display-inline-flex"
                 >
                   {q.label}
                 </Tag>
@@ -209,50 +210,16 @@ function WeaponRow({
         </div>
       </div>
 
-      <IconButton
-        variant="raised"
-        className="vm-roll-stat wstat hit"
-        data-testid={`weapon-hit-${a.itemId}`}
-        disabled={!onRoll || (!canAttack && !!a.ammo)}
-        onClick={() => onRoll?.(mode.hit)}
-        aria-label={`Roll to hit · ${mode.hitTip}`}
-      >
-        <span>Hit</span>
-        <span>{mode.hitDisplay}</span>
-        <span className="tag-pop" role="tooltip">
-          {`Roll to hit · ${mode.hitTip}`}
-        </span>
-      </IconButton>
-      <IconButton
-        variant="raised"
-        className="vm-roll-stat wstat dmg"
-        disabled={!onRoll}
-        onClick={() => onRoll?.(mode.dmg)}
-        aria-label={`Roll damage · ${mode.dmgTip}`}
-      >
-        <span>Dmg</span>
-        <span>{mode.dmgModDisplay}</span>
-        <span className="tag-pop" role="tooltip">
-          {`Roll damage · ${mode.dmgTip}`}
-        </span>
-      </IconButton>
-
-      {/* Always rendered; read-only (non-owner) shows it disabled — the composite
-          Attack roll can write to the actor/item, so it's inert without canAttack.
-          Drag-to-hotbar is owner-only too, so macroDrag is omitted when disabled. */}
-      <IconButton
-        variant="raised"
-        className="vm-roll-stat osc-icon-tone-brass"
-        data-testid={`weapon-attack-${a.itemId}`}
-        {...(canAttack ? macroDrag : {})}
-        disabled={!canAttack || !onAttack}
-        onClick={(e) => onAttack?.(a.itemId, mode.kind, e)}
-        title="Attack roll (hit + damage)"
-        aria-label={`Attack with ${a.name}`}
-      >
-        <i className="fa-solid fa-dice-d20" aria-hidden="true" />
-        <span>Attack</span>
-      </IconButton>
+      <AttackButtons
+        itemId={a.itemId}
+        name={a.name}
+        mode={mode}
+        onRoll={onRoll}
+        onAttack={onAttack}
+        hitDisabled={!canAttack && !!a.ammo}
+        canAttack={canAttack}
+        attackDrag={macroDrag}
+      />
     </div>
   );
 }
