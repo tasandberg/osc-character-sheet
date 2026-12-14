@@ -22,6 +22,7 @@ import { openSaveGenerator } from "./systemSheet";
 import { readMonsterSettings } from "./systemSettings";
 import { useMonsterSheet } from "./useMonsterSheet";
 import { selectMonster } from "./viewModel";
+import { hpUpdate } from "@domain/hp";
 
 type TabId = "stats" | "inventory" | "spells" | "notes";
 
@@ -61,6 +62,13 @@ export function MonsterSheet() {
   const tab = tabIds.includes(selectedTab) ? selectedTab : "stats";
   const view = selectMonster(actor, readMonsterSettings());
   const commit = canEdit ? makeCommit(updateActor) : undefined;
+  const onSetHp = canEdit
+    ? (next: string) => {
+        const shown = Number(next);
+        if (next !== "" && Number.isFinite(shown))
+          void updateActor(hpUpdate(actor, shown));
+      }
+    : undefined;
 
   return (
     <div className="osc-monster-layout">
@@ -70,6 +78,7 @@ export function MonsterSheet() {
           img={view.img}
           view={view}
           commit={commit}
+          onSetHp={onSetHp}
           onRollHp={
             canEdit ? (event) => void rollHitPoints(actor, event) : undefined
           }

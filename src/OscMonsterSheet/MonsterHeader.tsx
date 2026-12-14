@@ -14,6 +14,7 @@ type Props = {
   view?: MonsterView;
   commit?: Commit;
   onRollHp?: (event: MouseEvent) => void;
+  onSetHp?: (next: string) => void;
   onPickImage?: (path: string) => void;
 };
 
@@ -50,6 +51,7 @@ export function MonsterHeader({
   view,
   commit,
   onRollHp,
+  onSetHp,
   onPickImage,
 }: Props) {
   return (
@@ -117,7 +119,7 @@ export function MonsterHeader({
                 className="osc-monster-hit-points-current u-fs-5xl"
                 value={view.hp.value}
                 placeholder="0"
-                onCommit={commit?.number("system.hp.value")}
+                onCommit={onSetHp}
               />
               <span className="osc-monster-value u-text-dim">
                 {" / "}
