@@ -15,7 +15,6 @@ import Spells from "@features/spells/SpellsView";
 import { Tabs } from "@ui/Tabs";
 import { AbilitiesSection } from "./AbilitiesSection";
 import { AttacksSection } from "./AttacksSection";
-import { rollHitPoints } from "./actions";
 import { makeCommit } from "./commit";
 import { MonsterHeader } from "./MonsterHeader";
 import { MonsterSettingsButton } from "./parts/MonsterSettingsButton";
@@ -73,9 +72,6 @@ export function MonsterSheet() {
           img={view.img}
           view={view}
           commit={commit}
-          onRollHp={
-            canEdit ? (event) => void rollHitPoints(actor, event) : undefined
-          }
           onPickImage={
             canEdit ? (path) => void updateActor({ img: path }) : undefined
           }

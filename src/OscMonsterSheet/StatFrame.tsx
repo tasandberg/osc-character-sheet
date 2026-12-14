@@ -8,7 +8,7 @@ import { InlineEditValue } from "@ui/InlineEditValue";
 import { MovementPopover } from "./parts/MovementPopover";
 import { RollLabel } from "@ui/RollLabel";
 import { TreasureValue } from "./parts/TreasureValue";
-import { clearTreasure, rollBareAttack } from "./actions";
+import { clearTreasure, rollBareAttack, rollHitPoints } from "./actions";
 import type { Commit } from "./commit";
 import type { MonsterActor } from "./types";
 import type { MonsterView } from "./viewModel";
@@ -47,9 +47,11 @@ export function StatFrame({ actor, view, commit, onGenerateSaves }: Props) {
           <RollLeaderRow
             label="Hit Dice"
             onRoll={
-              view.hitDice.rollable
-                ? (event) => actor.rollHitDice({ event })
-                : undefined
+              !view.hitDice.rollable
+                ? undefined
+                : commit
+                  ? (event) => void rollHitPoints(actor, event)
+                  : (event) => actor.rollHitDice({ event })
             }
           >
             <InlineEditValue

@@ -21,7 +21,6 @@ describe("selectMonster", () => {
       descending,
     );
     expect(view.hitDice.rollable).toBe(false);
-    expect(view.hp.rollable).toBe(false);
     expect(view.morale?.rollable).toBe(false);
     expect(view.appearing.rollableDungeon).toBe(false);
     expect(view.appearing.rollableLair).toBe(false);

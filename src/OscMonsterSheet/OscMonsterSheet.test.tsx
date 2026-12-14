@@ -204,13 +204,13 @@ describe("OscMonsterSheet", () => {
     expect(actor.rollSave).toHaveBeenCalledWith("paralysis", expect.anything());
   });
 
-  it("sets current and max hit points to the rolled total", async () => {
+  it("sets current and max hit points to the Hit Dice roll", async () => {
     const actor = makeMonster();
     actor.rollHitDice = async () => ({ total: 97 });
     actor.update = vi.fn().mockResolvedValue(actor);
     await mount(actor);
 
-    await act(async () => button("Roll hit points").click());
+    await act(async () => button("Roll Hit Dice").click());
 
     expect(actor.update).toHaveBeenCalledWith({
       "system.hp.max": 97,
