@@ -101,7 +101,6 @@ export default function SpellLevel({ vm }: { vm: SpellLevelVM }) {
             filled={points.max - points.used}
             hollow
             className="slots tw:ml-auto"
-            glyph={<i className="fa-solid fa-diamond" />}
             {...(canEdit
               ? {
                   role: "group",
@@ -192,7 +191,6 @@ export default function SpellLevel({ vm }: { vm: SpellLevelVM }) {
           hollow
           className="slots tw:ml-auto"
           aria-hidden="true"
-          glyph={<i className="fa-solid fa-diamond" />}
         />
       </div>
 

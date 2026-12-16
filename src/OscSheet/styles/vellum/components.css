@@ -934,9 +934,8 @@ button.pattern-pip.triangle:focus-visible {
    sites the primitive was extracted from:
      • default (md, solid) — cast dots: 16px gold-soft disc, gold when filled.
        `size="sm"` → 9px (the Actions/Spells cast rows use this).
-     • `.hollow` — slot pips: bordered ring that holds an optional `glyph`
-       (the level-head slot diamonds); fills gold with an on-accent glyph.
-   Raw px (dot sizes, 1.5px ring, 8px glyph) are intentional and vellum-exempt
+     • `.hollow` — slot pips: bordered ring that fills to a gold disc with a diamond.
+   Raw px (dot sizes, 1.5px ring, 6px diamond) are intentional and vellum-exempt
    from the SCSS px guardrail. */
 .pips {
   display: inline-flex;
@@ -996,19 +995,23 @@ button.pip:hover {
 .pips.square .pip {
   border-radius: 0;
 }
-/* hollow — bordered ring holding an optional glyph (slot pips) */
+/* hollow — bordered ring, gold disc with a centred diamond when filled (slot pips) */
 .pips.hollow .pip {
-  background: transparent;
-  border: 1.5px solid var(--border);
   display: grid;
   place-items: center;
-  color: var(--gold);
-  font-size: var(--fs-4xs);
+  background: transparent;
+  border: 1.5px solid var(--border);
 }
 .pips.hollow .pip.filled {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--on-accent);
+}
+.pips.hollow .pip.filled::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--on-accent);
+  transform: rotate(45deg);
 }
 
 /* ─── Modal / Dialog ────────────────────────────────────────────────── */
